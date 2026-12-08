@@ -1,0 +1,101 @@
+import { PROJECTS } from '../content/data.js';
+import { UI } from '../content/ui.js';
+import { html } from '../site/html.js';
+import type { Lang, Localized } from '../site/i18n.js';
+import { icon, lightbox, media, renderPage } from '../site/layout.js';
+
+const TEXT: Localized<{
+  crumb: string;
+  aside: string;
+  details: string;
+  facts: [string, string, string, string];
+  delivered: string;
+  similar: string;
+  gallery: string;
+  image: string;
+  next: string;
+  all: string;
+}> = {
+  en: {
+    crumb: 'Work',
+    aside: 'About the project',
+    details: 'Details',
+    facts: ['Client', 'Role', 'Years', 'Disciplines'],
+    delivered: 'What I delivered',
+    similar: 'Start a similar project',
+    gallery: 'Gallery',
+    image: 'Image',
+    next: 'Next project',
+    all: 'All work',
+  },
+  fr: {
+    crumb: 'Réalisations',
+    aside: 'À propos du projet',
+    details: 'Détails',
+    facts: ['Client', 'Rôle', 'Années', 'Disciplines'],
+    delivered: 'Ce que j’ai réalisé',
+    similar: 'Lancer un projet similaire',
+    gallery: 'Galerie',
+    image: 'Image',
+    next: 'Projet suivant',
+    all: 'Toutes les réalisations',
+  },
+};
+
+/** The project page, or `undefined` when no project has this slug. */
+export function renderProject(lang: Lang, slug: string): string | undefined {
+  const index = PROJECTS.findIndex((p) => p.slug === slug);
+  if (index === -1) return undefined;
+  const p = PROJECTS[index];
+  const next = PROJECTS[(index + 1) % PROJECTS.length];
+  const T = TEXT[lang];
+  const ui = UI[lang];
+  const facts: [string, string][] = [
+    [T.facts[0], p.client],
+    [T.facts[1], p.role[lang]],
+    [T.facts[2], p.years[lang]],
+    [T.facts[3], p.disciplines[lang]],
+  ];
+
+  const body = html`
+<section class="cover" aria-labelledby="project-title">
+  ${media(p.cover, lang)}<div class="shade cover-shade"></div>
+  <nav class="lbl crumb" aria-label="Breadcrumb"><a href="/work">${T.crumb}</a> / <span aria-current="page">${p.title}</span></nav>
+  <span class="lbl cover-year">${p.year}</span>
+  <h1 id="project-title" class="cover-title"><span class="ln"><span class="rise">${p.title}</span></span></h1>
+</section>
+
+<section class="band-bg detail-body">
+  <div class="wide split-4-8">
+    <aside class="sidebar" aria-label="${T.aside}">
+      <p class="lbl">${T.details}</p>
+      <dl class="facts">${facts.map(([k, v]) => html`<div><dt class="lbl">${k}</dt><dd>${v}</dd></div>`)}</dl>
+      <div class="sidebar-group"><p class="lbl">${T.delivered}</p><ul class="tags">${p.deliverables[lang].map((d) => html`<li class="tag">${d}</li>`)}</ul></div>
+      <a class="btn p md" href="/work-with-me">${T.similar} ${icon.arrow(16)}</a>
+    </aside>
+    <div>
+      <p class="overview in">${p.overview[lang]}</p>
+      <p class="lead story in">${p.story[lang]}</p>
+      <h2 class="lbl gallery-label">${T.gallery}</h2>
+      <ul class="masonry two">${p.gallery.map(
+        (m, i) => html`<li><button type="button" class="tile rv" style="aspect-ratio:${m.ratio}" data-lb data-title="${p.title} — ${T.image} ${i + 1}" data-tone="${m.tone}" data-src="${m.image ?? ''}" aria-label="${p.title} — ${T.image} ${i + 1}">${media(m, lang)}</button></li>`,
+      )}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="band-bg next-sec" aria-labelledby="next-title">
+  <div class="wide">
+    <div class="next-head"><h2 id="next-title" class="lbl">${T.next}</h2><a href="/work">${T.all} →</a></div>
+    <a class="tile next-tile" href="/work/${next.slug}">
+      ${media(next.cover, lang)}<div class="shade"></div>
+      <span class="lbl tile-year">${next.year}</span>
+      <p class="next-name">${next.title}</p>
+      <div class="det" aria-hidden="true"><p class="lbl">${next.disciplines[lang]}</p><p class="lbl accent">${ui.next} ↗</p></div>
+    </a>
+  </div>
+</section>
+${lightbox(lang, false)}`;
+
+  return renderPage({ lang, title: `${p.title} — ${T.crumb} — NDI BRAIN WEBJE`, description: p.blurb[lang], active: 'work', body, contact: 'bga' });
+}
