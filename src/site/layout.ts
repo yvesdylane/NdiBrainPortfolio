@@ -185,7 +185,7 @@ ${THEME_BOOT}
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/site.js" defer></script>
 </head>
-<body id="top">
+<body id="top" data-c-view="${ui.cursor.view}" data-c-open="${ui.cursor.open}" data-c-zoom="${ui.cursor.zoom}" data-c-next="${ui.cursor.next}">
 <a class="skip" href="#main">${ui.skip}</a>
 ${header(o.lang, o.active)}
 <main id="main">

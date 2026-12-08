@@ -213,4 +213,86 @@
     hero.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; kick(); });
     hero.addEventListener('pointerleave', function () { px = -1e4; py = -1e4; kick(); });
   }
+  // Custom cursor and magnetic buttons: mouse and trackpad only, off with reduced motion.
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !calm) {
+    var body = document.body;
+    var cursor = document.createElement('div');
+    cursor.className = 'cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.innerHTML = '<span class="cursor-inner"><span class="cursor-text"></span></span>';
+    body.appendChild(cursor);
+    var label = cursor.querySelector('.cursor-text');
+    root.classList.add('has-cursor');
+
+    // Which label (if any) the cursor shows over an element.
+    var labelFor = function (el) {
+      if (!el || !el.closest) return null;
+      if (el.closest('.next-tile')) return body.dataset.cNext;
+      if (el.closest('.event-tile')) return body.dataset.cOpen;
+      if (el.closest('[data-lb]')) return body.dataset.cZoom;
+      if (el.closest('a.tile, .portal')) return body.dataset.cView;
+      return null;
+    };
+    var mx = -100, my = -100, cx = -100, cy = -100, pointerIn = false, moving = false;
+    var follow = function () {
+      cx += (mx - cx) * 0.3; cy += (my - cy) * 0.3;
+      cursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      if (Math.abs(mx - cx) > 0.1 || Math.abs(my - cy) > 0.1) requestAnimationFrame(follow); else moving = false;
+    };
+    var setState = function (target) {
+      var dialogOpen = !!document.querySelector('dialog[open]');
+      var field = target && target.closest && target.closest('input, textarea, select, [contenteditable]');
+      root.classList.toggle('has-cursor', !dialogOpen);
+      var hide = dialogOpen || !!field || !pointerIn;
+      cursor.classList.toggle('on', !hide);
+      var text = labelFor(target);
+      cursor.classList.toggle('label', !!text);
+      cursor.classList.toggle('ring', !text && !!(target && target.closest && target.closest('a, button, label, summary, [role="button"]')));
+      if (text) label.textContent = text;
+    };
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      mx = e.clientX; my = e.clientY;
+      if (!pointerIn) { pointerIn = true; cx = mx; cy = my; }
+      setState(e.target);
+      if (!moving) { moving = true; requestAnimationFrame(follow); }
+    }, { passive: true });
+    document.addEventListener('pointerdown', function () { cursor.classList.add('down'); });
+    document.addEventListener('pointerup', function () { cursor.classList.remove('down'); });
+    document.documentElement.addEventListener('pointerleave', function () { pointerIn = false; setState(null); });
+    document.addEventListener('close', function () { setState(document.elementFromPoint(mx, my)); }, true);
+
+    // Magnetic pill buttons: lean toward the pointer, spring back when it leaves.
+    var magnets = Array.prototype.slice.call(document.querySelectorAll('.btn'));
+    magnets.forEach(function (b) { b.classList.add('magnetic'); });
+    var REACH = 28, PULL = 0.28, MAX = 10, pending = false, lx = 0, ly = 0;
+    var magnetize = function () {
+      pending = false;
+      magnets.forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        var ox = parseFloat(b.style.getPropertyValue('--mx')) || 0, oy = parseFloat(b.style.getPropertyValue('--my')) || 0;
+        var left = r.left - ox, top = r.top - oy;
+        var inside = lx > left - REACH && lx < left + r.width + REACH && ly > top - REACH && ly < top + r.height + REACH;
+        if (inside) {
+          var dx = Math.max(-MAX, Math.min(MAX, (lx - (left + r.width / 2)) * PULL));
+          var dy = Math.max(-MAX, Math.min(MAX, (ly - (top + r.height / 2)) * PULL));
+          b.classList.add('pulling');
+          b.style.setProperty('--mx', dx.toFixed(1) + 'px');
+          b.style.setProperty('--my', dy.toFixed(1) + 'px');
+        } else if (b.classList.contains('pulling')) {
+          b.classList.remove('pulling');
+          b.style.setProperty('--mx', '0px');
+          b.style.setProperty('--my', '0px');
+        }
+      });
+    };
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      lx = e.clientX; ly = e.clientY;
+      if (!pending) { pending = true; requestAnimationFrame(magnetize); }
+    }, { passive: true });
+    document.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(magnetize); } }, { passive: true });
+  }
 })();

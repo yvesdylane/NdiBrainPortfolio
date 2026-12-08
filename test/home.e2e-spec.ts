@@ -52,6 +52,13 @@ describe('Home page (e2e)', () => {
     expect(res.text.match(/<g class="push">/g)?.length).toBeGreaterThanOrEqual(12);
   });
 
+  it('gives the custom cursor its words in both languages', async () => {
+    const en = await request(app.getHttpServer()).get('/').expect(200);
+    expect(en.text).toContain('data-c-view="View" data-c-open="Open" data-c-zoom="Zoom" data-c-next="Next"');
+    const fr = await request(app.getHttpServer()).get('/').set('Cookie', 'lang=fr').expect(200);
+    expect(fr.text).toContain('data-c-view="Voir" data-c-open="Ouvrir" data-c-zoom="Agrandir" data-c-next="Suivant"');
+  });
+
   it('serves the stylesheet, script and images', async () => {
     await request(app.getHttpServer()).get('/css/site.css').expect(200).expect('Content-Type', /css/);
     await request(app.getHttpServer()).get('/js/site.js').expect(200).expect('Content-Type', /javascript/);

@@ -13,6 +13,8 @@ export interface UiStrings {
   prev: string;
   next: string;
   view: string;
+  /** Words shown inside the custom cursor over work. */
+  cursor: { view: string; open: string; zoom: string; next: string };
 }
 
 export const UI: Localized<UiStrings> = {
@@ -41,6 +43,7 @@ export const UI: Localized<UiStrings> = {
     prev: 'Previous',
     next: 'Next',
     view: 'View',
+    cursor: { view: 'View', open: 'Open', zoom: 'Zoom', next: 'Next' },
   },
   fr: {
     nav: { home: 'Accueil', work: 'Réalisations', photo: 'Photographie', eco: 'Écosystème', about: 'À propos', hire: 'Travaillons ensemble' },
@@ -67,6 +70,7 @@ export const UI: Localized<UiStrings> = {
     prev: 'Précédent',
     next: 'Suivant',
     view: 'Voir',
+    cursor: { view: 'Voir', open: 'Ouvrir', zoom: 'Agrandir', next: 'Suivant' },
   },
 };
 
