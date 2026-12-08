@@ -1,0 +1,179 @@
+import { CONTACT, UI } from '../content/ui.js';
+import type { Media } from '../content/data.js';
+import { html, raw, type SafeHtml } from './html.js';
+import type { Lang } from './i18n.js';
+
+export type NavKey = 'home' | 'work' | 'photo' | 'eco' | 'about' | 'hire';
+
+export interface PageOptions {
+  lang: Lang;
+  title: string;
+  description: string;
+  active: NavKey;
+  body: SafeHtml;
+  /** Background of the contact block above the footer; `false` leaves it out. */
+  contact?: 'bg' | 'bga' | false;
+}
+
+export const icon = {
+  arrow: (size = 18) =>
+    raw(`<svg class="i-arrow" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>`),
+  down: (size = 18) =>
+    raw(`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>`),
+  sun: raw('<svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'),
+  moon: raw('<svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'),
+  menu: raw('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'),
+  close: raw('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'),
+  left: raw('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'),
+  right: raw('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'),
+  star: raw('<svg class="star" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>'),
+};
+
+/** The B GRAPHFIX mark: black on light pages, white on dark ones. */
+export function logo(height: number, alt = ''): SafeHtml {
+  return html`<img class="only-light" src="/img/mark-dark.png" alt="${alt}" height="${height}" style="height:${height}px;width:auto"><img class="only-dark" src="/img/mark-light.png" alt="${alt}" height="${height}" style="height:${height}px;width:auto">`;
+}
+
+/** Text that rolls up to a copy of itself on hover (menu and footer links). */
+export function roll(text: string): SafeHtml {
+  return html`<span class="roll"><span data-t="${text}">${text}</span></span>`;
+}
+
+/** An image, or a placeholder of the same shape and tone until one is supplied. */
+export function media(m: Media, lang: Lang, extraClass = ''): SafeHtml {
+  if (m.image) {
+    return html`<img class="im ${extraClass}" src="${m.image}" alt="${m.alt ? m.alt[lang] : ''}" loading="lazy">`;
+  }
+  return html`<div class="im ${extraClass}" style="background:${m.tone}" role="presentation"></div>`;
+}
+
+/** Mono label above a big Bebas title whose line rises into view. */
+export function sectionHeading(index: string, title: string, intro?: string, id?: string): SafeHtml {
+  return html`<div class="sh">
+    <p class="lbl rv">${index}</p>
+    <h2 ${id ? raw(`id="${id}"`) : ''} class="display-xl"><span class="ln"><span class="rise">${title}</span></span></h2>
+    ${intro ? html`<p class="lead rv">${intro}</p>` : ''}
+  </div>`;
+}
+
+const NAV: { key: Exclude<NavKey, 'home' | 'hire'>; href: string }[] = [
+  { key: 'work', href: '/work' },
+  { key: 'photo', href: '/photography' },
+  { key: 'eco', href: '/ecosystem' },
+  { key: 'about', href: '/about' },
+];
+
+function header(lang: Lang, active: NavKey): SafeHtml {
+  const ui = UI[lang];
+  return html`<div class="capsule-wrap">
+  <header class="capsule" data-capsule>
+    <a class="brand" href="/" aria-label="NDI BRAIN WEBJE — ${ui.nav.home}">${logo(28)}<span>NDI BRAIN WEBJE</span></a>
+    <nav class="nav" aria-label="Main" id="main-nav">
+      ${NAV.map(
+        (n) => html`<a href="${n.href}" ${active === n.key ? raw('aria-current="page"') : ''}>${active === n.key ? raw('<span class="dot" aria-hidden="true"></span>') : ''}${roll(ui.nav[n.key])}</a>`,
+      )}
+      <a class="nav-hire-mobile" href="/work-with-me">${ui.nav.hire}</a>
+    </nav>
+    <div class="capsule-actions">
+      <a class="btn p sm hire" href="/work-with-me" ${active === 'hire' ? raw('aria-current="page"') : ''}>${roll(ui.nav.hire)}</a>
+      <button type="button" class="chip" data-lang-toggle="${lang === 'en' ? 'fr' : 'en'}" aria-label="${ui.langLabel}" lang="${lang === 'en' ? 'fr' : 'en'}">${lang === 'en' ? 'EN · FR' : 'FR · EN'}</button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="${ui.themeLabel}">${icon.sun}${icon.moon}</button>
+      <button type="button" class="icon-btn menu-btn" data-menu-toggle aria-controls="main-nav" aria-expanded="false" aria-label="${ui.menuLabel}">${icon.menu}</button>
+    </div>
+  </header>
+</div>`;
+}
+
+function link(href: string): string {
+  return href || '#';
+}
+
+export function contactBlock(lang: Lang, band: 'bg' | 'bga'): SafeHtml {
+  const c = UI[lang].contact;
+  return html`<section class="band-${band} sec contact" aria-labelledby="contact-title" id="contact">
+  <div class="wide">
+    <p class="lbl rv">${c.label}</p>
+    <h2 id="contact-title" class="display-xl"><span class="ln"><span class="rise">${c.line1}</span></span><span class="ln"><span class="rise">${c.line2}</span></span></h2>
+    <p class="lead rv">${c.text}</p>
+    <div class="btn-row rv">
+      <a class="btn p lg" href="${link(CONTACT.whatsapp)}">WhatsApp ${icon.arrow()}</a>
+      <a class="btn s lg" href="${link(CONTACT.email)}">Email</a>
+      <a class="btn s lg" href="${link(CONTACT.instagram)}">Instagram</a>
+    </div>
+    <p class="lbl rv">${c.note}</p>
+  </div>
+</section>`;
+}
+
+function footer(lang: Lang): SafeHtml {
+  const ui = UI[lang];
+  const pages = [
+    { href: '/', label: ui.nav.home },
+    ...NAV.map((n) => ({ href: n.href, label: ui.nav[n.key] })),
+    { href: '/work-with-me', label: ui.nav.hire },
+  ];
+  return html`<footer class="footer">
+  <div class="wide">
+    <div class="footer-top">
+      <div>
+        <a class="brand brand-lg" href="/">${logo(40)}<span>NDI BRAIN WEBJE</span></a>
+        <p class="lead">${ui.footer.desc}</p>
+      </div>
+      <div class="footer-cols">
+        <div><p class="lbl">${ui.footer.pages}</p><ul>${pages.map((p) => html`<li><a href="${p.href}">${roll(p.label)}</a></li>`)}</ul></div>
+        <div><p class="lbl">${ui.footer.connect}</p><ul>
+          <li><a href="${link(CONTACT.instagram)}">${roll('Instagram')}</a></li>
+          <li><a href="${link(CONTACT.facebook)}">${roll('Facebook')}</a></li>
+          <li><a href="${link(CONTACT.linkedin)}">${roll('LinkedIn')}</a></li>
+        </ul></div>
+        <div><p class="lbl">${ui.footer.contact}</p><ul>
+          <li><a href="${link(CONTACT.whatsapp)}">${roll('WhatsApp')}</a></li>
+          <li><a href="${link(CONTACT.email)}">${roll('Email')}</a></li>
+          <li><a href="${CONTACT.cv}" download>${roll(ui.footer.cv)} ↓</a></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true"><p><span class="ln"><span>NDI BRAIN WEBJE</span></span></p></div>
+    <div class="footer-bar">
+      <span class="lbl">© ${new Date().getFullYear()} NDI BRAIN WEBJE · GOD IS THE GREATEST DESIGNER.</span>
+      <a href="#top">${roll(ui.footer.top)} ↑</a>
+    </div>
+  </div>
+</footer>`;
+}
+
+/** Runs before first paint so the page never flashes the wrong theme. */
+const THEME_BOOT = raw(
+  `<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>`,
+);
+
+export function renderPage(o: PageOptions): string {
+  const ui = UI[o.lang];
+  const contact = o.contact ?? 'bg';
+  return (
+    '<!doctype html>\n' +
+    html`<html lang="${o.lang}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${o.title}</title>
+<meta name="description" content="${o.description}">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/img/mark-dark.png">
+${THEME_BOOT}
+<link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">${ui.skip}</a>
+${header(o.lang, o.active)}
+<main id="main">
+${o.body}
+</main>
+${contact ? contactBlock(o.lang, contact) : ''}
+${footer(o.lang)}
+</body>
+</html>`.value
+  );
+}
