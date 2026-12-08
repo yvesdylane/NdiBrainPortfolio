@@ -3,6 +3,7 @@ import { UI } from '../content/ui.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
 import { icon, lightbox, media, renderPage } from '../site/layout.js';
+import { breadcrumbs, creativeWork } from '../site/seo.js';
 
 const TEXT: Localized<{
   crumb: string;
@@ -97,5 +98,14 @@ export function renderProject(lang: Lang, slug: string): string | undefined {
 </section>
 ${lightbox(lang, false)}`;
 
-  return renderPage({ lang, title: `${p.title} — ${T.crumb} — NDI BRAIN WEBJE`, description: p.blurb[lang], active: 'work', body, contact: 'bga' });
+  const title = lang === 'fr' ? `${p.title} — Design graphique par Ndi Brain Webje, Yaoundé` : `${p.title} — Graphic Design by Ndi Brain Webje, Yaoundé`;
+  const description = `${p.overview[lang]} ${lang === 'fr' ? 'Graphiste à Yaoundé, Cameroun.' : 'Graphic designer in Yaoundé, Cameroon.'}`;
+  return renderPage({
+    lang, title, description, active: 'work', body, contact: 'bga', path: `/work/${p.slug}`, ogType: 'article',
+    image: p.cover.image,
+    schema: [
+      creativeWork(lang, { type: 'CreativeWork', name: p.title, description: p.overview[lang], path: `/work/${p.slug}`, image: p.cover.image, keywords: [...p.deliverables[lang], lang === 'fr' ? 'design graphique' : 'graphic design', 'Yaoundé', lang === 'fr' ? 'Cameroun' : 'Cameroon'] }),
+      breadcrumbs(lang, [{ name: lang === 'fr' ? 'Accueil' : 'Home', path: '/' }, { name: T.crumb, path: '/work' }, { name: p.title, path: `/work/${p.slug}` }]),
+    ],
+  });
 }

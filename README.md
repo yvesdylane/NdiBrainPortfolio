@@ -43,3 +43,15 @@ Page-specific words sit at the top of each `src/pages/*.view.ts`, in English and
 - **Enquiries** are validated on the server and logged; email delivery can be added once an address is set up.
 
 Fonts (Bebas Neue, Inter, JetBrains Mono) are self-hosted under the SIL Open Font License — see `public/fonts/`.
+
+## SEO
+
+- Set **`SITE_URL`** to the real address in production (default `https://ndibrainwebje.com`); canonical links, the sitemap, share cards and structured data use it.
+- Every page has a title and description built around the name (Ndi Brain Webje / NDI BRIAN W.), the service (graphic design, logo, branding, print, photography) and the place (Yaoundé, Cameroon), in English and French.
+- Each language has its own address (`?lang=en`, `?lang=fr`) with `hreflang` alternates, `x-default` and a canonical link; the EN/FR switch goes to that address.
+- Structured data (JSON-LD): Person, ProfessionalService with the services, WebSite, CreativeWork / ImageGallery for projects and events, breadcrumbs, the ventures as organisations.
+- Share card: `public/img/og.jpg` (1200×630) for WhatsApp, Facebook, LinkedIn and X.
+- `GET /robots.txt` and `GET /sitemap.xml` (every page in both languages).
+- The 404 page and the enquiry thank-you state are `noindex`.
+
+After going live: add the site to Google Search Console and submit `/sitemap.xml`, create a Google Business Profile (graphic designer, Yaoundé), and fill in the social links in `src/content/ui.ts` — they are added to the structured data automatically.

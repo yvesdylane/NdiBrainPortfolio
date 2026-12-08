@@ -13,6 +13,7 @@ const TEXT: Localized<{
   see: string;
   touch: string;
   lensAlt: string;
+  portraitAlt: string;
   marquee: string[];
   portalsIndex: string;
   portalsTitle: string;
@@ -32,15 +33,16 @@ const TEXT: Localized<{
   servicesAll: string;
 }> = {
   en: {
-    title: 'NDI BRAIN WEBJE — Graphic designer & photographer',
-    description: 'Brand visuals, institutional design, print and event photography by Ndi Brain Webje (Ndi Brian W.), a graphic designer from Cameroon.',
-    sr: 'Ndi Brain Webje — graphic designer, visual communicator and photographer from Cameroon',
+    title: 'Ndi Brain Webje — Graphic Designer & Photographer in Yaoundé, Cameroon',
+    description: 'Ndi Brain Webje (NDI BRIAN W.) is a graphic designer in Yaoundé, Cameroon: logo and brand identity, print, editorial and social media design, and event photography.',
+    sr: 'Ndi Brain Webje — graphic designer and photographer in Yaoundé, Cameroon',
     line1: 'I brand. I design.',
     line2: '& I print.',
     lead: 'Brand visuals, institutional design, print and event photography by NDI BRAIN WEBJE (Ndi Brian W.).',
     see: 'See the work',
     touch: 'Get in touch',
     lensAlt: 'Ndi Brain Webje photographing an event',
+    portraitAlt: 'Ndi Brain Webje, graphic designer in Yaoundé, Cameroon',
     marquee: ['Graphic design', 'Branding', 'Print', 'Photography', 'Events', 'Editorial'],
     portalsIndex: '01 — Work',
     portalsTitle: 'Two ways I work',
@@ -61,15 +63,16 @@ const TEXT: Localized<{
     servicesAll: 'All services',
   },
   fr: {
-    title: 'NDI BRAIN WEBJE — Graphiste & photographe',
-    description: 'Identités visuelles, design institutionnel, impression et photographie d’événements par Ndi Brain Webje (Ndi Brian W.), graphiste camerounais.',
-    sr: 'Ndi Brain Webje — graphiste, communicant visuel et photographe camerounais',
+    title: 'Ndi Brain Webje — Graphiste & photographe à Yaoundé, Cameroun',
+    description: 'Ndi Brain Webje (NDI BRIAN W.), graphiste à Yaoundé, Cameroun : création de logo et identité visuelle, impression, design éditorial, réseaux sociaux et photographie d’événements.',
+    sr: 'Ndi Brain Webje — graphiste et photographe à Yaoundé, Cameroun',
     line1: 'I brand. I design.',
     line2: '& I print.',
     lead: 'Identités visuelles, design institutionnel, impression et photographie d’événements par NDI BRAIN WEBJE (Ndi Brian W.).',
     see: 'Voir le travail',
     touch: 'Me contacter',
     lensAlt: 'Ndi Brain Webje photographiant un événement',
+    portraitAlt: 'Ndi Brain Webje, graphiste à Yaoundé, Cameroun',
     marquee: ['Design graphique', 'Identité', 'Impression', 'Photographie', 'Événements', 'Éditorial'],
     portalsIndex: '01 — Travaux',
     portalsTitle: 'Deux façons de créer',
@@ -201,8 +204,8 @@ export function renderHome(lang: Lang): string {
       <div class="rv"><a class="btn s md" href="/about">${T.aboutMore} ${icon.arrow(16)}</a></div>
     </div>
     <div class="portrait rv">
-      <img class="only-light" src="/img/portrait-light.jpg" alt="Ndi Brain Webje" loading="lazy">
-      <img class="only-dark" src="/img/portrait-dark.jpg" alt="Ndi Brain Webje" loading="lazy">
+      <img class="only-light" src="/img/portrait-light.jpg" alt="${T.portraitAlt}" loading="lazy">
+      <img class="only-dark" src="/img/portrait-dark.jpg" alt="${T.portraitAlt}" loading="lazy">
     </div>
   </div>
 </section>
@@ -226,6 +229,6 @@ export function renderHome(lang: Lang): string {
   </div>
 </section>`;
 
-  return renderPage({ lang, title: T.title, description: T.description, active: 'home', body, contact: 'bga' });
+  return renderPage({ lang, title: T.title, description: T.description, active: 'home', body, contact: 'bga', path: '/', ogType: 'profile' });
 }
 

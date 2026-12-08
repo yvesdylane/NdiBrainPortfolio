@@ -33,8 +33,8 @@ const TEXT: Localized<{
   errors: Record<EnquiryError, string>;
 }> = {
   en: {
-    title: 'Work with me — NDI BRAIN WEBJE',
-    description: 'Branding, graphic, editorial, event, digital and print design, design training and event photography by Ndi Brain Webje. Tell me about your project.',
+    title: 'Graphic Designer in Yaoundé — Logo, Branding & Print | Ndi Brain Webje',
+    description: 'Need a graphic designer in Yaoundé or anywhere in Cameroon? Logo and brand identity, flyers and posters, magazines, event branding, websites, print and event photography by Ndi Brain Webje.',
     heading: 'Work with me',
     intro: 'Every service starts with a conversation about your goals. Pick a service, then tell me about your project below — or write on WhatsApp.',
     design: 'Graphic design',
@@ -66,8 +66,8 @@ const TEXT: Localized<{
     },
   },
   fr: {
-    title: 'Travaillons ensemble — NDI BRAIN WEBJE',
-    description: 'Identité de marque, design graphique, éditorial, événementiel, digital et impression, formation et photographie d’événements par Ndi Brain Webje. Parlez-moi de votre projet.',
+    title: 'Graphiste à Yaoundé — logo, identité visuelle, impression | Ndi Brain Webje',
+    description: 'Besoin d’un graphiste à Yaoundé ou ailleurs au Cameroun ? Création de logo et identité visuelle, flyers et affiches, magazines, événements, sites web, impression et photographie par Ndi Brain Webje.',
     heading: 'Travaillons ensemble',
     intro: 'Chaque service commence par une conversation sur vos objectifs. Choisissez un service, puis parlez-moi de votre projet ci-dessous — ou écrivez sur WhatsApp.',
     design: 'Design graphique',
@@ -197,5 +197,5 @@ export function renderHire(lang: Lang, state: FormState = {}): string {
   </div>
 </section>`;
 
-  return renderPage({ lang, title: T.title, description: T.description, active: 'hire', body, contact: false });
+  return renderPage({ lang, title: T.title, description: T.description, active: 'hire', body, contact: false, path: '/work-with-me', noindex: !!state.sent });
 }

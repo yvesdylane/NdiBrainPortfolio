@@ -1,8 +1,9 @@
 import { CONTACT, UI } from '../content/ui.js';
 import type { Media } from '../content/data.js';
 import { asset } from './assets.js';
+import { baseGraph, jsonLd, OG_LOCALE, pageUrl, SHARE_IMAGE, siteUrl } from './seo.js';
 import { html, raw, type SafeHtml } from './html.js';
-import type { Lang } from './i18n.js';
+import { LANGS, type Lang } from './i18n.js';
 
 export type NavKey = 'home' | 'work' | 'photo' | 'eco' | 'about' | 'hire';
 
@@ -14,6 +15,16 @@ export interface PageOptions {
   body: SafeHtml;
   /** Background of the contact block above the footer; `false` leaves it out. */
   contact?: 'bg' | 'bga' | false;
+  /** The page's address without query (`/work/cicfest-uk`), for canonical and language links. */
+  path: string;
+  /** Share image under public/ (defaults to the branded card). */
+  image?: string;
+  /** Keep the page out of search results (404, thank-you state). */
+  noindex?: boolean;
+  /** Extra structured data for this page (added to the person/business/website graph). */
+  schema?: object[];
+  /** Open Graph type. */
+  ogType?: 'website' | 'profile' | 'article';
 }
 
 export const icon = {
@@ -179,8 +190,31 @@ export function renderPage(o: PageOptions): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${o.title}</title>
 <meta name="description" content="${o.description}">
+${o.noindex ? raw('<meta name="robots" content="noindex, follow">') : raw('<meta name="robots" content="index, follow, max-image-preview:large">')}
+<link rel="canonical" href="${pageUrl(o.path, o.lang)}">
+${LANGS.map((l) => html`<link rel="alternate" hreflang="${l}" href="${pageUrl(o.path, l)}">`)}
+<link rel="alternate" hreflang="x-default" href="${pageUrl(o.path)}">
+<meta name="author" content="Ndi Brain Webje">
+<meta name="geo.region" content="CM-CE">
+<meta name="geo.placename" content="Yaoundé">
+<meta property="og:site_name" content="NDI BRAIN WEBJE">
+<meta property="og:type" content="${o.ogType ?? 'website'}">
+<meta property="og:title" content="${o.title}">
+<meta property="og:description" content="${o.description}">
+<meta property="og:url" content="${pageUrl(o.path, o.lang)}">
+<meta property="og:image" content="${siteUrl() + (o.image ?? SHARE_IMAGE.path)}">
+${o.image ? '' : html`<meta property="og:image:width" content="${SHARE_IMAGE.width}"><meta property="og:image:height" content="${SHARE_IMAGE.height}">`}
+<meta property="og:image:alt" content="NDI BRAIN WEBJE — ${o.lang === 'fr' ? 'graphiste à Yaoundé, Cameroun' : 'graphic designer in Yaoundé, Cameroon'}">
+<meta property="og:locale" content="${OG_LOCALE[o.lang]}">
+${LANGS.filter((l) => l !== o.lang).map((l) => html`<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`)}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${o.title}">
+<meta name="twitter:description" content="${o.description}">
+<meta name="twitter:image" content="${siteUrl() + (o.image ?? SHARE_IMAGE.path)}">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/img/mark-dark.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script type="application/ld+json">${raw(jsonLd([...baseGraph(o.lang), ...(o.schema ?? [])]))}</script>
 ${THEME_BOOT}
 <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('/css/site.css')}">

@@ -17,5 +17,5 @@ export function renderNotFound(lang: Lang): string {
     <div class="btn-row in"><a class="btn p lg" href="/">${T.home}</a><a class="btn s lg" href="/work">${T.work} ${icon.arrow()}</a></div>
   </div>
 </section>`;
-  return renderPage({ lang, title: T.title, description: T.text, active: 'home', body, contact: false });
+  return renderPage({ lang, title: T.title, description: T.text, active: 'home', body, contact: false, path: '/404', noindex: true });
 }

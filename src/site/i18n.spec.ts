@@ -25,6 +25,13 @@ describe('pickLang', () => {
     expect(pickLang('lang=en', 'fr-FR')).toBe('en');
   });
 
+  it('lets ?lang= in the address win over everything', () => {
+    expect(pickLang('lang=en', 'en-US', 'fr')).toBe('fr');
+    expect(pickLang('lang=fr', 'fr', 'en')).toBe('en');
+    expect(pickLang(undefined, 'fr', 'xx')).toBe('fr');
+    expect(pickLang(undefined, 'fr', ['en'])).toBe('fr');
+  });
+
   it('ignores an unknown cookie value', () => {
     expect(pickLang('lang=xx', 'fr')).toBe('fr');
   });

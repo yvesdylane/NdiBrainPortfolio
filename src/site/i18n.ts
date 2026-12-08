@@ -21,11 +21,14 @@ export function readCookie(header: string | undefined, name: string): string | u
 }
 
 /**
- * Picks the page language: the visitor's own choice (the `lang` cookie set by
- * the EN/FR switch) wins; otherwise the first supported language in the
- * browser's `Accept-Language` list, by quality; otherwise English.
+ * Picks the page language. An explicit `?lang=` in the address wins (each
+ * language has its own address for search engines and shared links); then
+ * the visitor's own choice (the `lang` cookie set by the EN/FR switch); then
+ * the first supported language in the browser's `Accept-Language` list, by
+ * quality; otherwise English.
  */
-export function pickLang(cookieHeader?: string, acceptLanguage?: string): Lang {
+export function pickLang(cookieHeader?: string, acceptLanguage?: string, queryLang?: unknown): Lang {
+  if (typeof queryLang === 'string' && isLang(queryLang)) return queryLang;
   const chosen = readCookie(cookieHeader, LANG_COOKIE);
   if (isLang(chosen)) return chosen;
 

@@ -13,7 +13,7 @@ import { validateEnquiry, type EnquiryInput } from './enquiry.js';
 
 /** The language for this request: the visitor's choice, else their browser's. */
 export function langOf(req: Request): Lang {
-  return pickLang(req.headers.cookie, req.headers['accept-language']);
+  return pickLang(req.headers.cookie, req.headers['accept-language'], req.query?.lang);
 }
 
 const HTML = 'text/html; charset=utf-8';

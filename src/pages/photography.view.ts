@@ -16,8 +16,8 @@ const TEXT: Localized<{
   lensAlt: string;
 }> = {
   en: {
-    title: 'Photography — NDI BRAIN WEBJE',
-    description: 'Event photography by Ndi Brain Webje: every event told through the lens.',
+    title: 'Event Photography in Yaoundé, Cameroon | Ndi Brain Webje',
+    description: 'Event photography by Ndi Brain Webje in Yaoundé, Cameroon: ceremonies, Masses, matriculations and evening events, told through the lens.',
     heading: 'Photography',
     intro: 'Events told through the lens. Every event teaches me something about composition, light, timing and visual storytelling.',
     events: (n) => `${n} ${n === 1 ? 'event' : 'events'}`,
@@ -28,8 +28,8 @@ const TEXT: Localized<{
     lensAlt: 'Ndi Brain Webje photographing an event',
   },
   fr: {
-    title: 'Photographie — NDI BRAIN WEBJE',
-    description: 'Photographie d’événements par Ndi Brain Webje : chaque événement raconté par l’objectif.',
+    title: 'Photographe événementiel à Yaoundé, Cameroun | Ndi Brain Webje',
+    description: 'Photographie d’événements par Ndi Brain Webje à Yaoundé, Cameroun : cérémonies, messes, rentrées solennelles et soirées, racontées par l’objectif.',
     heading: 'Photographie',
     intro: 'Des événements racontés par l’objectif. Chaque événement m’apprend la composition, la lumière, le timing et la narration visuelle.',
     events: (n) => `${n} ${n === 1 ? 'événement' : 'événements'}`,
@@ -79,5 +79,5 @@ export function renderPhotography(lang: Lang): string {
   </div>
 </section>`;
 
-  return renderPage({ lang, title: T.title, description: T.description, active: 'photo', body, contact: 'bga' });
+  return renderPage({ lang, title: T.title, description: T.description, active: 'photo', body, contact: 'bga', path: '/photography' });
 }

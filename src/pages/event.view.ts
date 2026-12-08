@@ -2,6 +2,7 @@ import { EVENTS } from '../content/data.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
 import { icon, lightbox, media, renderPage } from '../site/layout.js';
+import { breadcrumbs, creativeWork } from '../site/seo.js';
 
 const TEXT: Localized<{
   crumb: string;
@@ -122,5 +123,13 @@ export function renderEvent(lang: Lang, slug: string, moment?: string): string |
 </section>
 ${lightbox(lang, false)}`;
 
-  return renderPage({ lang, title: `${e.title[lang]} — ${T.crumb} — NDI BRAIN WEBJE`, description: e.summary[lang], active: 'photo', body, contact: 'bg' });
+  const title = lang === 'fr' ? `${e.title[lang]} — photos, ${e.place} | Ndi Brain Webje` : `${e.title[lang]} — Photos, ${e.place} | Ndi Brain Webje`;
+  return renderPage({
+    lang, title, description: e.summary[lang], active: 'photo', body, contact: 'bg', path: `/photography/${e.slug}`, ogType: 'article',
+    image: e.cover.image,
+    schema: [
+      creativeWork(lang, { type: 'ImageGallery', name: e.title[lang], description: e.summary[lang], path: `/photography/${e.slug}`, image: e.cover.image, keywords: [...e.moments.map((m) => m.label[lang]), lang === 'fr' ? 'photographe événementiel' : 'event photography', e.place] }),
+      breadcrumbs(lang, [{ name: lang === 'fr' ? 'Accueil' : 'Home', path: '/' }, { name: T.crumb, path: '/photography' }, { name: e.title[lang], path: `/photography/${e.slug}` }]),
+    ],
+  });
 }

@@ -3,6 +3,7 @@ import { CONTACT } from '../content/ui.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
 import { icon, renderPage, sectionHeading } from '../site/layout.js';
+import { pageUrl, siteUrl } from '../site/seo.js';
 
 const TEXT: Localized<{
   title: string;
@@ -22,13 +23,13 @@ const TEXT: Localized<{
   expTitle: string;
 }> = {
   en: {
-    title: 'About — NDI BRAIN WEBJE',
-    description: 'Ndi Brain Webje (Ndi Brian W.): a Cameroonian graphic designer, visual communicator and creative entrepreneur — his story, vision and experience.',
+    title: 'About Ndi Brain Webje (NDI BRIAN W.) — Graphic Designer in Yaoundé, Cameroon',
+    description: 'Ndi Brain Webje, known as NDI BRIAN W., is a Cameroonian graphic designer, visual communicator and creative entrepreneur based in Yaoundé: his story, vision, experience and CV.',
     label: 'About',
     line1: 'Behind the',
     line2: 'creativity',
     statement: 'Great design should do more than attract attention. It should communicate clearly, build identity, solve problems and create lasting value.',
-    portrait: 'Portrait of Ndi Brain Webje',
+    portrait: 'Portrait of Ndi Brain Webje, graphic designer in Yaoundé, Cameroon',
     story: [
       'I am Ndi Brain Webje, professionally known as NDI BRIAN W., a Cameroonian graphic designer, visual communicator and creative entrepreneur.',
       'My creative journey began in 2019, driven by a growing passion for art, design and visual storytelling. Through self-learning, professional training and practical experience, I developed skills in graphic design, branding, institutional communication and digital creativity.',
@@ -49,13 +50,13 @@ const TEXT: Localized<{
     expTitle: 'Where the work happened',
   },
   fr: {
-    title: 'À propos — NDI BRAIN WEBJE',
-    description: 'Ndi Brain Webje (Ndi Brian W.) : graphiste, communicant visuel et entrepreneur créatif camerounais — son histoire, sa vision et son parcours.',
+    title: 'À propos de Ndi Brain Webje (NDI BRIAN W.) — Graphiste à Yaoundé, Cameroun',
+    description: 'Ndi Brain Webje, dit NDI BRIAN W., est un graphiste, communicant visuel et entrepreneur créatif camerounais basé à Yaoundé : son histoire, sa vision, son parcours et son CV.',
     label: 'À propos',
     line1: 'Derrière la',
     line2: 'créativité',
     statement: 'Un bon design doit faire plus qu’attirer l’attention. Il doit communiquer clairement, bâtir une identité, résoudre des problèmes et créer une valeur durable.',
-    portrait: 'Portrait de Ndi Brain Webje',
+    portrait: 'Portrait de Ndi Brain Webje, graphiste à Yaoundé, Cameroun',
     story: [
       'Je suis Ndi Brain Webje, connu professionnellement sous le nom de NDI BRIAN W., graphiste, communicant visuel et entrepreneur créatif camerounais.',
       'Mon parcours créatif a commencé en 2019, porté par une passion grandissante pour l’art, le design et la narration visuelle. Par l’autoformation, la formation professionnelle et la pratique, j’ai développé mes compétences en design graphique, identité de marque, communication institutionnelle et création digitale.',
@@ -125,5 +126,8 @@ export function renderAbout(lang: Lang): string {
   </div>
 </section>`;
 
-  return renderPage({ lang, title: T.title, description: T.description, active: 'about', body, contact: 'bg' });
+  return renderPage({
+    lang, title: T.title, description: T.description, active: 'about', body, contact: 'bg', path: '/about', ogType: 'profile',
+    schema: [{ '@type': 'ProfilePage', name: T.title, url: pageUrl('/about', lang), inLanguage: lang, mainEntity: { '@id': `${siteUrl()}/#person` } }],
+  });
 }

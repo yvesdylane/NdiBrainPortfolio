@@ -3,6 +3,7 @@ import { UI } from '../content/ui.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
 import { lightbox, media, renderPage } from '../site/layout.js';
+import { pageUrl } from '../site/seo.js';
 
 const TEXT: Localized<{
   title: string;
@@ -21,8 +22,8 @@ const TEXT: Localized<{
   role: string;
 }> = {
   en: {
-    title: 'Work — NDI BRAIN WEBJE',
-    description: 'Projects for institutions, festivals, academies and businesses, and every design piece by Ndi Brain Webje.',
+    title: 'Graphic Design Portfolio — Branding, Print & Editorial | Ndi Brain Webje',
+    description: 'Graphic design portfolio of Ndi Brain Webje, Yaoundé, Cameroon: brand identities, posters and flyers, magazines, event visuals and social media design for The ICT University, CICFEST UK, ICT4Africa and more.',
     heading: 'Work',
     intro: 'Projects for institutions, festivals, academies and businesses — then every single piece, filterable, one click from full screen.',
     projectsIndex: '01 — Projects',
@@ -37,8 +38,8 @@ const TEXT: Localized<{
     role: 'Graphic designer',
   },
   fr: {
-    title: 'Réalisations — NDI BRAIN WEBJE',
-    description: 'Projets pour institutions, festivals, académies et entreprises, et chaque pièce de design de Ndi Brain Webje.',
+    title: 'Portfolio design graphique — identité, impression | Ndi Brain Webje',
+    description: 'Portfolio de Ndi Brain Webje, graphiste à Yaoundé, Cameroun : identités visuelles, affiches et flyers, magazines, visuels d’événements et réseaux sociaux pour The ICT University, CICFEST UK, ICT4Africa et d’autres.',
     heading: 'Réalisations',
     intro: 'Des projets pour institutions, festivals, académies et entreprises — puis chaque pièce, filtrable, en plein écran d’un clic.',
     projectsIndex: '01 — Projets',
@@ -121,6 +122,12 @@ export function renderWork(lang: Lang, category?: string): string {
 </section>
 ${lightbox(lang, true)}`;
 
-  return renderPage({ lang, title: T.title, description: T.description, active: 'work', body, contact: 'bg' });
+  return renderPage({
+    lang, title: T.title, description: T.description, active: 'work', body, contact: 'bg', path: '/work',
+    schema: [{
+      '@type': 'CollectionPage', name: T.title, description: T.description, url: pageUrl('/work', lang), inLanguage: lang,
+      hasPart: PROJECTS.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: pageUrl(`/work/${p.slug}`, lang) })),
+    }],
+  });
 }
 

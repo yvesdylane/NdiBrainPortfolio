@@ -17,8 +17,12 @@
   // EN / FR: remember the choice for a year, then reload in that language.
   document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.cookie = 'lang=' + btn.getAttribute('data-lang-toggle') + '; path=/; max-age=31536000; samesite=lax';
-      location.reload();
+      var lang = btn.getAttribute('data-lang-toggle');
+      document.cookie = 'lang=' + lang + '; path=/; max-age=31536000; samesite=lax';
+      // Each language has its own address (?lang=), so the page can be shared and indexed per language.
+      var url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      location.href = url.toString();
     });
   });
 

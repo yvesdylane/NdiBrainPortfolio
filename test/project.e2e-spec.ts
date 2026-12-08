@@ -1,6 +1,7 @@
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
 import { PROJECTS } from '../src/content/data.js';
+import { escapeHtml } from '../src/site/html.js';
 import { bootApp } from './app.setup.js';
 
 describe('Project page (e2e)', () => {
@@ -16,7 +17,7 @@ describe('Project page (e2e)', () => {
 
   it.each(PROJECTS.map((p, i) => [p.slug, p, PROJECTS[(i + 1) % PROJECTS.length]] as const))('renders %s', async (slug, p, next) => {
     const res = await request(app.getHttpServer()).get(`/work/${slug}`).expect(200);
-    expect(res.text).toContain(`<title>${p.title} — Work — NDI BRAIN WEBJE</title>`);
+    expect(res.text).toContain(`<title>${escapeHtml(p.title)} — Graphic Design by Ndi Brain Webje, Yaoundé</title>`);
     expect(res.text).toContain(p.overview.en);
     for (const d of p.deliverables.en) expect(res.text).toContain(d);
     expect(res.text).toContain(`href="/work/${next.slug}"`);

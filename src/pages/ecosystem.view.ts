@@ -2,6 +2,7 @@ import { VENTURES } from '../content/data.js';
 import { html, type SafeHtml } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
 import { renderPage } from '../site/layout.js';
+import { siteUrl } from '../site/seo.js';
 
 const TEXT: Localized<{
   title: string;
@@ -17,8 +18,8 @@ const TEXT: Localized<{
   closing: string;
 }> = {
   en: {
-    title: 'Ecosystem — NDI BRAIN WEBJE',
-    description: 'B GRAPHFIX, YAJE Group, YAJE Academy and future ventures: the creative ecosystem built by Ndi Brain Webje.',
+    title: 'B GRAPHFIX, YAJE Group & YAJE Academy | Ndi Brain Webje',
+    description: 'The creative ecosystem built by Ndi Brain Webje in Cameroon: B GRAPHFIX (graphic design and branding), YAJE Group, YAJE Academy and its Graphic Design Fellowship, and future ventures like YAJE Print.',
     label: 'Creative ecosystem',
     line1: 'One vision',
     line2: 'Many expressions',
@@ -30,8 +31,8 @@ const TEXT: Localized<{
     closing: 'Everything I build connects back to one vision.',
   },
   fr: {
-    title: 'Écosystème — NDI BRAIN WEBJE',
-    description: 'B GRAPHFIX, YAJE Group, YAJE Academy et les projets à venir : l’écosystème créatif bâti par Ndi Brain Webje.',
+    title: 'B GRAPHFIX, YAJE Group & YAJE Academy — Écosystème | Ndi Brain Webje',
+    description: 'L’écosystème créatif bâti par Ndi Brain Webje au Cameroun : B GRAPHFIX (design graphique et identité de marque), YAJE Group, YAJE Academy et sa Graphic Design Fellowship, et des projets comme YAJE Print.',
     label: 'Écosystème créatif',
     line1: 'Une vision',
     line2: 'Plusieurs expressions',
@@ -92,5 +93,8 @@ export function renderEcosystem(lang: Lang): string {
   </div>
 </section>`;
 
-  return renderPage({ lang, title: T.title, description: T.description, active: 'eco', body, contact: 'bga' });
+  return renderPage({
+    lang, title: T.title, description: T.description, active: 'eco', body, contact: 'bga', path: '/ecosystem',
+    schema: VENTURES.filter((v) => !v.future).map((v) => ({ '@type': 'Organization', name: v.name, description: v.text[lang], founder: { '@id': `${siteUrl()}/#person` }, address: { '@type': 'PostalAddress', addressLocality: 'Yaoundé', addressCountry: 'CM' } })),
+  });
 }

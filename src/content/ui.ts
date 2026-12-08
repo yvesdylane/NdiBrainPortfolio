@@ -32,7 +32,7 @@ export const UI: Localized<UiStrings> = {
       note: 'I usually reply within a day.',
     },
     footer: {
-      desc: 'Graphic designer, visual communicator and creative entrepreneur from Cameroon. God is the greatest designer.',
+      desc: 'Graphic designer, visual communicator and creative entrepreneur based in Yaoundé, Cameroon. God is the greatest designer.',
       pages: 'Pages',
       connect: 'Connect',
       contact: 'Contact',
@@ -59,7 +59,7 @@ export const UI: Localized<UiStrings> = {
       note: 'Je réponds généralement sous 24 h.',
     },
     footer: {
-      desc: 'Graphiste, communicant visuel et entrepreneur créatif camerounais. God is the greatest designer.',
+      desc: 'Graphiste, communicant visuel et entrepreneur créatif basé à Yaoundé, Cameroun. God is the greatest designer.',
       pages: 'Pages',
       connect: 'Réseaux',
       contact: 'Contact',
