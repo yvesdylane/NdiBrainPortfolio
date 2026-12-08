@@ -1,5 +1,6 @@
 import { CONTACT, UI } from '../content/ui.js';
 import type { Media } from '../content/data.js';
+import { asset } from './assets.js';
 import { html, raw, type SafeHtml } from './html.js';
 import type { Lang } from './i18n.js';
 
@@ -182,8 +183,8 @@ export function renderPage(o: PageOptions): string {
 <link rel="icon" href="/img/mark-dark.png">
 ${THEME_BOOT}
 <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
-<script src="/js/site.js" defer></script>
+<link rel="stylesheet" href="${asset('/css/site.css')}">
+<script src="${asset('/js/site.js')}" defer></script>
 </head>
 <body id="top" data-c-view="${ui.cursor.view}" data-c-open="${ui.cursor.open}" data-c-zoom="${ui.cursor.zoom}" data-c-next="${ui.cursor.next}">
 <a class="skip" href="#main">${ui.skip}</a>

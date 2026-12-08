@@ -59,6 +59,16 @@ describe('Home page (e2e)', () => {
     expect(fr.text).toContain('data-c-view="Voir" data-c-open="Ouvrir" data-c-zoom="Agrandir" data-c-next="Suivant"');
   });
 
+  it('links fingerprinted styles and scripts, so updates are never stuck in a cache', async () => {
+    const res = await request(app.getHttpServer()).get('/').expect(200);
+    const css = res.text.match(/href="(\/css\/site\.css\?v=[0-9a-f]{10})"/)?.[1];
+    const js = res.text.match(/src="(\/js\/site\.js\?v=[0-9a-f]{10})"/)?.[1];
+    expect(css).toBeDefined();
+    expect(js).toBeDefined();
+    await request(app.getHttpServer()).get(css!).expect(200).expect('Content-Type', /css/);
+    await request(app.getHttpServer()).get(js!).expect(200).expect('Content-Type', /javascript/);
+  });
+
   it('serves the stylesheet, script and images', async () => {
     await request(app.getHttpServer()).get('/css/site.css').expect(200).expect('Content-Type', /css/);
     await request(app.getHttpServer()).get('/js/site.js').expect(200).expect('Content-Type', /javascript/);
