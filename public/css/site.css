@@ -362,3 +362,49 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
 .credits-cta { margin-top: 32px; }
 .next-empty { aspect-ratio: 21/9; border: 1.5px dashed var(--bd); display: grid; place-items: center; }
 .next-empty p { font: 400 clamp(56px, 6vw, 96px)/.9 var(--display); text-transform: uppercase; color: var(--mu); }
+
+/* ======================= ECOSYSTEM ======================= */
+.eco-head { position: relative; text-align: center; overflow: hidden; padding-bottom: 32px; }
+.eco-head .lead { margin-left: auto; margin-right: auto; }
+.ring { position: absolute; left: 50%; top: 120px; width: 900px; height: 900px; margin-left: -450px; border-radius: 50%; border: 1px solid var(--bd); background: radial-gradient(circle, rgb(252 221 23 / .08), transparent 65%); pointer-events: none; animation: breathe 9s ease-in-out infinite alternate; }
+.hub { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 64px; }
+.hub-core { display: flex; align-items: center; gap: 14px; height: 72px; padding: 0 32px; border-radius: 999px; background: var(--p); color: #111; font: 400 34px/1 var(--display); letter-spacing: .04em; }
+.hub-core img { height: 40px; width: auto; }
+.hub-stem { width: 1.5px; height: 48px; background: var(--fg); }
+.hub-stem.short { height: 28px; }
+.hub-leaves { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; border-top: 1.5px solid var(--fg); }
+.hub-leaves li { display: flex; flex-direction: column; align-items: center; }
+.hub-leaf { width: 100%; padding: 18px; border-radius: 20px; background: var(--sf); text-align: left; transition: transform .3s var(--out); }
+.hub-leaf:hover { transform: translateY(-4px); }
+.hub-name { display: block; margin-top: 4px; font: 400 34px/1 var(--display); text-transform: uppercase; }
+.ventures-sec { padding: 64px clamp(16px, 3vw, 32px) 128px; }
+.ventures { display: flex; flex-direction: column; gap: 16px; }
+.venture { display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; overflow: hidden; background: var(--sf); scroll-margin-top: 96px; }
+.venture-text { padding: clamp(32px, 4vw, 56px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.venture-name { margin-top: 12px; font: 400 clamp(64px, 7vw, 112px)/.88 var(--display); text-transform: uppercase; }
+.venture-body { max-width: 44ch; font-size: 19px; line-height: 1.5; color: var(--mu); }
+.venture-media { position: relative; min-height: 420px; }
+.venture-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.venture.dark { background: #111; color: #F5F5F7; }
+.venture.dark .lbl, .venture.dark .venture-body { color: #A1A1A6; }
+.plain-media { background: var(--sfr); display: grid; place-items: center; }
+.plain-media span { font: 400 120px/1 var(--display); color: var(--bd); }
+.venture.yellow { background: var(--p); color: #111; }
+.venture.yellow .lbl { color: #3A3200; }
+.venture.yellow .venture-body { color: #111; }
+.fellow { padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; background: #111; color: #F5F5F7; }
+.venture.yellow .fellow .lbl { color: var(--p); }
+.fellow p:last-child { font-size: 22px; font-weight: 600; }
+.venture.future { display: block; padding: clamp(32px, 4vw, 56px); text-align: center; background: none; border: 2px dashed var(--bd); }
+.venture.future .venture-name { margin: 12px 0 16px; }
+.venture.future .venture-body { margin: 0 auto; max-width: 52ch; }
+.future-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+.future-tags li { padding: 8px 14px; border-radius: 999px; background: var(--sf); color: var(--fg); }
+.closing { margin: 96px auto 0; max-width: 22ch; text-align: center; font: 400 clamp(56px, 6vw, 96px)/.92 var(--display); text-transform: uppercase; }
+@media (max-width: 1040px) {
+  .hub-leaves { grid-template-columns: 1fr 1fr; border-top: 0; }
+  .hub-leaves .hub-stem { display: none; }
+  .venture { grid-template-columns: 1fr; }
+  .venture-media { min-height: 260px; }
+  .ring { width: 600px; height: 600px; margin-left: -300px; }
+}

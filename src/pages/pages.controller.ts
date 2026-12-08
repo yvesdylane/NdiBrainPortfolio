@@ -6,6 +6,7 @@ import { renderWork } from './work.view.js';
 import { renderProject } from './project.view.js';
 import { renderPhotography } from './photography.view.js';
 import { renderEvent } from './event.view.js';
+import { renderEcosystem } from './ecosystem.view.js';
 
 /** The language for this request: the visitor's choice, else their browser's. */
 export function langOf(req: Request): Lang {
@@ -53,5 +54,12 @@ export class PagesController {
     const page = renderEvent(langOf(req), slug, moment);
     if (!page) throw new NotFoundException();
     return page;
+  }
+
+  @Get('ecosystem')
+  @Header('Content-Type', HTML)
+  @Header('Vary', 'Accept-Language, Cookie')
+  ecosystem(@Req() req: Request): string {
+    return renderEcosystem(langOf(req));
   }
 }
