@@ -408,3 +408,26 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
   .venture-media { min-height: 260px; }
   .ring { width: 600px; height: 600px; margin-left: -300px; }
 }
+
+/* ======================= ABOUT ======================= */
+.narrow { max-width: 980px; margin: 0 auto; }
+.align-end { align-items: end; }
+.align-start { align-items: start; }
+.about-head .statement { margin-top: 32px; font-size: clamp(28px, 3vw, 44px); line-height: 1.15; }
+.bio { display: flex; flex-direction: column; gap: 20px; max-width: 68ch; font-size: 19px; line-height: 1.55; color: var(--mu); }
+.bio-first { color: var(--fg); font-size: 21px; }
+.vision { margin-top: 12px; padding: 28px; border-radius: 20px; background: var(--sf); }
+.vision-text { margin-top: 8px; font: 400 40px/1 var(--display); text-transform: uppercase; color: var(--fg); }
+.fact-rows { margin-top: 8px; }
+.fact-rows .row { align-items: baseline; }
+.fact-rows dd { text-align: right; }
+.cv-btn { margin-top: 32px; }
+.timeline { position: relative; display: flex; flex-direction: column; gap: 48px; padding-left: 40px; }
+.timeline .rail { position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--bd); }
+.timeline .rail span { display: block; height: 100%; background: var(--p); transform-origin: top; animation: grow-y linear both; animation-timeline: view(); animation-range: entry 0% exit 60%; }
+@keyframes grow-y { from { transform: scaleY(0); } }
+.timeline > li:not(.rail) { position: relative; }
+.timeline > li:not(.rail)::before { content: ""; position: absolute; left: -40px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--p); border: 3px solid var(--bga); }
+.timeline h3 { margin-top: 6px; font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.timeline .org { font-weight: 500; }
+.timeline .muted { margin-top: 8px; color: var(--mu); max-width: 60ch; }
