@@ -174,15 +174,30 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
 .dg { color: var(--fg); opacity: .85; transform-box: fill-box; transform-origin: center; transition: transform .6s var(--spring); pointer-events: all; }
 .dg.acc { color: var(--pt); opacity: 1; }
 .br { transform-box: fill-box; transform-origin: center; animation: breathe 5s ease-in-out infinite alternate; }
-@media (hover: hover) and (pointer: fine) { .dg:hover { transform: rotate(24deg) scale(1.18); } }
-.frame { position: absolute; padding: 8px 8px 26px; background: var(--sfr); border: 2.5px solid var(--fg); box-shadow: var(--sh); pointer-events: auto; animation: pop .6s var(--out) both; transition: transform .6s var(--spring); }
-.frame img { width: 100%; object-fit: cover; animation: wipe .5s 1.4s cubic-bezier(.65, 0, .35, 1) both; }
-.frame:hover { transform: rotate(0) scale(1.04) !important; }
-.f1 { left: 3%; top: 140px; width: 190px; transform: rotate(-6deg); } .f1 img { height: 230px; }
-.f2 { left: 81%; top: 250px; width: 200px; transform: rotate(5deg); } .f2 img { height: 150px; }
-.f3 { left: 7%; top: 600px; width: 210px; transform: rotate(4deg); } .f3 img { height: 140px; }
-.f4 { left: 84%; top: 560px; width: 170px; transform: rotate(-4deg); } .f4 img { height: 210px; }
-.f5 { left: 70%; top: 96px; width: 120px; padding: 14px; background: var(--p); transform: rotate(8deg); }
+.push { transform-box: fill-box; }
+@media (hover: hover) and (pointer: fine) { .dg:hover { transform: rotate(24deg) scale(1.18); } .dg.star:hover { transform: rotate(180deg) scale(1.3); } }
+/* Living doodles: after drawing on, they keep going on their own. */
+@keyframes redraw { 0%, 30% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: -1; } 50.01% { stroke-dashoffset: 1; } 72%, 100% { stroke-dashoffset: 0; } }
+@keyframes twinkle { 0% { transform: rotate(0) scale(1); } 45%, 55% { transform: rotate(90deg) scale(1.28); } 100% { transform: rotate(180deg) scale(1); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: .6; } }
+.star .dd, .loop .dd { animation: draw .9s cubic-bezier(.65, 0, .35, 1) forwards, redraw 6s cubic-bezier(.65, 0, .35, 1) infinite; }
+.star .br { animation-name: twinkle; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: normal; }
+.dots .br { animation-name: pulse; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: normal; }
+/* Framed photos keep their own tilt (--r); --fx/--fy is the pointer drift. The
+   entrance only fills backwards, so hover can always ease back to the tilt. */
+@keyframes frame-in { from { opacity: 0; scale: .9; } }
+.frame { position: absolute; padding: 8px 8px 26px; background: var(--sfr); border: 2.5px solid var(--fg); box-shadow: var(--sh); pointer-events: auto; rotate: var(--r, 0deg); translate: var(--fx, 0px) var(--fy, 0px); transition: rotate .8s var(--spring), scale .5s var(--spring), box-shadow .35s var(--out); animation: frame-in .6s var(--out) backwards; }
+.frame img { width: 100%; object-fit: cover; animation: wipe .5s 1.4s cubic-bezier(.65, 0, .35, 1) both; transition: filter .35s; }
+@media (hover: hover) and (pointer: fine) {
+  .frame:hover { rotate: 0deg; scale: 1.06; box-shadow: 10px 10px 0 var(--p); z-index: 2; }
+  .frame:hover img { filter: saturate(1.2) contrast(1.05); }
+  .f5:hover { box-shadow: 10px 10px 0 var(--fg); }
+}
+.f1 { left: 3%; top: 140px; width: 190px; --r: -6deg; } .f1 img { height: 230px; }
+.f2 { left: 81%; top: 250px; width: 200px; --r: 5deg; } .f2 img { height: 150px; }
+.f3 { left: 7%; top: 600px; width: 210px; --r: 4deg; } .f3 img { height: 140px; }
+.f4 { left: 84%; top: 560px; width: 170px; --r: -4deg; } .f4 img { height: 210px; }
+.f5 { left: 70%; top: 96px; width: 120px; padding: 14px; background: var(--p); --r: 8deg; }
 .hero-text { position: relative; max-width: 980px; }
 .slogan { margin-top: 28px; font: 600 clamp(20px, 2vw, 26px)/1.3 var(--text); letter-spacing: .02em; }
 .hero .lead { margin: 18px auto 0; max-width: 46ch; }

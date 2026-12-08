@@ -43,6 +43,15 @@ describe('Home page (e2e)', () => {
     expect(res.text.match(/<h1[ >]/g)).toHaveLength(1);
   });
 
+  it('has the living doodles and the pointer field', async () => {
+    const res = await request(app.getHttpServer()).get('/').expect(200);
+    expect(res.text).toContain('data-field');
+    expect(res.text.match(/class="dg acc star"/g)).toHaveLength(3);
+    expect(res.text.match(/class="dg( acc)? loop"/g)).toHaveLength(3);
+    expect(res.text).toContain('class="dg acc dots"');
+    expect(res.text.match(/<g class="push">/g)?.length).toBeGreaterThanOrEqual(12);
+  });
+
   it('serves the stylesheet, script and images', async () => {
     await request(app.getHttpServer()).get('/css/site.css').expect(200).expect('Content-Type', /css/);
     await request(app.getHttpServer()).get('/js/site.js').expect(200).expect('Content-Type', /javascript/);

@@ -91,10 +91,23 @@ const TEXT: Localized<{
   },
 };
 
-/** Hand-drawn doodles: each draws itself on load, breathes, and reacts when pointed at. */
-function doodle(x: number, y: number, paths: string, delay: number, accent = false, breathe = 5): string {
-  const drawn = paths.replace(/<(path|circle) /g, `<$1 class="dd" pathLength="1" style="animation-delay:${delay}s" `);
-  return `<g transform="translate(${x} ${y})"><g class="dg${accent ? ' acc' : ''}"><g class="br" style="animation-duration:${breathe}s">${drawn}</g></g></g>`;
+/**
+ * Hand-drawn doodles: each draws itself on load and breathes. `kind` adds a
+ * looping life of its own: stars twinkle and redraw, lines erase and redraw,
+ * dots pulse. The `.push` layer is moved by site.js so doodles drift away from
+ * the pointer; `.dg` reacts to hover.
+ */
+type DoodleKind = 'star' | 'loop' | 'dots';
+function doodle(x: number, y: number, paths: string, delay: number, accent = false, breathe = 5, kind?: DoodleKind): string {
+  let n = 0;
+  const drawn = paths.replace(/<(path|circle) /g, (_m, tag: string) => {
+    // The first animation draws the shape once; the second (loops only) erases and redraws it forever.
+    const loopDelay = (delay + 2.2 + n++ * 0.35).toFixed(2);
+    const delays = kind === 'star' || kind === 'loop' ? `${delay}s, ${loopDelay}s` : `${delay}s`;
+    return `<${tag} class="dd" pathLength="1" style="animation-delay:${delays}" `;
+  });
+  const cls = ['dg', accent ? 'acc' : '', kind ?? ''].filter(Boolean).join(' ');
+  return `<g transform="translate(${x} ${y})"><g class="push"><g class="${cls}"><g class="br" style="animation-duration:${breathe}s">${drawn}</g></g></g></g>`;
 }
 const DOODLES = raw(
   [
@@ -103,13 +116,13 @@ const DOODLES = raw(
     doodle(1270, 640, '<path d="M30 2 L46 30 L30 62 L14 30 Z"/><path d="M30 30 L30 62"/><circle cx="30" cy="30" r="3"/><path d="M-40 90 C -10 40, 70 130, 100 70"/><path d="M-40 90 L-20 60 M100 70 L80 100"/>', 0.6, false, 6),
     doodle(240, 120, '<path d="M2 50 L40 12 L52 24 L14 62 L2 64 Z"/><path d="M34 18 L46 30"/>', 0.7, false, 5),
     doodle(1080, 80, '<path d="M2 18 L2 2 L18 2 M40 2 L56 2 L56 18 M56 40 L56 56 L40 56 M18 56 L2 56 L2 40"/>', 0.8, false, 7),
-    doodle(360, 760, '<path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z"/>', 0.9, true, 4),
-    doodle(1120, 470, '<path d="M14 2 L17 11 L26 14 L17 17 L14 26 L11 17 L2 14 L11 11 Z"/>', 1.0, true, 4.5),
-    doodle(620, 90, '<path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/>', 1.05, true, 5),
-    doodle(160, 590, '<path d="M2 30 C 10 0, 40 0, 40 24 C 40 44, 14 44, 16 26 C 18 14, 32 16, 30 26"/>', 1.1, false, 6),
-    doodle(980, 770, '<path d="M2 14 C 14 2, 26 26, 38 14 C 50 2, 62 26, 74 14 C 86 2, 98 26, 110 14"/>', 1.15, false, 5),
-    doodle(1000, 580, '<path d="M2 40 C 30 60, 70 50, 80 20 C 84 6, 64 0, 60 16 C 56 30, 80 40, 110 30"/><path d="M100 22 L112 30 L100 40"/>', 1.2, true, 5.5),
-    doodle(400, 610, '<circle cx="6" cy="6" r="4"/><circle cx="26" cy="12" r="4"/><circle cx="14" cy="28" r="4"/>', 1.25, true, 4),
+    doodle(360, 760, '<path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z"/>', 0.9, true, 7, 'star'),
+    doodle(1120, 470, '<path d="M14 2 L17 11 L26 14 L17 17 L14 26 L11 17 L2 14 L11 11 Z"/>', 1.0, true, 8, 'star'),
+    doodle(620, 90, '<path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/>', 1.05, true, 6, 'star'),
+    doodle(160, 590, '<path d="M2 30 C 10 0, 40 0, 40 24 C 40 44, 14 44, 16 26 C 18 14, 32 16, 30 26"/>', 1.1, false, 6, 'loop'),
+    doodle(980, 770, '<path d="M2 14 C 14 2, 26 26, 38 14 C 50 2, 62 26, 74 14 C 86 2, 98 26, 110 14"/>', 1.15, false, 5, 'loop'),
+    doodle(1000, 580, '<path d="M2 40 C 30 60, 70 50, 80 20 C 84 6, 64 0, 60 16 C 56 30, 80 40, 110 30"/><path d="M100 22 L112 30 L100 40"/>', 1.2, true, 5.5, 'loop'),
+    doodle(400, 610, '<circle cx="6" cy="6" r="4"/><circle cx="26" cy="12" r="4"/><circle cx="14" cy="28" r="4"/>', 1.25, true, 2.4, 'dots'),
   ].join(''),
 );
 
@@ -124,7 +137,7 @@ export function renderHome(lang: Lang): string {
 
   const body = html`
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-art" aria-hidden="true">
+  <div class="hero-art" aria-hidden="true" data-field>
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${DOODLES}</svg>
     ${frame('f1', '/img/lens-07.jpg', '', 1.1)}
     ${frame('f2', '/img/lens-01.jpg', '', 1.2)}

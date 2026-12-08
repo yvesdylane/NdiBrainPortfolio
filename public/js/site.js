@@ -178,4 +178,39 @@
       if (target) open(target);
     }
   }
+  // Hero pointer field: doodles and frames near the pointer drift away from it,
+  // then settle back. Mouse and trackpad only; off with reduced motion.
+  var field = document.querySelector('[data-field]');
+  if (field && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var hero = field.closest('section') || field;
+    var art = field.querySelector('svg');
+    var items = Array.prototype.map.call(field.querySelectorAll('.push, .frame'), function (el) {
+      return { el: el, svg: el.tagName.toLowerCase() === 'g', x: 0, y: 0 };
+    });
+    var px = -1e4, py = -1e4, running = false;
+    var RADIUS = 220, PUSH = 22, EASE = 0.12;
+    var tick = function () {
+      var box = art ? art.getBoundingClientRect() : null;
+      var scale = box ? Math.max(box.width / 1440, box.height / 900) : 1;
+      var moving = false;
+      items.forEach(function (it) {
+        var r = it.el.getBoundingClientRect();
+        var cx = r.left + r.width / 2 - it.x, cy = r.top + r.height / 2 - it.y;
+        var dx = cx - px, dy = cy - py, d = Math.sqrt(dx * dx + dy * dy);
+        var tx = 0, ty = 0;
+        if (d < RADIUS && d > 0.1 && !it.el.matches(':hover')) {
+          var f = (1 - d / RADIUS) * PUSH;
+          tx = (dx / d) * f; ty = (dy / d) * f;
+        }
+        it.x += (tx - it.x) * EASE; it.y += (ty - it.y) * EASE;
+        if (Math.abs(tx - it.x) > 0.05 || Math.abs(ty - it.y) > 0.05) moving = true;
+        if (it.svg) it.el.style.translate = (it.x / scale).toFixed(2) + 'px ' + (it.y / scale).toFixed(2) + 'px';
+        else { it.el.style.setProperty('--fx', it.x.toFixed(2) + 'px'); it.el.style.setProperty('--fy', it.y.toFixed(2) + 'px'); }
+      });
+      if (moving) requestAnimationFrame(tick); else running = false;
+    };
+    var kick = function () { if (!running) { running = true; requestAnimationFrame(tick); } };
+    hero.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; kick(); });
+    hero.addEventListener('pointerleave', function () { px = -1e4; py = -1e4; kick(); });
+  }
 })();
