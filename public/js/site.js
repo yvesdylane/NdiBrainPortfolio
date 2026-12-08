@@ -65,4 +65,116 @@
     strip.addEventListener('scroll', update, { passive: true });
     update();
   });
+  // Gallery filters: instant with JavaScript, plain links without it.
+  document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+    var list = gallery.querySelector('.masonry');
+    var count = gallery.querySelector('[data-count]');
+    var many = list && list.getAttribute('data-count-label');
+    var one = list && list.getAttribute('data-count-one');
+    gallery.querySelectorAll('[data-filter]').forEach(function (pill) {
+      pill.addEventListener('click', function (e) {
+        e.preventDefault();
+        var key = pill.getAttribute('data-filter');
+        gallery.querySelectorAll('[data-filter]').forEach(function (p) {
+          if (p === pill) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+        });
+        var shown = 0;
+        list.querySelectorAll('li[data-cat]').forEach(function (li) {
+          var on = key === 'all' || li.getAttribute('data-cat') === key;
+          li.hidden = !on;
+          if (on) shown++;
+        });
+        if (count && many) count.textContent = shown === 1 ? one : many.replace(/\d+/, String(shown));
+        var url = new URL(location.href);
+        if (key === 'all') url.searchParams.delete('category'); else url.searchParams.set('category', key);
+        url.hash = '';
+        history.replaceState(null, '', url);
+      });
+    });
+  });
+
+  // Full-screen viewer for [data-lb] tiles, in the order they are shown.
+  var dialog = document.querySelector('[data-lightbox]');
+  if (dialog && dialog.showModal) {
+    var stage = dialog.querySelector('[data-lb-media]');
+    var lbTitle = dialog.querySelector('[data-lb-title]');
+    var lbCat = dialog.querySelector('[data-lb-cat]');
+    var lbFacts = dialog.querySelector('[data-lb-facts]');
+    var lbCount = dialog.querySelector('[data-lb-count]');
+    var current = [], index = 0, opener = null;
+    var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var visible = function () {
+      return Array.prototype.filter.call(document.querySelectorAll('[data-lb]'), function (el) { return !el.closest('[hidden]'); });
+    };
+    var setSlug = function (slug) {
+      var url = new URL(location.href);
+      if (slug) url.searchParams.set('piece', slug); else url.searchParams.delete('piece');
+      history.replaceState(null, '', url);
+    };
+    var show = function (i) {
+      index = (i + current.length) % current.length;
+      var el = current[index];
+      var src = el.getAttribute('data-src');
+      var title = el.getAttribute('data-title') || '';
+      stage.innerHTML = '';
+      var node;
+      if (src) {
+        node = document.createElement('img');
+        node.src = src;
+        node.alt = title;
+      } else {
+        node = document.createElement('div');
+        node.className = 'lb-ph';
+        node.style.background = el.getAttribute('data-tone') || '#333';
+        node.style.aspectRatio = getComputedStyle(el).aspectRatio || '1';
+        node.setAttribute('role', 'img');
+        node.setAttribute('aria-label', title);
+      }
+      stage.appendChild(node);
+      stage.style.animation = 'none'; void stage.offsetWidth; stage.style.animation = '';
+      if (lbTitle) lbTitle.textContent = title;
+      if (lbCat) lbCat.textContent = el.getAttribute('data-cat-label') || '';
+      if (lbFacts) {
+        lbFacts.innerHTML = '';
+        try {
+          JSON.parse(el.getAttribute('data-facts') || '[]').forEach(function (f) {
+            if (!f[1]) return;
+            var row = document.createElement('div');
+            var dt = document.createElement('dt'); dt.textContent = f[0];
+            var dd = document.createElement('dd'); dd.textContent = f[1];
+            row.appendChild(dt); row.appendChild(dd); lbFacts.appendChild(row);
+          });
+        } catch (e) {}
+      }
+      if (lbCount) lbCount.textContent = pad2(index + 1) + ' / ' + pad2(current.length);
+      setSlug(el.getAttribute('data-slug'));
+    };
+    var open = function (el) {
+      current = visible();
+      opener = el;
+      dialog.showModal();
+      show(current.indexOf(el));
+    };
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('[data-lb]');
+      if (el) { e.preventDefault(); open(el); }
+    });
+    dialog.querySelector('[data-lb-prev]').addEventListener('click', function () { show(index - 1); });
+    dialog.querySelector('[data-lb-next]').addEventListener('click', function () { show(index + 1); });
+    dialog.querySelector('[data-lb-close]').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    dialog.addEventListener('close', function () {
+      setSlug(null);
+      if (opener) opener.focus();
+    });
+    var wanted = new URL(location.href).searchParams.get('piece');
+    if (wanted) {
+      var target = document.querySelector('[data-lb][data-slug="' + wanted.replace(/[^a-z0-9-]/gi, '') + '"]');
+      if (target) open(target);
+    }
+  }
 })();

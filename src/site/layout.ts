@@ -63,6 +63,26 @@ const NAV: { key: Exclude<NavKey, 'home' | 'hire'>; href: string }[] = [
   { key: 'about', href: '/about' },
 ];
 
+/**
+ * The full-screen viewer, filled by site.js from the clicked tile's data-*
+ * attributes. `details` adds the side panel (title, category, facts).
+ */
+export function lightbox(lang: Lang, details: boolean): SafeHtml {
+  const ui = UI[lang];
+  return html`<dialog class="lightbox${details ? '' : ' no-panel'}" data-lightbox aria-labelledby="lb-title">
+  <div class="lb-stage"><div class="lb-media" data-lb-media></div></div>
+  <aside class="lb-panel" ${details ? '' : raw('hidden')}>
+    <p class="lbl" data-lb-cat></p>
+    <h2 id="lb-title" class="lb-title" data-lb-title></h2>
+    <dl class="lb-facts" data-lb-facts></dl>
+  </aside>
+  <p class="lbl lb-count" data-lb-count aria-live="polite"></p>
+  <button type="button" class="lb-btn lb-close" data-lb-close aria-label="${ui.close}">${icon.close}</button>
+  <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="${ui.prev}">${icon.left}</button>
+  <button type="button" class="lb-btn lb-next" data-lb-next aria-label="${ui.next}">${icon.right}</button>
+</dialog>`;
+}
+
 function header(lang: Lang, active: NavKey): SafeHtml {
   const ui = UI[lang];
   return html`<div class="capsule-wrap">
