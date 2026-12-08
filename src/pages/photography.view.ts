@@ -1,0 +1,83 @@
+import { EVENTS } from '../content/data.js';
+import { html } from '../site/html.js';
+import type { Lang, Localized } from '../site/i18n.js';
+import { media, renderPage } from '../site/layout.js';
+
+const TEXT: Localized<{
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  events: (n: number) => string;
+  photos: (n: number) => string;
+  open: string;
+  soon: string;
+  behind: string;
+  lensAlt: string;
+}> = {
+  en: {
+    title: 'Photography — NDI BRAIN WEBJE',
+    description: 'Event photography by Ndi Brain Webje: every event told through the lens.',
+    heading: 'Photography',
+    intro: 'Events told through the lens. Every event teaches me something about composition, light, timing and visual storytelling.',
+    events: (n) => `${n} ${n === 1 ? 'event' : 'events'}`,
+    photos: (n) => `${n} photos`,
+    open: 'Open the event',
+    soon: 'More coming soon',
+    behind: 'Behind the lens',
+    lensAlt: 'Ndi Brain Webje photographing an event',
+  },
+  fr: {
+    title: 'Photographie — NDI BRAIN WEBJE',
+    description: 'Photographie d’événements par Ndi Brain Webje : chaque événement raconté par l’objectif.',
+    heading: 'Photographie',
+    intro: 'Des événements racontés par l’objectif. Chaque événement m’apprend la composition, la lumière, le timing et la narration visuelle.',
+    events: (n) => `${n} ${n === 1 ? 'événement' : 'événements'}`,
+    photos: (n) => `${n} photos`,
+    open: 'Voir l’événement',
+    soon: 'D’autres arrivent bientôt',
+    behind: 'Derrière l’objectif',
+    lensAlt: 'Ndi Brain Webje photographiant un événement',
+  },
+};
+
+const BEHIND = ['/img/lens-02.jpg', '/img/lens-06.jpg', '/img/lens-08.jpg', '/img/lens-05.jpg'];
+
+export function renderPhotography(lang: Lang): string {
+  const T = TEXT[lang];
+  const body = html`
+<section class="page-head">
+  <div class="wide">
+    <p class="lbl in">${T.heading} · ${T.events(EVENTS.length)}</p>
+    <h1 class="display-page"><span class="ln"><span class="rise">${T.heading}</span></span></h1>
+    <p class="lead in" style="animation-delay:.2s">${T.intro}</p>
+  </div>
+</section>
+
+<section class="band-bg sec-tight">
+  <div class="wide">
+    <ul class="events">${EVENTS.map((e, i) => {
+      const meta = `${e.place} · ${e.moments.map((m) => m.label[lang]).join(', ')} · ${T.photos(e.photos.length)}`;
+      return html`<li class="${i === 0 ? 'featured' : ''}">
+        <a class="tile event-tile" href="/photography/${e.slug}" aria-label="${e.title[lang]}, ${meta}">
+          ${media(e.cover, lang)}<div class="shade"></div>
+          <span class="lbl tile-year">${e.year}</span>
+          <p class="event-name">${e.title[lang]}</p>
+          <div class="det" aria-hidden="true"><p class="det-text">${e.summary[lang]}</p><p class="lbl">${e.role[lang]}</p><p class="lbl accent">${T.open} ↗</p></div>
+        </a>
+        <p class="lbl card-meta">${meta}</p>
+      </li>`;
+    })}</ul>
+    ${EVENTS.length === 1 ? html`<p class="lbl soon rv">— ${T.soon} —</p>` : ''}
+  </div>
+</section>
+
+<section class="band-bg sec-tight" aria-labelledby="behind-title">
+  <div class="wide">
+    <h2 id="behind-title" class="lbl rv behind-label">${T.behind}</h2>
+    <ul class="behind">${BEHIND.map((src) => html`<li class="rv"><img src="${src}" alt="${T.lensAlt}" loading="lazy"></li>`)}</ul>
+  </div>
+</section>`;
+
+  return renderPage({ lang, title: T.title, description: T.description, active: 'photo', body, contact: 'bga' });
+}

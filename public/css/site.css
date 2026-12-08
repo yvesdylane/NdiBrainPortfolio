@@ -332,3 +332,21 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
   .masonry.three { columns: 2; }
 }
 @media (max-width: 560px) { .masonry.two, .masonry.three { columns: 1; } }
+
+/* ======================= PHOTOGRAPHY ======================= */
+.events { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 24px; }
+.events .featured { grid-column: 1 / -1; }
+.event-tile { aspect-ratio: 16/10; }
+.featured .event-tile { aspect-ratio: 21/9; }
+.event-name { position: absolute; left: 28px; right: 28px; bottom: 20px; font: 400 clamp(56px, 6vw, 96px)/.9 var(--display); text-transform: uppercase; }
+.event-tile .det { padding: 32px; }
+.event-tile .det .lbl { margin-top: 8px; }
+.soon { margin-top: 96px; text-align: center; }
+.behind-label { margin-bottom: 20px; }
+.behind { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 12px; }
+.behind img { width: 100%; height: 320px; object-fit: cover; object-position: center 30%; }
+@media (max-width: 1040px) {
+  .events { grid-template-columns: 1fr; }
+  .behind { grid-template-columns: 1fr 1fr; }
+  .behind img { height: 240px; }
+}

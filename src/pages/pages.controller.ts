@@ -4,6 +4,7 @@ import { pickLang, type Lang } from '../site/i18n.js';
 import { renderHome } from './home.view.js';
 import { renderWork } from './work.view.js';
 import { renderProject } from './project.view.js';
+import { renderPhotography } from './photography.view.js';
 
 /** The language for this request: the visitor's choice, else their browser's. */
 export function langOf(req: Request): Lang {
@@ -35,5 +36,12 @@ export class PagesController {
     const page = renderProject(langOf(req), slug);
     if (!page) throw new NotFoundException();
     return page;
+  }
+
+  @Get('photography')
+  @Header('Content-Type', HTML)
+  @Header('Vary', 'Accept-Language, Cookie')
+  photography(@Req() req: Request): string {
+    return renderPhotography(langOf(req));
   }
 }
