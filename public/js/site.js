@@ -71,6 +71,7 @@
     var count = gallery.querySelector('[data-count]');
     var many = list && list.getAttribute('data-count-label');
     var one = list && list.getAttribute('data-count-one');
+    var param = gallery.getAttribute('data-param') || 'category';
     gallery.querySelectorAll('[data-filter]').forEach(function (pill) {
       pill.addEventListener('click', function (e) {
         e.preventDefault();
@@ -86,7 +87,7 @@
         });
         if (count && many) count.textContent = shown === 1 ? one : many.replace(/\d+/, String(shown));
         var url = new URL(location.href);
-        if (key === 'all') url.searchParams.delete('category'); else url.searchParams.set('category', key);
+        if (key === 'all') url.searchParams.delete(param); else url.searchParams.set(param, key);
         url.hash = '';
         history.replaceState(null, '', url);
       });

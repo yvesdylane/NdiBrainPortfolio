@@ -350,3 +350,15 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
   .behind { grid-template-columns: 1fr 1fr; }
   .behind img { height: 240px; }
 }
+
+/* ======================= EVENT ======================= */
+.gallery-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 48px 0 24px; scroll-margin-top: 96px; }
+.gallery-bar .filters { margin: 0; }
+.gallery-bar .pill:not([aria-current="true"]) { background: var(--sf); }
+#photos { scroll-margin-top: 160px; }
+.credits { padding: 96px clamp(16px, 3vw, 32px); }
+.credit-rows { margin-top: 24px; }
+.credit-rows .row { cursor: default; }
+.credits-cta { margin-top: 32px; }
+.next-empty { aspect-ratio: 21/9; border: 1.5px dashed var(--bd); display: grid; place-items: center; }
+.next-empty p { font: 400 clamp(56px, 6vw, 96px)/.9 var(--display); text-transform: uppercase; color: var(--mu); }

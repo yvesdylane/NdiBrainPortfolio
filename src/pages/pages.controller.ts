@@ -5,6 +5,7 @@ import { renderHome } from './home.view.js';
 import { renderWork } from './work.view.js';
 import { renderProject } from './project.view.js';
 import { renderPhotography } from './photography.view.js';
+import { renderEvent } from './event.view.js';
 
 /** The language for this request: the visitor's choice, else their browser's. */
 export function langOf(req: Request): Lang {
@@ -43,5 +44,14 @@ export class PagesController {
   @Header('Vary', 'Accept-Language, Cookie')
   photography(@Req() req: Request): string {
     return renderPhotography(langOf(req));
+  }
+
+  @Get('photography/:slug')
+  @Header('Content-Type', HTML)
+  @Header('Vary', 'Accept-Language, Cookie')
+  event(@Req() req: Request, @Param('slug') slug: string, @Query('moment') moment?: string): string {
+    const page = renderEvent(langOf(req), slug, moment);
+    if (!page) throw new NotFoundException();
+    return page;
   }
 }
