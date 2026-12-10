@@ -120,10 +120,27 @@
       index = (i + current.length) % current.length;
       var el = current[index];
       var src = el.getAttribute('data-src');
+      var avif = el.getAttribute('data-avif');
       var title = el.getAttribute('data-title') || '';
       stage.innerHTML = '';
       var node;
-      if (src) {
+      if (avif) {
+        // Large version: AVIF picked by screen size, WebP for older browsers, blurred preview meanwhile.
+        node = document.createElement('picture');
+        var source = document.createElement('source');
+        source.type = 'image/avif';
+        source.srcset = avif;
+        source.sizes = '(max-width: 1040px) 100vw, calc(100vw - 600px)';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = title;
+        big.width = Number(el.getAttribute('data-w')) || 0;
+        big.height = Number(el.getAttribute('data-h')) || 0;
+        var preview = el.getAttribute('data-preview');
+        if (preview) big.style.background = 'url(' + preview + ') center/cover no-repeat';
+        node.appendChild(source);
+        node.appendChild(big);
+      } else if (src) {
         node = document.createElement('img');
         node.src = src;
         node.alt = title;

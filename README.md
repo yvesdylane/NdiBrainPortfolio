@@ -34,6 +34,16 @@ Everything shown on the site lives in two files:
 
 Page-specific words sit at the top of each `src/pages/*.view.ts`, in English and French.
 
+## Work images
+
+Original images are far too heavy for the web (and the repo is public), so they stay on the computer:
+
+1. Put each client's images in `originals/<Client name>/` (sub-folders are fine). `originals/` is git-ignored.
+2. Run `npm run images`. Each image becomes AVIF at 640 / 1280 / 2048 px plus WebP at 640 / 1280 in `public/img/work/<client>/`, with a tiny blurred preview, all listed in `src/content/images.generated.ts`. Only new or changed originals are processed (`-- --force` rebuilds all).
+3. Refer to an image in `src/content/data.ts` by its id, `<client>/<file-name-slug>` (e.g. `cicfest/vip-table-1`), through `img:`.
+
+Pages then serve the right size for each screen (`<picture>`, `srcset`), show the blurred preview instantly, reserve the space so nothing jumps, and load the 2048 px version only in the full-screen viewer.
+
 ## How it works
 
 - **Language**: the EN/FR switch stores a `lang` cookie; without it, the browser's `Accept-Language` decides (`src/site/i18n.ts`).

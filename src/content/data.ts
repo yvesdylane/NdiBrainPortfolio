@@ -20,6 +20,9 @@ export interface Media {
   /** width / height */
   ratio: number;
   tone: string;
+  /** A managed work image id (`<client>/<slug>`), produced by `npm run images`. */
+  img?: string;
+  /** A plain file under public/ (small site images). */
   image?: string;
   alt?: Localized;
 }

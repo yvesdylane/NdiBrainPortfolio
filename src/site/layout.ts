@@ -1,5 +1,6 @@
 import { CONTACT, UI } from '../content/ui.js';
 import type { Media } from '../content/data.js';
+import { image, srcset, url, type ManagedImage } from '../content/images.js';
 import { asset } from './assets.js';
 import { baseGraph, jsonLd, OG_LOCALE, pageUrl, SHARE_IMAGE, siteUrl } from './seo.js';
 import { html, raw, type SafeHtml } from './html.js';
@@ -51,8 +52,35 @@ export function roll(text: string): SafeHtml {
   return html`<span class="roll"><span data-t="${text}">${text}</span></span>`;
 }
 
-/** An image, or a placeholder of the same shape and tone until one is supplied. */
-export function media(m: Media, lang: Lang, extraClass = ''): SafeHtml {
+export interface PictureOptions {
+  /** How wide the image shows, for the browser to pick a size (the `sizes` attribute). */
+  sizes?: string;
+  /** Above the fold: load at once and first. */
+  eager?: boolean;
+  alt?: string;
+  className?: string;
+}
+
+/**
+ * A managed work image: AVIF at several sizes, WebP fallback, real width and
+ * height (no layout jump), lazy by default. While it loads, a tiny blurred
+ * preview painted as its background shows instead of an empty box.
+ */
+export function picture(img: ManagedImage, o: PictureOptions = {}): SafeHtml {
+  const sizes = o.sizes ?? '100vw';
+  const fallback = img.webp[img.webp.length - 1];
+  const bg = img.alpha ? '' : `background:url(${img.preview}) center/cover no-repeat`;
+  return html`<picture><source type="image/avif" srcset="${srcset(img, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(img, 'webp')}" sizes="${sizes}"><img class="im ${o.className ?? ''}" src="${url(img, fallback, 'webp')}" width="${img.width}" height="${img.height}" alt="${o.alt ?? ''}" ${o.eager ? raw('loading="eager" fetchpriority="high"') : raw('loading="lazy"')} decoding="async" style="${bg}"></picture>`;
+}
+
+/** data-* attributes that let the full-screen viewer load the large version. */
+export function viewerData(img: ManagedImage): SafeHtml {
+  return html`data-avif="${srcset(img, 'avif')}" data-src="${url(img, img.webp[img.webp.length - 1], 'webp')}" data-w="${img.width}" data-h="${img.height}" data-preview="${img.alpha ? '' : img.preview}"`;
+}
+
+/** An image: a managed work image, a plain file, or a placeholder of the same shape and tone. */
+export function media(m: Media, lang: Lang, extraClass = '', o: PictureOptions = {}): SafeHtml {
+  if (m.img) return picture(image(m.img), { ...o, alt: o.alt ?? (m.alt ? m.alt[lang] : ''), className: extraClass });
   if (m.image) {
     return html`<img class="im ${extraClass}" src="${m.image}" alt="${m.alt ? m.alt[lang] : ''}" loading="lazy">`;
   }

@@ -30,3 +30,9 @@ npm-debug.log*
 .temp
 .tmp
 *.tsbuildinfo
+
+# Original work images (huge; kept on the computer — see README)
+/originals/
+*.rar
+*.zip
+/.imgpreview/
