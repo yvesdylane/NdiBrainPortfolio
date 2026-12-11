@@ -49,7 +49,7 @@ export interface Project {
   overview: Localized;
   story: Localized;
   cover: Media;
-  gallery: (Media & { title: Localized })[];
+  gallery: (Media & { title?: Localized })[];
 }
 
 export const TONES = ['#C8A97A', '#8C7259', '#D9C6A5', '#6F6152', '#B58E5B', '#A39581', '#7C8A86', '#C48F6B', '#5E5A52', '#BFA27E', '#9C8466', '#D2B48C'];
@@ -78,6 +78,10 @@ const coverOf = (client: string, slug: string, focus?: string): Media => {
   if (!line) throw new Error(`No image "${slug}" for "${client}"`);
   return { ...workMedia(work, line, 0), ratio: 16 / 10, focus };
 };
+
+/** Same-shaped placeholders for a project whose images are not supplied yet. */
+const placeholderGallery = (seed: number): Media[] =>
+  [1.33, 0.8, 1.5, 0.75, 1, 1.33].map((ratio, i) => ({ ratio, tone: tone(seed + i * 5) }));
 
 const STORY_TODO: Localized = {
   en: '[Add the story of this project: the challenge, the idea and the result, in a few sentences.]',
@@ -246,6 +250,61 @@ export const PROJECTS: Project[] = [
     story: STORY_TODO,
     cover: coverOf('yaje-academy', 'yaje-1'),
     gallery: galleryOf('yaje-academy'),
+  },
+  // Projects still waiting for their images: placeholders until they are supplied.
+  {
+    slug: 'ict4africa',
+    title: 'ICT4Africa',
+    year: '2024',
+    disciplines: { en: 'Events · Digital campaigns', fr: 'Événements · Campagnes digitales' },
+    blurb: { en: 'Conference and technology event communication.', fr: 'Communication de conférences et d’événements technologiques.' },
+    client: 'ICT4Africa',
+    role: { en: 'Media, Communications and Public Relations committee', fr: 'Comité médias, communication et relations publiques' },
+    years: { en: '2024', fr: '2024' },
+    deliverables: { en: ['Conference visuals', 'Digital campaigns', 'Media'], fr: ['Visuels de conférence', 'Campagnes digitales', 'Médias'] },
+    overview: {
+      en: 'Communication for a technology conference: visuals, campaigns and media as part of the communications committee.',
+      fr: 'La communication d’une conférence technologique : visuels, campagnes et médias au sein du comité de communication.',
+    },
+    story: STORY_TODO,
+    cover: { ratio: 16 / 10, tone: '#7C8A86' },
+    gallery: placeholderGallery(5),
+  },
+  {
+    slug: 'b-graphfix',
+    title: 'B GRAPHFIX',
+    year: '2022 —',
+    disciplines: { en: 'Branding · Commercial', fr: 'Identité · Commercial' },
+    blurb: { en: 'Branding, commercial design and creative projects.', fr: 'Identité de marque, design commercial et projets créatifs.' },
+    client: 'B GRAPHFIX',
+    role: { en: 'Founder and designer', fr: 'Fondateur et designer' },
+    years: { en: '2022 — Present', fr: '2022 — Aujourd’hui' },
+    deliverables: { en: ['Brand system', 'Stationery', 'Commercial design'], fr: ['Système de marque', 'Papeterie', 'Design commercial'] },
+    overview: {
+      en: 'My creative design identity: graphic design, branding, visual communication and commercial creative solutions.',
+      fr: 'Mon identité de design créatif : design graphique, identité de marque, communication visuelle et solutions créatives commerciales.',
+    },
+    story: STORY_TODO,
+    cover: { ratio: 16 / 10, tone: '#141414', image: '/img/graphfix-banner.jpg', alt: { en: 'B GRAPHFIX banner', fr: 'Bannière B GRAPHFIX' } },
+    gallery: placeholderGallery(9),
+  },
+  {
+    slug: 'other-creative-projects',
+    title: 'Other creative projects',
+    year: '2025',
+    disciplines: { en: 'Commercial · Social media', fr: 'Commercial · Réseaux sociaux' },
+    blurb: { en: 'Selected client and commercial work.', fr: 'Une sélection de travaux pour des clients.' },
+    client: 'Various clients',
+    role: { en: 'Graphic designer', fr: 'Graphiste' },
+    years: { en: '2019 — Present', fr: '2019 — Aujourd’hui' },
+    deliverables: { en: ['Flyers and posters', 'Social media', 'Print'], fr: ['Flyers et affiches', 'Réseaux sociaux', 'Impression'] },
+    overview: {
+      en: 'A selection of commercial work for businesses and individuals: flyers, posters, social media and print.',
+      fr: 'Une sélection de travaux commerciaux pour entreprises et particuliers : flyers, affiches, réseaux sociaux et impression.',
+    },
+    story: STORY_TODO,
+    cover: { ratio: 16 / 10, tone: '#A39581' },
+    gallery: placeholderGallery(11),
   },
 ];
 

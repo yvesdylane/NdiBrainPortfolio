@@ -130,9 +130,8 @@ const DOODLES = raw(
   ].join(''),
 );
 
-/** A hero polaroid showing a piece of real work (small, loaded at once). */
-function frame(cls: string, id: string, delay: number) {
-  return html`<figure class="frame ${cls}" style="animation-delay:${delay}s">${picture(image(id), { sizes: '220px', eager: true })}</figure>`;
+function frame(cls: string, src: string, alt: string, delay: number) {
+  return html`<figure class="frame ${cls}" style="animation-delay:${delay}s"><img src="${src}" alt="${alt}" loading="eager"></figure>`;
 }
 
 export function renderHome(lang: Lang): string {
@@ -144,10 +143,10 @@ export function renderHome(lang: Lang): string {
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-art" aria-hidden="true" data-field>
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${DOODLES}</svg>
-    ${frame('f1', 'cicfest/cicfest-get-ready-flyer-1', 1.1)}
-    ${frame('f2', 'pink-gala/dsc08585', 1.2)}
-    ${frame('f3', 'bold-impact/logo-on-the-builiding-mockup-1', 1.3)}
-    ${frame('f4', 'ict-university/new-fall-flyer-2026-1', 1.4)}
+    ${frame('f1', '/img/lens-07.jpg', '', 1.1)}
+    ${frame('f2', '/img/lens-01.jpg', '', 1.2)}
+    ${frame('f3', '/img/graphfix-banner.jpg', '', 1.3)}
+    ${frame('f4', '/img/lens-04.jpg', '', 1.4)}
     <figure class="frame f5 frame-mark" style="animation-delay:1.5s"><img src="/img/mark-dark.png" alt=""></figure>
   </div>
   <div class="hero-text">

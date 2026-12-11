@@ -32,7 +32,6 @@ describe('Work page (e2e)', () => {
     const res = await request(app.getHttpServer()).get('/work').expect(200);
     expect(res.text.match(/class="tile piece has-img"/g)).toHaveLength(PIECES.length);
     expect(res.text).toContain('/img/work/bold-impact/the-bold-agenda-640.avif 640w');
-    expect(res.text).not.toContain('ICT4Africa');
     // Transparent logos get a backing in the grid and in the viewer.
     expect(res.text).toMatch(/class="im fit"[^>]*style="background:#F4F2EE"/);
     expect(res.text).toContain('data-bg="#141414"');

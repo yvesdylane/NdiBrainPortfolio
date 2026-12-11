@@ -28,9 +28,12 @@ describe('work catalogue', () => {
     expect(PIECES).toHaveLength(listed.length - photos);
   });
 
-  it('gives every project a real cover and its client’s full set', () => {
-    expect(PROJECTS).toHaveLength(7);
-    for (const p of PROJECTS) {
+  it('gives every client project a real cover and its full set, before the projects still waiting for images', () => {
+    const withImages = PROJECTS.filter((p) => p.cover.img);
+    expect(withImages.map((p) => p.slug)).toHaveLength(WORK.length);
+    expect(PROJECTS.slice(0, withImages.length)).toEqual(withImages);
+    expect(PROJECTS.slice(withImages.length).map((p) => p.slug)).toEqual(['ict4africa', 'b-graphfix', 'other-creative-projects']);
+    for (const p of withImages) {
       expect(p.cover.img, p.slug).toBeTruthy();
       expect(p.gallery.length, p.slug).toBeGreaterThan(0);
       expect(p.gallery.every((m) => m.img), p.slug).toBe(true);

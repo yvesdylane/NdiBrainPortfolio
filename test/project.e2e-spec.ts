@@ -34,8 +34,10 @@ describe('Project page (e2e)', () => {
     expect(res.text).toContain('og:image" content="https://ndibrainwebje.com/img/work/cicfest/stage-branding-3-1280.webp"');
   });
 
-  it.each(['ict4africa', 'b-graphfix', 'other-creative-projects'])('no longer lists %s as a project', async (slug) => {
-    await request(app.getHttpServer()).get(`/work/${slug}`).expect(404);
+  it('keeps a project without images yet, on placeholders', async () => {
+    const res = await request(app.getHttpServer()).get('/work/ict4africa').expect(200);
+    expect(res.text).toContain('ICT4Africa');
+    expect(res.text).not.toContain('data-avif="');
   });
 
   it('is translated', async () => {
