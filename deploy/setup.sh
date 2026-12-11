@@ -51,12 +51,16 @@ step "Building the site as $APP_USER"
 sudo -u "$APP_USER" -H bash -c "cd '$APP_DIR' && npm ci --no-audit --no-fund && npm run build"
 
 step "Service $SERVICE on 127.0.0.1:$PORT"
-cat > /etc/$SERVICE.env <<EOF
-NODE_ENV=production
-PORT=$PORT
-HOST=127.0.0.1
-SITE_URL=https://$DOMAIN
-EOF
+# Keep settings added by hand (SMTP_URL, ENQUIRY_TO…); rewrite only the ones managed here.
+extra="$(grep -vE '^(NODE_ENV|PORT|HOST|SITE_URL)=' /etc/$SERVICE.env 2>/dev/null || true)"
+{
+  echo "NODE_ENV=production"
+  echo "PORT=$PORT"
+  echo "HOST=127.0.0.1"
+  echo "SITE_URL=https://$DOMAIN"
+  [[ -n "$extra" ]] && echo "$extra"
+} > /etc/$SERVICE.env
+chmod 600 /etc/$SERVICE.env
 cat > /etc/systemd/system/$SERVICE.service <<EOF
 [Unit]
 Description=NDI BRAIN WEBJE portfolio ($DOMAIN)

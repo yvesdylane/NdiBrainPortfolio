@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { LogMailTransport, MailModule, SmtpTransport } from '@nestjs/mail';
 import { createObserveModule } from '@nestjs/observe';
 import { PagesModule } from './pages/pages.module.js';
 
@@ -6,6 +7,14 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+    // Enquiry emails. SMTP_URL (e.g. smtps://user%40gmail.com:app-password@smtp.gmail.com:465)
+    // turns on real delivery; without it, mail is only logged. Set it on the server, never in git.
+    MailModule.forRootAsync({
+      useFactory: () => ({
+        transport: process.env.SMTP_URL ? new SmtpTransport({ url: process.env.SMTP_URL }) : new LogMailTransport({ body: false }),
+        from: process.env.MAIL_FROM || 'NDI BRAIN WEBJE website <ndibrain22@gmail.com>',
+      }),
+    }),
     PagesModule,
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,

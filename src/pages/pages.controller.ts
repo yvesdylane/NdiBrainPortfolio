@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, Logger, NotFoundException, Param, Post, Query, Req, Res } from '@nestjs/common';
+import { Body, Controller, Get, Header, NotFoundException, Param, Post, Query, Req, Res } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { pickLang, type Lang } from '../site/i18n.js';
 import { renderHome } from './home.view.js';
@@ -9,6 +9,7 @@ import { renderEvent } from './event.view.js';
 import { renderEcosystem } from './ecosystem.view.js';
 import { renderAbout } from './about.view.js';
 import { renderHire } from './hire.view.js';
+import { EnquiriesService } from './enquiries.service.js';
 import { validateEnquiry, type EnquiryInput } from './enquiry.js';
 
 /** The language for this request: the visitor's choice, else their browser's. */
@@ -20,7 +21,7 @@ const HTML = 'text/html; charset=utf-8';
 
 @Controller()
 export class PagesController {
-  private readonly logger = new Logger('Enquiries');
+  constructor(private readonly enquiries: EnquiriesService) {}
 
   @Get()
   @Header('Content-Type', HTML)
@@ -83,22 +84,19 @@ export class PagesController {
   }
 
   /**
-   * The enquiry form. A valid enquiry is logged (email delivery comes once an
-   * address is configured) and the visitor is redirected to the thank-you
+   * The enquiry form. A valid enquiry is saved and emailed to the owner (see
+   * EnquiriesService), and the visitor is redirected to the thank-you
    * state, so reloading never sends it twice. An invalid one re-shows the
    * form with the visitor's input and the errors.
    */
   @Post('work-with-me')
-  enquire(@Req() req: Request, @Res() res: Response, @Body() body: EnquiryInput): void {
+  async enquire(@Req() req: Request, @Res() res: Response, @Body() body: EnquiryInput): Promise<void> {
     const result = validateEnquiry(body ?? {});
     if (!result.ok) {
       res.status(400).type('html').send(renderHire(langOf(req), { values: result.values, errors: result.errors }));
       return;
     }
-    if (!result.bot) {
-      const e = result.enquiry;
-      this.logger.log(`New enquiry from ${e.name} <${e.email}>${e.organisation ? ` (${e.organisation})` : ''} — ${e.service || 'no service'}, ${e.timeline || 'no timeline'}: ${e.message}`);
-    }
+    if (!result.bot) await this.enquiries.receive(result.enquiry, langOf(req));
     res.redirect(303, '/work-with-me?sent=1#enquiry');
   }
 }

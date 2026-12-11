@@ -8,8 +8,11 @@ import { LIMITS, TIMELINES, type Enquiry, type EnquiryError, type EnquiryField }
 const TEXT: Localized<{
   title: string;
   description: string;
+  label: string;
   heading: string;
-  intro: string;
+  intro: string[];
+  talk: string;
+  messageHint: string;
   design: string;
   askDesign: string;
   formLabel: string;
@@ -33,8 +36,15 @@ const TEXT: Localized<{
   en: {
     title: 'Graphic Designer in Yaoundé — Logo, Branding & Print | Ndi Brain Webje',
     description: 'Need a graphic designer in Yaoundé or anywhere in Cameroon? Logo and brand identity, flyers and posters, magazines, event branding, websites, print and event photography by Ndi Brain Webje.',
-    heading: 'Work with me',
-    intro: 'Every service starts with a conversation about your goals. Pick a service, then tell me about your project below — or write on WhatsApp.',
+    label: 'Work with me',
+    heading: 'Let’s create something meaningful.',
+    intro: [
+      'Every great project begins with an idea. Whether you are building a brand, developing an institutional publication, planning an event or looking for creative visual solutions, I would love to hear what you have in mind.',
+      'I work with businesses, institutions, organisations and individuals to turn ideas into clear, thoughtful and impactful visual experiences.',
+      'Tell me about your project, your goals and what you would like to achieve. Let’s explore how we can bring it to life.',
+    ],
+    talk: 'Have a project in mind? Let’s talk.',
+    messageHint: 'What is the project, who is it for, and what would you like it to achieve?',
     design: 'Services',
     askDesign: 'Start an enquiry',
     formLabel: 'Project enquiry',
@@ -44,14 +54,14 @@ const TEXT: Localized<{
     directText: 'Message me on WhatsApp or by email and I will reply quickly.',
     cv: 'Download my CV',
     note: 'I usually reply within a day.',
-    fields: { name: 'Full name', email: 'Email', organisation: 'Organisation', service: 'Service needed', timeline: 'Timeline', message: 'Project description' },
+    fields: { name: 'Full name', email: 'Email address', organisation: 'Organisation', service: 'Service needed', timeline: 'Timeline', message: 'Project description', reference: 'Website or reference link', budget: 'Approximate budget' },
     optional: 'optional',
     choose: 'Choose a service',
     other: 'Other',
     timelines: { flexible: 'Flexible', asap: 'As soon as possible', month: 'Within a month', quarter: 'In 1–3 months' },
     send: 'Send enquiry',
-    sent: 'Thank you — your enquiry is in.',
-    sentText: 'I’ll read it and reply by email, usually within a day.',
+    sent: 'Thank you — your enquiry has been received.',
+    sentText: 'I’ll read it and reply to the email address you gave, usually within a day. For anything urgent, message me on WhatsApp.',
     fix: 'Please check the highlighted fields.',
     errors: {
       required: 'Please fill this in.',
@@ -64,8 +74,15 @@ const TEXT: Localized<{
   fr: {
     title: 'Graphiste à Yaoundé — logo, identité visuelle, impression | Ndi Brain Webje',
     description: 'Besoin d’un graphiste à Yaoundé ou ailleurs au Cameroun ? Création de logo et identité visuelle, flyers et affiches, magazines, événements, sites web, impression et photographie par Ndi Brain Webje.',
-    heading: 'Travaillons ensemble',
-    intro: 'Chaque service commence par une conversation sur vos objectifs. Choisissez un service, puis parlez-moi de votre projet ci-dessous — ou écrivez sur WhatsApp.',
+    label: 'Travaillons ensemble',
+    heading: 'Créons quelque chose qui compte.',
+    intro: [
+      'Tout grand projet commence par une idée. Que vous construisiez une marque, prépariez une publication institutionnelle, organisiez un événement ou cherchiez des solutions visuelles créatives, j’aimerais savoir ce que vous avez en tête.',
+      'Je travaille avec des entreprises, des institutions, des organisations et des particuliers pour transformer les idées en expériences visuelles claires, réfléchies et marquantes.',
+      'Parlez-moi de votre projet, de vos objectifs et de ce que vous souhaitez accomplir. Voyons ensemble comment lui donner vie.',
+    ],
+    talk: 'Un projet en tête ? Parlons-en.',
+    messageHint: 'De quel projet s’agit-il, pour qui, et que doit-il accomplir ?',
     design: 'Services',
     askDesign: 'Faire une demande',
     formLabel: 'Demande de projet',
@@ -75,14 +92,14 @@ const TEXT: Localized<{
     directText: 'Écrivez-moi sur WhatsApp ou par email, je réponds rapidement.',
     cv: 'Télécharger mon CV',
     note: 'Je réponds généralement sous 24 h.',
-    fields: { name: 'Nom complet', email: 'Email', organisation: 'Organisation', service: 'Service souhaité', timeline: 'Délai', message: 'Description du projet' },
+    fields: { name: 'Nom complet', email: 'Adresse email', organisation: 'Organisation', service: 'Service souhaité', timeline: 'Délai', message: 'Description du projet', reference: 'Site web ou lien de référence', budget: 'Budget approximatif' },
     optional: 'facultatif',
     choose: 'Choisir un service',
     other: 'Autre',
     timelines: { flexible: 'Flexible', asap: 'Dès que possible', month: 'Sous un mois', quarter: 'D’ici 1 à 3 mois' },
     send: 'Envoyer la demande',
-    sent: 'Merci — votre demande est bien arrivée.',
-    sentText: 'Je la lis et je vous réponds par email, généralement sous 24 h.',
+    sent: 'Merci — votre demande a bien été reçue.',
+    sentText: 'Je la lis et je vous réponds à l’adresse email indiquée, généralement sous 24 h. En cas d’urgence, écrivez-moi sur WhatsApp.',
     fix: 'Merci de vérifier les champs signalés.',
     errors: {
       required: 'Merci de remplir ce champ.',
@@ -141,7 +158,9 @@ export function renderHire(lang: Lang, state: FormState = {}): string {
       ${field('timeline', html`<select id="f-timeline" name="timeline" ${aria('timeline')}>${TIMELINES.map(
         (k) => html`<option value="${k}" ${v.timeline === k ? raw('selected') : ''}>${T.timelines[k]}</option>`,
       )}</select>`, { optional: true, wide: true })}
-      ${field('message', html`<textarea id="f-message" name="message" rows="6" required maxlength="${LIMITS.message}" ${aria('message')}>${v.message ?? ''}</textarea>`, { wide: true })}
+      ${field('message', html`<p class="fld-hint" id="h-message">${T.messageHint}</p><textarea id="f-message" name="message" rows="8" required maxlength="${LIMITS.message}" ${raw(err.message ? 'aria-invalid="true" aria-describedby="h-message e-message"' : 'aria-describedby="h-message"')}>${v.message ?? ''}</textarea>`, { wide: true })}
+      ${field('reference', html`<input id="f-reference" name="reference" type="text" inputmode="url" maxlength="${LIMITS.reference}" placeholder="https://" value="${v.reference ?? ''}" ${aria('reference')}>`, { optional: true })}
+      ${field('budget', html`<input id="f-budget" name="budget" type="text" maxlength="${LIMITS.budget}" value="${v.budget ?? ''}" ${aria('budget')}>`, { optional: true })}
       <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="wide-fld"><button type="submit" class="btn p lg">${T.send} ${icon.arrow()}</button></div>
     </form>`;
@@ -149,9 +168,10 @@ export function renderHire(lang: Lang, state: FormState = {}): string {
   const body = html`
 <section class="page-head">
   <div class="wide">
-    <p class="lbl in">${T.heading}</p>
-    <h1 class="display-page"><span class="ln"><span class="rise">${T.heading}</span></span></h1>
-    <p class="lead in" style="animation-delay:.2s">${T.intro}</p>
+    <p class="lbl in">${T.label}</p>
+    <h1 class="display-page two-line-h"><span class="ln"><span class="rise">${T.heading}</span></span></h1>
+    ${T.intro.map((p, i) => html`<p class="lead in" style="animation-delay:${0.2 + i * 0.08}s">${p}</p>`)}
+    <p class="talk in" style="animation-delay:.45s"><a href="#enquiry">${T.talk} ${icon.arrow(18)}</a></p>
   </div>
 </section>
 

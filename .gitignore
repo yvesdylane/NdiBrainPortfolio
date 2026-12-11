@@ -36,3 +36,6 @@ npm-debug.log*
 *.rar
 *.zip
 /.imgpreview/
+
+# Enquiries saved on the server
+/data/
