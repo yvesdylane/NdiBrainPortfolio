@@ -79,10 +79,13 @@ export const UI: Localized<UiStrings> = {
  * value hides the link everywhere.
  */
 export const CONTACT = {
-  whatsapp: '', // e.g. 'https://wa.me/2376XXXXXXXX'
+  whatsapp: 'https://wa.me/qr/FR5PYRUVNCESD1',
   email: '', // e.g. 'mailto:hello@ndibrainwebje.com'
-  instagram: '',
-  facebook: '',
-  linkedin: '',
+  instagram: 'https://www.instagram.com/b_graphfix_concepts/',
+  facebook: 'https://www.facebook.com/ndi.brain.1/',
+  linkedin: 'https://www.linkedin.com/in/ndi-brain-w-1289a9268/',
+  tiktok: 'https://www.tiktok.com/@b.graphfix',
+  /** More of his work, hosted on Pixieset. */
+  portfolio: 'https://bgraphfix.pixieset.com/bgraphfixdesigns/',
   cv: '/files/ndi-brain-webje-cv.pdf',
 };

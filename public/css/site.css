@@ -533,3 +533,4 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
   .brand span { font-size: 14px; letter-spacing: .02em; }
   .capsule .chip { padding: 0 7px; }
 }
+.more-work { margin-top: 48px; text-align: center; }

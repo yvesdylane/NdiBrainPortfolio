@@ -1,5 +1,5 @@
 import { CATEGORIES, PIECES, PROJECTS, type CategoryKey } from '../content/data.js';
-import { UI } from '../content/ui.js';
+import { CONTACT, UI } from '../content/ui.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
 import { lightbox, media, mediaViewer, renderPage } from '../site/layout.js';
@@ -15,6 +15,7 @@ const TEXT: Localized<{
   open: string;
   piecesIndex: string;
   pieces: string;
+  more: string;
   all: string;
   filter: string;
   count: (n: number) => string;
@@ -31,6 +32,7 @@ const TEXT: Localized<{
     open: 'View project',
     piecesIndex: '02 — Pieces',
     pieces: 'Every piece',
+    more: 'More of his work on Pixieset',
     all: 'All',
     filter: 'Filter the pieces',
     count: (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`,
@@ -47,6 +49,7 @@ const TEXT: Localized<{
     open: 'Voir le projet',
     piecesIndex: '02 — Pièces',
     pieces: 'Chaque pièce',
+    more: 'Plus de travaux sur Pixieset',
     all: 'Tout',
     filter: 'Filtrer les pièces',
     count: (n) => `${n} ${n === 1 ? 'pièce' : 'pièces'}`,
@@ -118,6 +121,7 @@ export function renderWork(lang: Lang, category?: string): string {
         </button>
       </li>`;
     })}</ul>
+    ${CONTACT.portfolio ? html`<p class="more-work rv"><a class="btn s lg" href="${CONTACT.portfolio}" target="_blank" rel="noopener me">${T.more} ↗</a></p>` : ''}
   </div>
 </section>
 ${lightbox(lang, true)}`;

@@ -158,8 +158,11 @@ function header(lang: Lang, active: NavKey): SafeHtml {
 </div>`;
 }
 
-function link(href: string): string {
-  return href || '#';
+/** External links open in a new tab; missing ones are left out entirely. */
+function out(href: string, content: SafeHtml | string, cls = ''): SafeHtml | string {
+  if (!href) return '';
+  const ext = /^https?:/.test(href);
+  return html`<a ${cls ? raw(`class="${cls}"`) : ''} href="${href}"${ext ? raw(' target="_blank" rel="noopener me"') : ''}>${content}</a>`;
 }
 
 export function contactBlock(lang: Lang, band: 'bg' | 'bga'): SafeHtml {
@@ -170,9 +173,10 @@ export function contactBlock(lang: Lang, band: 'bg' | 'bga'): SafeHtml {
     <h2 id="contact-title" class="display-xl"><span class="ln"><span class="rise">${c.line1}</span></span><span class="ln"><span class="rise">${c.line2}</span></span></h2>
     <p class="lead rv">${c.text}</p>
     <div class="btn-row rv">
-      <a class="btn p lg" href="${link(CONTACT.whatsapp)}">WhatsApp ${icon.arrow()}</a>
-      <a class="btn s lg" href="${link(CONTACT.email)}">Email</a>
-      <a class="btn s lg" href="${link(CONTACT.instagram)}">Instagram</a>
+      ${out(CONTACT.whatsapp, html`WhatsApp ${icon.arrow()}`, 'btn p lg')}
+      ${out(CONTACT.email, 'Email', 'btn s lg')}
+      ${out(CONTACT.instagram, 'Instagram', 'btn s lg')}
+      ${out(CONTACT.linkedin, 'LinkedIn', 'btn s lg')}
     </div>
     <p class="lbl rv">${c.note}</p>
   </div>
@@ -196,13 +200,17 @@ function footer(lang: Lang): SafeHtml {
       <div class="footer-cols">
         <div><p class="lbl">${ui.footer.pages}</p><ul>${pages.map((p) => html`<li><a href="${p.href}">${roll(p.label)}</a></li>`)}</ul></div>
         <div><p class="lbl">${ui.footer.connect}</p><ul>
-          <li><a href="${link(CONTACT.instagram)}">${roll('Instagram')}</a></li>
-          <li><a href="${link(CONTACT.facebook)}">${roll('Facebook')}</a></li>
-          <li><a href="${link(CONTACT.linkedin)}">${roll('LinkedIn')}</a></li>
+          ${[
+            ['Instagram', CONTACT.instagram],
+            ['Facebook', CONTACT.facebook],
+            ['LinkedIn', CONTACT.linkedin],
+            ['TikTok', CONTACT.tiktok],
+            ['Pixieset', CONTACT.portfolio],
+          ].map(([name, href]) => (href ? html`<li>${out(href, roll(name))}</li>` : ''))}
         </ul></div>
         <div><p class="lbl">${ui.footer.contact}</p><ul>
-          <li><a href="${link(CONTACT.whatsapp)}">${roll('WhatsApp')}</a></li>
-          <li><a href="${link(CONTACT.email)}">${roll('Email')}</a></li>
+          ${CONTACT.whatsapp ? html`<li>${out(CONTACT.whatsapp, roll('WhatsApp'))}</li>` : ''}
+          ${CONTACT.email ? html`<li>${out(CONTACT.email, roll('Email'))}</li>` : ''}
           <li><a href="${CONTACT.cv}" download>${roll(ui.footer.cv)} ↓</a></li>
         </ul></div>
       </div>

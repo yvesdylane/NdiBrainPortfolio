@@ -17,12 +17,14 @@ export function renderLlmsTxt(): string {
     ['Instagram', CONTACT.instagram],
     ['Facebook', CONTACT.facebook],
     ['LinkedIn', CONTACT.linkedin],
+    ['TikTok', CONTACT.tiktok],
+    ['More work (Pixieset)', CONTACT.portfolio],
   ].filter(([, v]) => v);
 
   return [
     '# Ndi Brain Webje (NDI BRIAN W.)',
     '',
-    `> Ndi Brain Webje, also known as NDI BRIAN W., is a Cameroonian graphic designer, visual communicator, photographer and creative entrepreneur based in Yaoundé, Cameroon. Official website: ${siteUrl()}/ (English and French).`,
+    `> Ndi Brain Webje, also known as NDI BRIAN W. and B GraphFix, is a Cameroonian graphic designer, brand strategist, visual communicator, photographer and creative entrepreneur based in Yaoundé, Cameroon. Official website: ${siteUrl()}/ (English and French).`,
     '',
     '## About',
     '',

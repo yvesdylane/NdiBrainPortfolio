@@ -10,8 +10,8 @@ export const QUICK_FACTS: { q: Localized; a: Localized }[] = [
   {
     q: { en: 'Who is Ndi Brain Webje?', fr: 'Qui est Ndi Brain Webje ?' },
     a: {
-      en: 'Ndi Brain Webje, also known as NDI BRIAN W., is a Cameroonian graphic designer, visual communicator, photographer and creative entrepreneur based in Yaoundé, Cameroon. He has been designing since 2019 and is the Lead Graphic Designer at The ICT University.',
-      fr: 'Ndi Brain Webje, aussi connu sous le nom de NDI BRIAN W., est un graphiste, communicant visuel, photographe et entrepreneur créatif camerounais basé à Yaoundé, au Cameroun. Il crée depuis 2019 et est le graphiste principal de The ICT University.',
+      en: 'Ndi Brain Webje, also known as NDI BRIAN W. and by his studio name B GraphFix, is a Cameroonian graphic designer, brand strategist, visual communicator, photographer and creative entrepreneur based in Yaoundé, Cameroon. He has been designing since 2019 and is the Lead Graphic Designer at The ICT University in Messassi, Yaoundé.',
+      fr: 'Ndi Brain Webje, aussi connu sous le nom de NDI BRIAN W. et sous son nom de studio B GraphFix, est un graphiste, stratège de marque, communicant visuel, photographe et entrepreneur créatif camerounais basé à Yaoundé, au Cameroun. Il crée depuis 2019 et est le graphiste principal de The ICT University à Messassi, Yaoundé.',
     },
   },
   {
@@ -29,6 +29,20 @@ export const QUICK_FACTS: { q: Localized; a: Localized }[] = [
     },
   },
   {
+    q: { en: 'Where did Ndi Brain Webje study?', fr: 'Où Ndi Brain Webje a-t-il étudié ?' },
+    a: {
+      en: 'He attended Longla Comprehensive College (L.C.C.) Mankon in Bamenda and is pursuing further studies in Computer Graphics and Web Design at Yaoundé International Business School (YIBS). He also learned through self-study, professional training and practice.',
+      fr: 'Il a fréquenté le Longla Comprehensive College (L.C.C.) Mankon à Bamenda et poursuit des études en infographie et design web à Yaoundé International Business School (YIBS). Il s’est aussi formé en autodidacte, par des formations professionnelles et par la pratique.',
+    },
+  },
+  {
+    q: { en: 'Where can I see more of his work?', fr: 'Où voir plus de ses travaux ?' },
+    a: {
+      en: 'On this site, on his Pixieset gallery (bgraphfix.pixieset.com), on Instagram as @b_graphfix_concepts and on TikTok as @b.graphfix.',
+      fr: 'Sur ce site, sur sa galerie Pixieset (bgraphfix.pixieset.com), sur Instagram (@b_graphfix_concepts) et sur TikTok (@b.graphfix).',
+    },
+  },
+  {
     q: { en: 'Where is Ndi Brain Webje based?', fr: 'Où est basé Ndi Brain Webje ?' },
     a: {
       en: 'In Yaoundé, Cameroon. He works with clients in Cameroon and abroad, such as CICFEST UK in the United Kingdom, in English and French.',
@@ -38,8 +52,8 @@ export const QUICK_FACTS: { q: Localized; a: Localized }[] = [
   {
     q: { en: 'How can I hire Ndi Brain Webje?', fr: 'Comment engager Ndi Brain Webje ?' },
     a: {
-      en: 'Send a project or event enquiry through the form on the “Work with me” page of ndibrainwebje.com.',
-      fr: 'Envoyez votre demande de projet ou d’événement avec le formulaire de la page « Travaillons ensemble » sur ndibrainwebje.com.',
+      en: 'Send a project or event enquiry through the form on the “Work with me” page of ndibrainwebje.com, or message him on WhatsApp or LinkedIn.',
+      fr: 'Envoyez votre demande de projet ou d’événement avec le formulaire de la page « Travaillons ensemble » sur ndibrainwebje.com, ou écrivez-lui sur WhatsApp ou LinkedIn.',
     },
   },
 ];

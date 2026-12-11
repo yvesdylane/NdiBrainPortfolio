@@ -22,14 +22,14 @@ const WEBSITE_ID = () => `${siteUrl()}/#website`;
 
 /** Social profiles once they are filled in (empty ones are left out). */
 function sameAs(): string[] {
-  return [CONTACT.instagram, CONTACT.facebook, CONTACT.linkedin].filter((u) => /^https?:\/\//.test(u));
+  return [CONTACT.instagram, CONTACT.facebook, CONTACT.linkedin, CONTACT.tiktok, CONTACT.portfolio].filter((u) => /^https?:\/\//.test(u));
 }
 
 const ADDRESS = { '@type': 'PostalAddress', addressLocality: 'Yaoundé', addressRegion: 'Centre', addressCountry: 'CM' };
 
 const SKILLS: Record<Lang, string[]> = {
-  en: ['Graphic design', 'Branding', 'Visual identity', 'Logo design', 'Editorial design', 'Print design', 'Event branding', 'Social media design', 'Event photography', 'Design training'],
-  fr: ['Design graphique', 'Identité de marque', 'Identité visuelle', 'Création de logo', 'Design éditorial', 'Impression', 'Identité d’événement', 'Visuels réseaux sociaux', 'Photographie d’événements', 'Formation en design'],
+  en: ['Graphic design', 'Branding', 'Brand strategy', 'Visual identity', 'Logo design', 'Editorial design', 'Print design', 'Event branding', 'Social media design', 'Event photography', 'Design training'],
+  fr: ['Design graphique', 'Identité de marque', 'Stratégie de marque', 'Identité visuelle', 'Création de logo', 'Design éditorial', 'Impression', 'Identité d’événement', 'Visuels réseaux sociaux', 'Photographie d’événements', 'Formation en design'],
 };
 
 /** Who he is: shared by every page so search engines connect the name, the job and the place. */
@@ -49,7 +49,7 @@ export function baseGraph(lang: Lang): object[] {
       '@type': 'Person',
       '@id': PERSON_ID(),
       name: 'Ndi Brain Webje',
-      alternateName: ['NDI BRAIN WEBJE', 'NDI BRIAN W.', 'Ndi Brian', 'Ndi Brian Webje'],
+      alternateName: ['NDI BRAIN WEBJE', 'NDI BRIAN W.', 'Ndi Brain W.', 'Ndi Brian', 'Ndi Brian Webje', 'B GraphFix', 'B GRAPHFIX'],
       jobTitle: [job, lang === 'fr' ? 'Communicant visuel' : 'Visual Communicator', lang === 'fr' ? 'Photographe' : 'Photographer'],
       description:
         lang === 'fr'
@@ -59,7 +59,12 @@ export function baseGraph(lang: Lang): object[] {
       image: siteUrl() + '/img/portrait-light.jpg',
       address: ADDRESS,
       nationality: { '@type': 'Country', name: lang === 'fr' ? 'Cameroun' : 'Cameroon' },
-      worksFor: { '@type': 'CollegeOrUniversity', name: 'The ICT University' },
+      worksFor: { '@type': 'CollegeOrUniversity', name: 'The ICT University', url: 'https://ictuniversity.edu.cm/' },
+      alumniOf: [
+        { '@type': 'HighSchool', name: 'Longla Comprehensive College (L.C.C.) Mankon', address: { '@type': 'PostalAddress', addressLocality: 'Bamenda', addressCountry: 'CM' } },
+        { '@type': 'CollegeOrUniversity', name: 'Yaoundé International Business School (YIBS)' },
+      ],
+      memberOf: { '@type': 'Organization', name: 'ICT4Africa', url: 'https://ictforafrica.org/' },
       knowsAbout: SKILLS[lang],
       knowsLanguage: ['en', 'fr'],
       mainEntityOfPage: pageUrl('/about', lang),

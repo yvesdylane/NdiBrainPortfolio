@@ -155,6 +155,19 @@ describe('SEO (e2e)', () => {
     for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) expect(robots.text).toContain(`User-agent: ${bot}\nAllow: /`);
   });
 
+  it('links his real profiles everywhere and ties them to him', async () => {
+    const res = await request(app.getHttpServer()).get('/?lang=en').expect(200);
+    for (const href of ['https://wa.me/qr/FR5PYRUVNCESD1', 'https://www.instagram.com/b_graphfix_concepts/', 'https://www.facebook.com/ndi.brain.1/', 'https://www.linkedin.com/in/ndi-brain-w-1289a9268/', 'https://www.tiktok.com/@b.graphfix', 'https://bgraphfix.pixieset.com/bgraphfixdesigns/']) {
+      expect(res.text).toContain(`href="${href}" target="_blank" rel="noopener me"`);
+    }
+    expect(res.text).not.toContain('href="#"');
+    const person = ld(res.text)['@graph'].find((n) => n['@type'] === 'Person') as { sameAs: string[]; alternateName: string[] };
+    expect(person.sameAs).toEqual(expect.arrayContaining(['https://www.linkedin.com/in/ndi-brain-w-1289a9268/', 'https://www.tiktok.com/@b.graphfix']));
+    expect(person.alternateName).toContain('B GraphFix');
+    const llms = await request(app.getHttpServer()).get('/llms.txt').expect(200);
+    expect(llms.text).toContain('- LinkedIn: https://www.linkedin.com/in/ndi-brain-w-1289a9268/');
+  });
+
   it('serves the share image', async () => {
     await request(app.getHttpServer()).get('/img/og.jpg').expect(200).expect('Content-Type', /jpeg/);
   });
