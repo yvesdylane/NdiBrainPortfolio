@@ -161,10 +161,14 @@ describe('SEO (e2e)', () => {
       expect(res.text).toContain(`href="${href}" target="_blank" rel="noopener me"`);
     }
     expect(res.text).not.toContain('href="#"');
+    // Facebook is his main network: a contact button, and first in the footer and his profile links.
+    expect(res.text).toContain('class="btn s lg" href="https://www.facebook.com/ndi.brain.1/"');
+    expect(res.text.indexOf('>Facebook<')).toBeLessThan(res.text.indexOf('>Instagram<'));
     expect(res.text).toContain('href="mailto:ndibrain22@gmail.com"');
     const person = ld(res.text)['@graph'].find((n) => n['@type'] === 'Person') as { sameAs: string[]; alternateName: string[] };
     expect(person.sameAs).toEqual(expect.arrayContaining(['https://www.linkedin.com/in/ndi-brain-w-1289a9268/', 'https://www.tiktok.com/@b.graphfix']));
     expect(person.alternateName).toContain('B GraphFix');
+    expect(person.sameAs[0]).toBe('https://www.facebook.com/ndi.brain.1/');
     expect((person as unknown as { email: string }).email).toBe('ndibrain22@gmail.com');
     const llms = await request(app.getHttpServer()).get('/llms.txt').expect(200);
     expect(llms.text).toContain('- LinkedIn: https://www.linkedin.com/in/ndi-brain-w-1289a9268/');

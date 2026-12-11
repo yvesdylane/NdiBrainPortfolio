@@ -22,7 +22,7 @@ const WEBSITE_ID = () => `${siteUrl()}/#website`;
 
 /** Social profiles once they are filled in (empty ones are left out). */
 function sameAs(): string[] {
-  return [CONTACT.instagram, CONTACT.facebook, CONTACT.linkedin, CONTACT.tiktok, CONTACT.portfolio].filter((u) => /^https?:\/\//.test(u));
+  return [CONTACT.facebook, CONTACT.instagram, CONTACT.linkedin, CONTACT.tiktok, CONTACT.portfolio].filter((u) => /^https?:\/\//.test(u));
 }
 
 const ADDRESS = { '@type': 'PostalAddress', addressLocality: 'Yaoundé', addressRegion: 'Centre', addressCountry: 'CM' };

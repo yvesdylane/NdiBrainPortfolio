@@ -38,8 +38,8 @@ export const QUICK_FACTS: { q: Localized; a: Localized }[] = [
   {
     q: { en: 'Where can I see more of his work?', fr: 'Où voir plus de ses travaux ?' },
     a: {
-      en: 'On this site, on his Pixieset gallery (bgraphfix.pixieset.com), on Instagram as @b_graphfix_concepts and on TikTok as @b.graphfix.',
-      fr: 'Sur ce site, sur sa galerie Pixieset (bgraphfix.pixieset.com), sur Instagram (@b_graphfix_concepts) et sur TikTok (@b.graphfix).',
+      en: 'On this site, on Facebook (facebook.com/ndi.brain.1), where he posts most often, on his Pixieset gallery (bgraphfix.pixieset.com), on Instagram as @b_graphfix_concepts and on TikTok as @b.graphfix.',
+      fr: 'Sur ce site, sur Facebook (facebook.com/ndi.brain.1), où il publie le plus, sur sa galerie Pixieset (bgraphfix.pixieset.com), sur Instagram (@b_graphfix_concepts) et sur TikTok (@b.graphfix).',
     },
   },
   {
@@ -52,8 +52,8 @@ export const QUICK_FACTS: { q: Localized; a: Localized }[] = [
   {
     q: { en: 'How can I hire Ndi Brain Webje?', fr: 'Comment engager Ndi Brain Webje ?' },
     a: {
-      en: 'Send a project or event enquiry through the form on the “Work with me” page of ndibrainwebje.com, or message him on WhatsApp or LinkedIn.',
-      fr: 'Envoyez votre demande de projet ou d’événement avec le formulaire de la page « Travaillons ensemble » sur ndibrainwebje.com, ou écrivez-lui sur WhatsApp ou LinkedIn.',
+      en: 'Send a project or event enquiry through the form on the “Work with me” page of ndibrainwebje.com, or message him on WhatsApp, Facebook or LinkedIn.',
+      fr: 'Envoyez votre demande de projet ou d’événement avec le formulaire de la page « Travaillons ensemble » sur ndibrainwebje.com, ou écrivez-lui sur WhatsApp, Facebook ou LinkedIn.',
     },
   },
 ];

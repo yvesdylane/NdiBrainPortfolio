@@ -14,8 +14,8 @@ export function renderLlmsTxt(): string {
   const contact = [
     ['Email', CONTACT.email.replace(/^mailto:/, '')],
     ['WhatsApp', CONTACT.whatsapp],
-    ['Instagram', CONTACT.instagram],
     ['Facebook', CONTACT.facebook],
+    ['Instagram', CONTACT.instagram],
     ['LinkedIn', CONTACT.linkedin],
     ['TikTok', CONTACT.tiktok],
     ['More work (Pixieset)', CONTACT.portfolio],

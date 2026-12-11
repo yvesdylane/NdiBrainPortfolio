@@ -175,7 +175,7 @@ export function contactBlock(lang: Lang, band: 'bg' | 'bga'): SafeHtml {
     <div class="btn-row rv">
       ${out(CONTACT.whatsapp, html`WhatsApp ${icon.arrow()}`, 'btn p lg')}
       ${out(CONTACT.email, 'Email', 'btn s lg')}
-      ${out(CONTACT.instagram, 'Instagram', 'btn s lg')}
+      ${out(CONTACT.facebook, 'Facebook', 'btn s lg')}
       ${out(CONTACT.linkedin, 'LinkedIn', 'btn s lg')}
     </div>
     <p class="lbl rv">${c.note}</p>
@@ -201,8 +201,8 @@ function footer(lang: Lang): SafeHtml {
         <div><p class="lbl">${ui.footer.pages}</p><ul>${pages.map((p) => html`<li><a href="${p.href}">${roll(p.label)}</a></li>`)}</ul></div>
         <div><p class="lbl">${ui.footer.connect}</p><ul>
           ${[
-            ['Instagram', CONTACT.instagram],
             ['Facebook', CONTACT.facebook],
+            ['Instagram', CONTACT.instagram],
             ['LinkedIn', CONTACT.linkedin],
             ['TikTok', CONTACT.tiktok],
             ['Pixieset', CONTACT.portfolio],
