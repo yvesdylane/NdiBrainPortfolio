@@ -515,3 +515,21 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
 .qa > div { padding: 22px 0; border-top: 1px solid var(--bd); }
 .qa dt { font-weight: 600; font-size: 1.08rem; margin-bottom: 6px; }
 .qa dd { margin: 0; color: var(--mu); line-height: 1.6; max-width: 62ch; }
+
+/* ---------- Narrow phones: nothing wider than the screen ---------- */
+/* Grid columns may shrink below their content's natural width (big titles, images). */
+.grid-2 > *, .events > *, .split-7-5 > * { min-width: 0; }
+@media (max-width: 1040px) { .events { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .grid-2, .split-7-5 { grid-template-columns: minmax(0, 1fr); } }
+/* Header: logo, language, theme and menu must fit in one bar. */
+@media (max-width: 420px) {
+  .capsule { gap: 8px; padding: 0 6px 0 14px; }
+  .capsule-actions { gap: 2px; }
+  .capsule .chip { padding: 0 9px; letter-spacing: .04em; }
+  .brand { gap: 7px; }
+  .brand span { font-size: 16px; }
+}
+@media (max-width: 340px) {
+  .brand span { font-size: 14px; letter-spacing: .02em; }
+  .capsule .chip { padding: 0 7px; }
+}
