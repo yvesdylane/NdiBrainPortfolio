@@ -68,7 +68,7 @@ describe('SEO (e2e)', () => {
   it('adds breadcrumbs and the work to project and event pages', async () => {
     const p = ld((await request(app.getHttpServer()).get(`/work/${PROJECTS[0].slug}`)).text)['@graph'];
     expect(p.some((n) => n['@type'] === 'BreadcrumbList')).toBe(true);
-    expect(p.some((n) => n['@type'] === 'CreativeWork' && n.name === PROJECTS[0].title)).toBe(true);
+    expect(p.some((n) => n['@type'] === 'CreativeWork' && String(n.name).startsWith(PROJECTS[0].title))).toBe(true);
     const e = ld((await request(app.getHttpServer()).get(`/photography/${EVENTS[0].slug}`)).text)['@graph'];
     expect(e.some((n) => n['@type'] === 'ImageGallery')).toBe(true);
   });

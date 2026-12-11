@@ -551,3 +551,14 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
 html[lang="fr"] .hero-h { font-size: clamp(36px, 4.9vw, 72px); }
 .hero .lead { max-width: 40ch; }
 .about-head .display-page { font-size: clamp(56px, 7.4vw, 124px); }
+.cover-sub { position: absolute; left: clamp(16px, 3vw, 32px); bottom: 20px; color: #fff; z-index: 2; letter-spacing: .14em; }
+.case { display: grid; gap: 40px; margin-bottom: 64px; }
+.case-part h2 { margin-bottom: 12px; }
+.case-part .lead { max-width: 62ch; }
+.cover .cover-title { bottom: 62px; color: #fff; } .cover-sub { bottom: 26px; }
+.work-h { font-size: clamp(56px, 8vw, 132px); }
+.page-head .lead + .lead { margin-top: 14px; }
+.more-projects { margin-top: 96px; }
+.cover-sub { right: 16px; line-height: 1.45; } @media (max-width: 560px) { .cover .cover-title { bottom: 86px; } .cover-sub { letter-spacing: .08em; } }
+.cover-title, .cover-sub, .crumb, .cover-year { text-shadow: 0 1px 14px rgb(0 0 0 / .6); } .cover-shade { background: linear-gradient(rgb(0 0 0 / .45), transparent 28%, transparent 40%, rgb(0 0 0 / .78)); }
+.cover-sub { right: auto; max-width: calc(100% - 32px); padding: 5px 10px; border-radius: 6px; background: rgb(0 0 0 / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }

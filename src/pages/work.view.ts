@@ -9,8 +9,9 @@ const TEXT: Localized<{
   title: string;
   description: string;
   heading: string;
-  intro: string;
+  intro: string[];
   projectsIndex: string;
+  moreIndex: string;
   projects: string;
   open: string;
   piecesIndex: string;
@@ -25,14 +26,18 @@ const TEXT: Localized<{
   en: {
     title: 'Graphic Design Portfolio — Branding, Print & Editorial | Ndi Brain Webje',
     description: 'Graphic design portfolio of Ndi Brain Webje, Yaoundé, Cameroon: brand identities, posters and flyers, event visuals, merch and social media design for CICFEST UK, The ICT University, BOLD Impact, CANMUA, Intellibra Pink Gala and more.',
-    heading: 'Work',
-    intro: 'Projects for institutions, festivals, academies and businesses — then every single piece, filterable, one click from full screen.',
-    projectsIndex: '01 — Projects',
+    heading: 'Selected creative work',
+    intro: [
+      'A collection of visual identities, institutional communication projects, event campaigns and commercial designs developed for organisations, businesses and creative initiatives.',
+      'Explore selected projects to understand the thinking, creative direction and visual execution behind the work, or browse the complete design collection.',
+    ],
+    projectsIndex: '01 — Featured case studies',
+    moreIndex: '02 — More projects',
     projects: 'projects',
     open: 'View project',
-    piecesIndex: '02 — Pieces',
+    piecesIndex: '03 — The complete design collection',
     pieces: 'Every piece',
-    more: 'More of his work on Pixieset',
+    more: 'More of my work on Pixieset',
     all: 'All',
     filter: 'Filter the pieces',
     count: (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`,
@@ -42,12 +47,16 @@ const TEXT: Localized<{
   fr: {
     title: 'Portfolio design graphique — identité, impression | Ndi Brain Webje',
     description: 'Portfolio de Ndi Brain Webje, graphiste à Yaoundé, Cameroun : identités visuelles, affiches et flyers, visuels d’événements, objets et réseaux sociaux pour CICFEST UK, The ICT University, BOLD Impact, CANMUA, Intellibra Pink Gala et d’autres.',
-    heading: 'Réalisations',
-    intro: 'Des projets pour institutions, festivals, académies et entreprises — puis chaque pièce, filtrable, en plein écran d’un clic.',
-    projectsIndex: '01 — Projets',
+    heading: 'Travaux créatifs choisis',
+    intro: [
+      'Une sélection d’identités visuelles, de projets de communication institutionnelle, de campagnes d’événements et de créations commerciales, réalisés pour des organisations, des entreprises et des initiatives créatives.',
+      'Parcourez les projets choisis pour comprendre la réflexion, la direction créative et l’exécution visuelle derrière chaque travail, ou explorez toute la collection de designs.',
+    ],
+    projectsIndex: '01 — Études de cas',
+    moreIndex: '02 — Autres projets',
     projects: 'projets',
     open: 'Voir le projet',
-    piecesIndex: '02 — Pièces',
+    piecesIndex: '03 — Toute la collection',
     pieces: 'Chaque pièce',
     more: 'Plus de travaux sur Pixieset',
     all: 'Tout',
@@ -73,20 +82,8 @@ export function renderWork(lang: Lang, category?: string): string {
     ...CATEGORIES.map((c) => ({ key: c.key, label: c.label[lang], n: PIECES.filter((p) => p.category === c.key).length })).filter((c) => c.n > 0),
   ];
 
-  const body = html`
-<section class="page-head">
-  <div class="wide">
-    <p class="lbl in">${T.heading} · ${PROJECTS.length} ${T.projects}</p>
-    <h1 class="display-page"><span class="ln"><span class="rise">${T.heading}</span></span></h1>
-    <p class="lead in" style="animation-delay:.2s">${T.intro}</p>
-  </div>
-</section>
-
-<section class="band-bg sec-tight" aria-labelledby="projects-title">
-  <div class="wide">
-    <h2 id="projects-title" class="lbl rv">${T.projectsIndex}</h2>
-    <ul class="grid-2 project-cards">${PROJECTS.map(
-      (p) => html`<li class="rv">
+  const cards = (list: typeof PROJECTS) => html`<ul class="grid-2 project-cards">${list.map(
+    (p) => html`<li class="rv">
         <a class="tile project-card" href="/work/${p.slug}" aria-label="${p.title} — ${p.disciplines[lang]}">
           ${media(p.cover, lang, '', { sizes: '(max-width: 900px) 100vw, 50vw' })}<div class="shade"></div>
           ${p.year ? html`<span class="lbl tile-year">${p.year}</span>` : ''}
@@ -95,7 +92,23 @@ export function renderWork(lang: Lang, category?: string): string {
         </a>
         <p class="lbl card-meta">${p.disciplines[lang]}</p>
       </li>`,
-    )}</ul>
+  )}</ul>`;
+
+  const body = html`
+<section class="page-head">
+  <div class="wide">
+    <p class="lbl in">${T.heading} · ${PROJECTS.length} ${T.projects}</p>
+    <h1 class="display-page work-h"><span class="ln"><span class="rise">${T.heading}</span></span></h1>
+    ${T.intro.map((p, i) => html`<p class="lead in" style="animation-delay:${0.2 + i * 0.08}s">${p}</p>`)}
+  </div>
+</section>
+
+<section class="band-bg sec-tight" aria-labelledby="projects-title">
+  <div class="wide">
+    <h2 id="projects-title" class="lbl rv">${T.projectsIndex}</h2>
+    ${cards(PROJECTS.filter((p) => p.featured))}
+    <h2 class="lbl rv more-projects">${T.moreIndex}</h2>
+    ${cards(PROJECTS.filter((p) => !p.featured))}
   </div>
 </section>
 

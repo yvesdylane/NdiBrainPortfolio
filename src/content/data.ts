@@ -47,7 +47,15 @@ export interface Project {
   years: Localized;
   deliverables: Localized<string[]>;
   overview: Localized;
-  story: Localized;
+  /**
+   * Case-study parts (owner’s brief §04). Leave out what is not confirmed:
+   * a missing part is simply not shown. Never invent results or figures.
+   */
+  challenge?: Localized;
+  approach?: Localized;
+  outcome?: Localized;
+  /** Featured case studies come first on /work. */
+  featured?: boolean;
   cover: Media;
   gallery: (Media & { title?: Localized })[];
 }
@@ -83,41 +91,13 @@ const coverOf = (client: string, slug: string, focus?: string): Media => {
 const placeholderGallery = (seed: number): Media[] =>
   [1.33, 0.8, 1.5, 0.75, 1, 1.33].map((ratio, i) => ({ ratio, tone: tone(seed + i * 5) }));
 
-const STORY_TODO: Localized = {
-  en: '[Add the story of this project: the challenge, the idea and the result, in a few sentences.]',
-  fr: '[Ajoutez l’histoire du projet : le défi, l’idée et le résultat, en quelques phrases.]',
-};
-
 export const PROJECTS: Project[] = [
   {
-    slug: 'cicfest-uk',
-    title: 'CICFEST UK',
-    year: '2026',
-    disciplines: { en: 'Event branding · Social media · Merch', fr: 'Identité d’événement · Réseaux sociaux · Objets' },
-    blurb: {
-      en: 'The full visual campaign of a Cameroonian cultural festival in Milton Keynes: stage, tickets, merch and a season of flyers.',
-      fr: 'Toute la campagne visuelle d’un festival culturel camerounais à Milton Keynes : scène, billets, objets et une saison de flyers.',
-    },
-    client: 'The Cameroonian Community UK',
-    role: { en: 'Branding and visual identity', fr: 'Identité de marque et visuelle' },
-    years: { en: '2026', fr: '2026' },
-    deliverables: {
-      en: ['Festival identity', 'Stage branding', 'Tickets', 'Caps and T-shirts', 'Roll-ups', 'Social media campaign'],
-      fr: ['Identité du festival', 'Habillage de scène', 'Billets', 'Casquettes et T-shirts', 'Roll-ups', 'Campagne réseaux sociaux'],
-    },
-    overview: {
-      en: 'The visual identity of the Cameroon International Cultural Festival UK (25 July 2026, Milton Keynes), carried from the stage and the tickets to caps, T-shirts and the countdown, line-up and live-session flyers.',
-      fr: 'L’identité visuelle du Cameroon International Cultural Festival UK (25 juillet 2026, Milton Keynes), déclinée de la scène et des billets jusqu’aux casquettes, T-shirts et aux flyers du compte à rebours, du line-up et des lives.',
-    },
-    story: STORY_TODO,
-    cover: coverOf('cicfest', 'stage-branding-3'),
-    gallery: galleryOf('cicfest'),
-  },
-  {
     slug: 'the-ict-university',
+    featured: true,
     title: 'The ICT University',
     year: '2026',
-    disciplines: { en: 'Institutional · Campaigns · Events', fr: 'Institutionnel · Campagnes · Événements' },
+    disciplines: { en: 'Institutional Design & Campaigns', fr: 'Design institutionnel & campagnes' },
     blurb: {
       en: 'Admissions campaigns, events and campus life for a university in Yaoundé, as its lead graphic designer.',
       fr: 'Campagnes d’admission, événements et vie de campus pour une université de Yaoundé, en tant que graphiste principal.',
@@ -133,15 +113,39 @@ export const PROJECTS: Project[] = [
       en: 'As lead graphic designer, I shape how the university presents itself: semester admissions, new degree announcements, the e-Agriculture conference, a hackathon, Miss & Mister ICT-U, student elections and the university coach.',
       fr: 'En tant que graphiste principal, je façonne l’image de l’université : admissions de chaque semestre, annonces de nouveaux diplômes, conférence e-Agriculture, hackathon, Miss & Mister ICT-U, élections étudiantes et car de l’université.',
     },
-    story: STORY_TODO,
     cover: coverOf('ict-university', 'coach-bus-mockup', '50% 60%'),
     gallery: galleryOf('ict-university'),
   },
   {
+    slug: 'cicfest-uk',
+    featured: true,
+    title: 'CICFEST UK',
+    year: '2026',
+    disciplines: { en: 'Event Branding & Visual Campaign', fr: 'Identité d’événement & campagne visuelle' },
+    blurb: {
+      en: 'Developed the visual identity and campaign materials for the Cameroon International Cultural Festival UK, covering event promotions, stage branding, tickets and merchandise.',
+      fr: 'Identité visuelle et supports de campagne du Cameroon International Cultural Festival UK : promotion de l’événement, habillage de scène, billets et objets.',
+    },
+    client: 'The Cameroonian Community UK',
+    role: { en: 'Branding and visual identity', fr: 'Identité de marque et visuelle' },
+    years: { en: '2026', fr: '2026' },
+    deliverables: {
+      en: ['Festival identity', 'Stage branding', 'Tickets', 'Caps and T-shirts', 'Roll-ups', 'Social media campaign'],
+      fr: ['Identité du festival', 'Habillage de scène', 'Billets', 'Casquettes et T-shirts', 'Roll-ups', 'Campagne réseaux sociaux'],
+    },
+    overview: {
+      en: 'The visual identity of the Cameroon International Cultural Festival UK (25 July 2026, Milton Keynes), carried from the stage and the tickets to caps, T-shirts and the countdown, line-up and live-session flyers.',
+      fr: 'L’identité visuelle du Cameroon International Cultural Festival UK (25 juillet 2026, Milton Keynes), déclinée de la scène et des billets jusqu’aux casquettes, T-shirts et aux flyers du compte à rebours, du line-up et des lives.',
+    },
+    cover: coverOf('cicfest', 'stage-branding-3'),
+    gallery: galleryOf('cicfest'),
+  },
+  {
     slug: 'bold-impact',
+    featured: true,
     title: 'BOLD Impact',
     year: '',
-    disciplines: { en: 'Brand identity · Brand applications', fr: 'Identité de marque · Déclinaisons' },
+    disciplines: { en: 'Brand Identity Development', fr: 'Développement d’identité de marque' },
     blurb: {
       en: 'A brand family — Group, Careers, Conversations, Impressions — and everything it is printed on.',
       fr: 'Une famille de marques — Group, Careers, Conversations, Impressions — et tout ce sur quoi elle s’imprime.',
@@ -157,15 +161,15 @@ export const PROJECTS: Project[] = [
       en: 'A target-mark identity for BOLD Impact and its sub-brands, then applied across signage, apparel, merchandise and outdoor posters.',
       fr: 'Une identité autour d’une cible pour BOLD Impact et ses sous-marques, déclinée sur la signalétique, le textile, les objets et l’affichage.',
     },
-    story: STORY_TODO,
     cover: coverOf('bold-impact', 'logo-on-the-builiding-mockup-1'),
     gallery: galleryOf('bold-impact'),
   },
   {
     slug: 'canmua',
+    featured: true,
     title: 'CANMUA',
     year: '2025 — 2026',
-    disciplines: { en: 'Event campaign · Social media', fr: 'Campagne d’événement · Réseaux sociaux' },
+    disciplines: { en: 'Event Campaign & Visual Communication', fr: 'Campagne d’événement & communication visuelle' },
     blurb: {
       en: 'Cameroon’s Next Makeup Artist, season 2: jury, guests, team and finale, plus Queen’s Beauty masterclasses.',
       fr: 'Cameroon’s Next Makeup Artist, saison 2 : jury, invités, équipe et finale, et les masterclasses Queen’s Beauty.',
@@ -181,15 +185,32 @@ export const PROJECTS: Project[] = [
       en: 'The campaign for season 2 of Cameroon’s Next Makeup Artist (28–29 August 2025, Mboppi Hall), in English and French, and the training flyers and price list for Queen’s Beauty Studio.',
       fr: 'La campagne de la saison 2 de Cameroon’s Next Makeup Artist (28–29 août 2025, Mboppi Hall), en anglais et en français, et les flyers de formation et la liste de prix de Queen’s Beauty Studio.',
     },
-    story: STORY_TODO,
     cover: coverOf('canmua-project', 'canmua-2025-11', '50% 30%'),
     gallery: galleryOf('canmua-project'),
+  },
+  {
+    slug: 'yaje-academy',
+    featured: true,
+    title: 'YAJE Academy',
+    year: '',
+    disciplines: { en: 'Creative Education & Fellowship', fr: 'Formation créative & Fellowship' },
+    blurb: { en: 'The Graphic Design Fellowship I created to train and mentor emerging designers.', fr: 'La Graphic Design Fellowship que j’ai créée pour former et accompagner de jeunes designers.' },
+    client: 'YAJE Academy',
+    role: { en: 'Creator and lead, Graphic Design Fellowship', fr: 'Créateur et responsable, Graphic Design Fellowship' },
+    years: { en: '—', fr: '—' },
+    deliverables: { en: ['Fellowship programme', 'Hands-on sessions', 'Mentorship', 'Certificates'], fr: ['Programme de la Fellowship', 'Ateliers pratiques', 'Mentorat', 'Certificats'] },
+    overview: {
+      en: 'The Graphic Design Fellowship at YAJE Academy, with the Langmi Prosper Foundation: weeks of hands-on sessions on real campaign workflows, ending with certificates for the fellows.',
+      fr: 'La Graphic Design Fellowship de YAJE Academy, avec la Langmi Prosper Foundation : des semaines d’ateliers pratiques sur de vrais déroulés de campagne, conclues par la remise des certificats.',
+    },
+    cover: coverOf('yaje-academy', 'yaje-1'),
+    gallery: galleryOf('yaje-academy'),
   },
   {
     slug: 'intellibra-pink-gala',
     title: 'Intellibra Pink Gala',
     year: '2025',
-    disciplines: { en: 'Event branding · Photography', fr: 'Identité d’événement · Photographie' },
+    disciplines: { en: 'Event Branding & Photography', fr: 'Identité d’événement & photographie' },
     blurb: {
       en: 'A breast-cancer awareness gala in Yaoundé: the campaign, the venue dressing and the night itself.',
       fr: 'Un gala de sensibilisation au cancer du sein à Yaoundé : la campagne, l’habillage du lieu et la soirée elle-même.',
@@ -205,7 +226,6 @@ export const PROJECTS: Project[] = [
       en: 'Everything visual for the Intellibra Pink Gala (17 October 2025, Yaahot Hotel, Yaoundé): the teaser, venue and dress-code flyers, the 5 × 2 m backdrop, badges, roll-ups and T-shirt, and photos of the evening.',
       fr: 'Tout le visuel de l’Intellibra Pink Gala (17 octobre 2025, Yaahot Hotel, Yaoundé) : teaser, flyers du lieu et du dress code, backdrop de 5 × 2 m, badges, roll-ups et T-shirt, et photos de la soirée.',
     },
-    story: STORY_TODO,
     cover: coverOf('pink-gala', 'dsc09373', '50% 40%'),
     gallery: galleryOf('pink-gala'),
   },
@@ -213,7 +233,7 @@ export const PROJECTS: Project[] = [
     slug: 'logo-projects',
     title: 'Logo projects',
     year: '',
-    disciplines: { en: 'Logo design · Brand identity', fr: 'Création de logo · Identité' },
+    disciplines: { en: 'Logo Design & Brand Marks', fr: 'Création de logos & signes de marque' },
     blurb: {
       en: 'Logos for a church movement, a beauty studio, a dessert lounge, a digital agency and a worship community.',
       fr: 'Des logos pour un mouvement d’église, un studio de beauté, un dessert lounge, une agence digitale et une communauté de louange.',
@@ -229,34 +249,15 @@ export const PROJECTS: Project[] = [
       en: 'A selection of logo work: marks built to stay clear and recognisable from a phone screen to a shop front.',
       fr: 'Une sélection de logos : des signes pensés pour rester clairs et reconnaissables, de l’écran d’un téléphone à une devanture.',
     },
-    story: STORY_TODO,
     cover: coverOf('logo-projects', 'official-queen-s-logo-mock-2'),
     gallery: galleryOf('logo-projects'),
-  },
-  {
-    slug: 'yaje-academy',
-    title: 'YAJE Academy',
-    year: '',
-    disciplines: { en: 'Creative education · Mentorship', fr: 'Formation créative · Mentorat' },
-    blurb: { en: 'The Graphic Design Fellowship I created to train and mentor emerging designers.', fr: 'La Graphic Design Fellowship que j’ai créée pour former et accompagner de jeunes designers.' },
-    client: 'YAJE Academy',
-    role: { en: 'Creator and lead, Graphic Design Fellowship', fr: 'Créateur et responsable, Graphic Design Fellowship' },
-    years: { en: '—', fr: '—' },
-    deliverables: { en: ['Fellowship programme', 'Hands-on sessions', 'Mentorship', 'Certificates'], fr: ['Programme de la Fellowship', 'Ateliers pratiques', 'Mentorat', 'Certificats'] },
-    overview: {
-      en: 'The Graphic Design Fellowship at YAJE Academy, with the Langmi Prosper Foundation: weeks of hands-on sessions on real campaign workflows, ending with certificates for the fellows.',
-      fr: 'La Graphic Design Fellowship de YAJE Academy, avec la Langmi Prosper Foundation : des semaines d’ateliers pratiques sur de vrais déroulés de campagne, conclues par la remise des certificats.',
-    },
-    story: STORY_TODO,
-    cover: coverOf('yaje-academy', 'yaje-1'),
-    gallery: galleryOf('yaje-academy'),
   },
   // Projects still waiting for their images: placeholders until they are supplied.
   {
     slug: 'ict4africa',
     title: 'ICT4Africa',
     year: '2024',
-    disciplines: { en: 'Events · Digital campaigns', fr: 'Événements · Campagnes digitales' },
+    disciplines: { en: 'Event Communication & Digital Campaigns', fr: 'Communication d’événement & campagnes digitales' },
     blurb: { en: 'Conference and technology event communication.', fr: 'Communication de conférences et d’événements technologiques.' },
     client: 'ICT4Africa',
     role: { en: 'Media, Communications and Public Relations committee', fr: 'Comité médias, communication et relations publiques' },
@@ -266,7 +267,6 @@ export const PROJECTS: Project[] = [
       en: 'Communication for a technology conference: visuals, campaigns and media as part of the communications committee.',
       fr: 'La communication d’une conférence technologique : visuels, campagnes et médias au sein du comité de communication.',
     },
-    story: STORY_TODO,
     cover: { ratio: 16 / 10, tone: '#7C8A86' },
     gallery: placeholderGallery(5),
   },
@@ -274,7 +274,7 @@ export const PROJECTS: Project[] = [
     slug: 'b-graphfix',
     title: 'B GRAPHFIX',
     year: '2022 —',
-    disciplines: { en: 'Branding · Commercial', fr: 'Identité · Commercial' },
+    disciplines: { en: 'Creative Studio Identity', fr: 'Identité de studio créatif' },
     blurb: { en: 'Branding, commercial design and creative projects.', fr: 'Identité de marque, design commercial et projets créatifs.' },
     client: 'B GRAPHFIX',
     role: { en: 'Founder and designer', fr: 'Fondateur et designer' },
@@ -284,7 +284,6 @@ export const PROJECTS: Project[] = [
       en: 'My creative design identity: graphic design, branding, visual communication and commercial creative solutions.',
       fr: 'Mon identité de design créatif : design graphique, identité de marque, communication visuelle et solutions créatives commerciales.',
     },
-    story: STORY_TODO,
     cover: { ratio: 16 / 10, tone: '#141414', image: '/img/graphfix-banner.jpg', alt: { en: 'B GRAPHFIX, the design brand of Ndi Brain Webje', fr: 'B GRAPHFIX, la marque de design de Ndi Brain Webje' } },
     gallery: placeholderGallery(9),
   },
@@ -292,7 +291,7 @@ export const PROJECTS: Project[] = [
     slug: 'other-creative-projects',
     title: 'Other creative projects',
     year: '2025',
-    disciplines: { en: 'Commercial · Social media', fr: 'Commercial · Réseaux sociaux' },
+    disciplines: { en: 'Commercial & Social Media Design', fr: 'Design commercial & réseaux sociaux' },
     blurb: { en: 'Selected client and commercial work.', fr: 'Une sélection de travaux pour des clients.' },
     client: 'Various clients',
     role: { en: 'Graphic designer', fr: 'Graphiste' },
@@ -302,7 +301,6 @@ export const PROJECTS: Project[] = [
       en: 'A selection of commercial work for businesses and individuals: flyers, posters, social media and print.',
       fr: 'Une sélection de travaux commerciaux pour entreprises et particuliers : flyers, affiches, réseaux sociaux et impression.',
     },
-    story: STORY_TODO,
     cover: { ratio: 16 / 10, tone: '#A39581' },
     gallery: placeholderGallery(11),
   },
