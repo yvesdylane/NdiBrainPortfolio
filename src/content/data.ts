@@ -439,34 +439,34 @@ export interface Venture {
 export const VENTURES: Venture[] = [
   {
     name: 'B GRAPHFIX',
-    status: { en: 'Existing', fr: 'Actif' },
+    status: { en: 'Active', fr: 'Actif' },
     text: {
-      en: 'A creative design identity focused on graphic design, branding, visual communication and commercial creative solutions.',
-      fr: 'Une identité créative dédiée au design graphique, à l’identité de marque, à la communication visuelle et aux solutions créatives commerciales.',
+      en: 'My commercial graphic design and visual communication identity: the studio name under which I take on branding, design and visual communication work for clients.',
+      fr: 'Mon identité commerciale de design graphique et de communication visuelle : le nom de studio sous lequel je réalise des projets d’identité, de design et de communication visuelle pour mes clients.',
     },
   },
   {
     name: 'YAJE Group',
-    status: { en: 'Growing', fr: 'En croissance' },
+    status: { en: 'Developing', fr: 'En développement' },
     text: {
-      en: 'A growing creative enterprise built around the vision of connecting different creative and business activities.',
-      fr: 'Une entreprise créative en pleine croissance, bâtie sur la vision de relier différentes activités créatives et commerciales.',
+      en: 'The growing enterprise and umbrella vision that brings my creative and business activities together.',
+      fr: 'L’entreprise en croissance et la vision d’ensemble qui réunit mes activités créatives et commerciales.',
     },
   },
   {
     name: 'YAJE Academy',
-    status: { en: 'Existing', fr: 'Actif' },
+    status: { en: 'Active', fr: 'Actif' },
     text: {
-      en: 'A creative education and mentorship initiative for graphic design training and emerging talent. I created and led its Graphic Design Fellowship.',
-      fr: 'Une initiative de formation et de mentorat en design graphique pour les talents émergents. J’ai créé et dirigé sa Graphic Design Fellowship.',
+      en: 'Creative education, training and mentorship for emerging designers. I created and led its Graphic Design Fellowship.',
+      fr: 'Formation créative, accompagnement et mentorat pour les designers émergents. J’ai créé et dirigé sa Graphic Design Fellowship.',
     },
   },
   {
-    name: 'Future ventures',
-    status: { en: 'Future vision', fr: 'Vision future' },
+    name: 'YAJE Print',
+    status: { en: 'Future direction', fr: 'Orientation future' },
     text: {
-      en: 'An expanding vision that includes YAJE Print, technology, advertising, printing and other creative business opportunities.',
-      fr: 'Une vision qui s’élargit : YAJE Print, technologie, publicité, impression et d’autres opportunités créatives.',
+      en: 'A future venture, not yet an operating service: part of a wider vision that also takes in printing, advertising and technology.',
+      fr: 'Un projet à venir, qui n’est pas encore un service en activité : il s’inscrit dans une vision plus large qui englobe aussi l’impression, la publicité et la technologie.',
     },
     future: true,
   },

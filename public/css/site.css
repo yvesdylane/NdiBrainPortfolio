@@ -562,3 +562,5 @@ html[lang="fr"] .hero-h { font-size: clamp(36px, 4.9vw, 72px); }
 .cover-sub { right: 16px; line-height: 1.45; } @media (max-width: 560px) { .cover .cover-title { bottom: 86px; } .cover-sub { letter-spacing: .08em; } }
 .cover-title, .cover-sub, .crumb, .cover-year { text-shadow: 0 1px 14px rgb(0 0 0 / .6); } .cover-shade { background: linear-gradient(rgb(0 0 0 / .45), transparent 28%, transparent 40%, rgb(0 0 0 / .78)); }
 .cover-sub { right: auto; max-width: calc(100% - 32px); padding: 5px 10px; border-radius: 6px; background: rgb(0 0 0 / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.two-line-h { font-size: clamp(56px, 8vw, 132px); }
+.hub-text { margin-top: 14px; text-align: center; }

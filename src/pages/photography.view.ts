@@ -7,7 +7,9 @@ const TEXT: Localized<{
   title: string;
   description: string;
   heading: string;
-  intro: string;
+  line1: string;
+  line2: string;
+  intro: string[];
   events: (n: number) => string;
   photos: (n: number) => string;
   open: string;
@@ -18,8 +20,14 @@ const TEXT: Localized<{
   en: {
     title: 'Event Photography in Yaoundé, Cameroon | Ndi Brain Webje',
     description: 'Event photography by Ndi Brain Webje in Yaoundé, Cameroon: ceremonies, Masses, matriculations and evening events, told through the lens.',
-    heading: 'Photography',
-    intro: 'Events told through the lens. Every event teaches me something about composition, light, timing and visual storytelling.',
+    heading: 'Photography & Visual Storytelling',
+    line1: 'Moments captured.',
+    line2: 'Stories preserved.',
+    intro: [
+      'Photography is another dimension of my creative practice. Through event and creative photography, I document meaningful moments, people, environments and experiences.',
+      'My approach focuses on composition, light, timing and storytelling — capturing moments in a way that communicates more than what is immediately visible.',
+      'From institutional events and ceremonies to creative gatherings, I continue to explore photography as an extension of visual communication.',
+    ],
     events: (n) => `${n} ${n === 1 ? 'event' : 'events'}`,
     photos: (n) => `${n} photos`,
     open: 'Open the event',
@@ -30,8 +38,14 @@ const TEXT: Localized<{
   fr: {
     title: 'Photographe événementiel à Yaoundé, Cameroun | Ndi Brain Webje',
     description: 'Photographie d’événements par Ndi Brain Webje à Yaoundé, Cameroun : cérémonies, messes, rentrées solennelles et soirées, racontées par l’objectif.',
-    heading: 'Photographie',
-    intro: 'Des événements racontés par l’objectif. Chaque événement m’apprend la composition, la lumière, le timing et la narration visuelle.',
+    heading: 'Photographie & narration visuelle',
+    line1: 'Des moments saisis.',
+    line2: 'Des histoires préservées.',
+    intro: [
+      'La photographie est une autre dimension de ma pratique créative. Par la photographie d’événements et la photographie créative, je documente des moments, des personnes, des lieux et des expériences qui comptent.',
+      'Mon approche repose sur la composition, la lumière, le timing et la narration — pour saisir des moments qui disent plus que ce que l’on voit au premier regard.',
+      'Des événements institutionnels et cérémonies aux rencontres créatives, je continue d’explorer la photographie comme un prolongement de la communication visuelle.',
+    ],
     events: (n) => `${n} ${n === 1 ? 'événement' : 'événements'}`,
     photos: (n) => `${n} photos`,
     open: 'Voir l’événement',
@@ -49,8 +63,8 @@ export function renderPhotography(lang: Lang): string {
 <section class="page-head">
   <div class="wide">
     <p class="lbl in">${T.heading} · ${T.events(EVENTS.length)}</p>
-    <h1 class="display-page"><span class="ln"><span class="rise">${T.heading}</span></span></h1>
-    <p class="lead in" style="animation-delay:.2s">${T.intro}</p>
+    <h1 class="display-page two-line-h"><span class="sr-only">${T.heading} — </span><span class="ln"><span class="rise">${T.line1}</span></span><span class="ln"><span class="rise outline" style="animation-delay:.15s">${T.line2}</span></span></h1>
+    ${T.intro.map((p, i) => html`<p class="lead in" style="animation-delay:${0.2 + i * 0.08}s">${p}</p>`)}
   </div>
 </section>
 

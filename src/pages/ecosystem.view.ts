@@ -10,7 +10,8 @@ const TEXT: Localized<{
   label: string;
   line1: string;
   line2: string;
-  intro: string;
+  intro: string[];
+  hubText: string;
   bannerAlt: string;
   fellowship: string;
   fellowshipText: string;
@@ -21,26 +22,34 @@ const TEXT: Localized<{
     title: 'B GRAPHFIX, YAJE Group & YAJE Academy | Ndi Brain Webje',
     description: 'The creative ecosystem built by Ndi Brain Webje in Cameroon: B GRAPHFIX (graphic design and branding), YAJE Group, YAJE Academy and its Graphic Design Fellowship, and future ventures like YAJE Print.',
     label: 'Creative ecosystem',
-    line1: 'One vision',
-    line2: 'Many expressions',
-    intro: 'Connected initiatives within my creative journey: design, education, print and technology working together.',
-    bannerAlt: 'B GRAPHFIX banner',
+    line1: 'One vision.',
+    line2: 'Many expressions.',
+    intro: [
+      'Beyond my individual creative practice, I am building an ecosystem of connected creative initiatives, each representing a different expression of my vision for design, education, technology and business.',
+      'From commercial design and creative mentorship to future opportunities in printing, advertising and digital innovation, these initiatives are connected by one belief: creativity can become a foundation for meaningful enterprise.',
+    ],
+    hubText: 'The personal brand: the creative professional and the overall vision.',
+    bannerAlt: 'B GRAPHFIX, the design brand of Ndi Brain Webje',
     fellowship: 'Graphic Design Fellowship',
     fellowshipText: 'Created and led by Ndi Brain Webje.',
-    future: ['YAJE Print', 'Technology', 'Advertising', 'Printing'],
+    future: ['Printing', 'Advertising', 'Technology'],
     closing: 'Everything I build connects back to one vision.',
   },
   fr: {
     title: 'B GRAPHFIX, YAJE Group & YAJE Academy — Écosystème | Ndi Brain Webje',
     description: 'L’écosystème créatif bâti par Ndi Brain Webje au Cameroun : B GRAPHFIX (design graphique et identité de marque), YAJE Group, YAJE Academy et sa Graphic Design Fellowship, et des projets comme YAJE Print.',
     label: 'Écosystème créatif',
-    line1: 'Une vision',
-    line2: 'Plusieurs expressions',
-    intro: 'Des initiatives liées au sein de mon parcours : design, formation, impression et technologie, ensemble.',
-    bannerAlt: 'Bannière B GRAPHFIX',
+    line1: 'Une vision.',
+    line2: 'Plusieurs expressions.',
+    intro: [
+      'Au-delà de ma pratique créative personnelle, je bâtis un écosystème d’initiatives créatives liées entre elles, chacune exprimant à sa manière ma vision du design, de la formation, de la technologie et de l’entreprise.',
+      'Du design commercial et du mentorat créatif jusqu’aux perspectives dans l’impression, la publicité et l’innovation digitale, ces initiatives partagent une conviction : la créativité peut devenir le socle d’une entreprise qui a du sens.',
+    ],
+    hubText: 'La marque personnelle : le professionnel créatif et la vision d’ensemble.',
+    bannerAlt: 'B GRAPHFIX, la marque de design de Ndi Brain Webje',
     fellowship: 'Graphic Design Fellowship',
     fellowshipText: 'Créée et dirigée par Ndi Brain Webje.',
-    future: ['YAJE Print', 'Technologie', 'Publicité', 'Impression'],
+    future: ['Impression', 'Publicité', 'Technologie'],
     closing: 'Tout ce que je construis revient à une seule vision.',
   },
 };
@@ -67,11 +76,12 @@ export function renderEcosystem(lang: Lang): string {
   <div class="wide">
     <p class="lbl in">${T.label}</p>
     <h1 class="display-page"><span class="ln"><span class="rise">${T.line1}</span></span><span class="ln"><span class="rise outline" style="animation-delay:.15s">${T.line2}</span></span></h1>
-    <p class="lead in" style="animation-delay:.3s">${T.intro}</p>
+    ${T.intro.map((p, i) => html`<p class="lead in" style="animation-delay:${0.3 + i * 0.08}s">${p}</p>`)}
     <div class="hub in" style="animation-delay:.45s" aria-hidden="true">
       <div class="hub-core"><img src="/img/mark-dark.png" alt=""><span>NDI BRAIN WEBJE</span></div>
       <span class="hub-stem"></span>
     </div>
+    <p class="hub-text lbl in" style="animation-delay:.5s">${T.hubText}</p>
     <ul class="hub-leaves">${VENTURES.map(
       (v, i) => html`<li class="rv"><span class="hub-stem short" aria-hidden="true"></span><a class="hub-leaf" href="#v${i}"><span class="lbl">${v.status[lang]}</span><span class="hub-name">${v.name}</span></a></li>`,
     )}</ul>

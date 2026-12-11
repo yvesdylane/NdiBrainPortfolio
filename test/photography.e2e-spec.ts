@@ -26,6 +26,13 @@ describe('Photography page (e2e)', () => {
     expect(res.text).toMatch(/href="\/photography" aria-current="page"/);
   });
 
+  it('presents photography as part of the practice, in the owner’s words', async () => {
+    const res = await request(app.getHttpServer()).get('/photography?lang=en').expect(200);
+    expect(res.text).toContain('Moments captured.');
+    expect(res.text).toContain('Stories preserved.');
+    expect(res.text).toContain('Photography is another dimension of my creative practice.');
+  });
+
   it('is translated', async () => {
     const res = await request(app.getHttpServer()).get('/photography').set('Accept-Language', 'fr-CA').expect(200);
     expect(res.text).toContain('Derrière l’objectif');
