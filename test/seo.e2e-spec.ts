@@ -131,9 +131,13 @@ describe('SEO (e2e)', () => {
 
   it('answers the key questions about him on the About page, as FAQ data too', async () => {
     const res = await request(app.getHttpServer()).get('/about?lang=en').expect(200);
-    expect(res.text).toContain('<dt>Who is Ndi Brain Webje?</dt>');
+    expect(res.text).toContain('<dt>What should you know about my work?</dt>');
+    expect(res.text).toContain('<dt>Who have I worked with?</dt>');
+    // First person throughout the visible page (owner’s brief §02).
+    const qa = res.text.slice(res.text.indexOf('id="qa-title"'), res.text.indexOf('id="contact-title"'));
+    expect(qa).not.toMatch(/\b(He|His|he|his)\b/);
     const faq = ld(res.text)['@graph'].find((n) => n['@type'] === 'FAQPage') as { mainEntity: { name: string }[] };
-    expect(faq.mainEntity.map((q) => q.name)).toContain('Who is Ndi Brain Webje?');
+    expect(faq.mainEntity.map((q) => q.name)).toContain('What do I specialise in?');
   });
 
   it('lists every work image under its page in the sitemap', async () => {

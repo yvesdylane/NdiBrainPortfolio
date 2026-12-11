@@ -26,6 +26,15 @@ describe('About page (e2e)', () => {
     expect(res.text).toMatch(/href="\/about" aria-current="page"/);
   });
 
+  it('uses the owner’s biography and separates the levels of practice', async () => {
+    const res = await request(app.getHttpServer()).get('/about?lang=en').expect(200);
+    expect(res.text).toContain('Behind the creativity.');
+    expect(res.text).toContain('Beyond the design.');
+    expect(res.text).toContain('I currently serve as Lead Graphic Designer at The ICT University');
+    expect(res.text).toContain('I believe creativity should go beyond aesthetics.');
+    for (const level of ['Established practice', 'Additional creative practice', 'Developing direction']) expect(res.text).toContain(`<dt>${level}</dt>`);
+  });
+
   it('is translated', async () => {
     const res = await request(app.getHttpServer()).get('/about').set('Cookie', 'lang=fr').expect(200);
     expect(res.text).toContain('Derrière la');

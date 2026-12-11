@@ -1,5 +1,5 @@
 import { EXPERIENCE, PROJECTS, SERVICES, VENTURES } from '../content/data.js';
-import { QUICK_FACTS } from '../content/facts.js';
+import { ABOUT_FACTS } from '../content/facts.js';
 import { CONTACT } from '../content/ui.js';
 import { pageUrl, siteUrl } from '../site/seo.js';
 import { ABOUT_TEXT } from './about.view.js';
@@ -29,13 +29,13 @@ export function renderLlmsTxt(): string {
     '## About',
     '',
     ...A.story.flatMap((p) => [p, '']),
-    `Vision: ${A.vision}`,
+    `Vision: ${A.vision.join(' ')}`,
     '',
     ...A.facts.map(([k, v]) => `- ${k}: ${v}`),
     '',
     '## Quick answers',
     '',
-    ...QUICK_FACTS.flatMap((f) => [`### ${f.q.en}`, '', f.a.en, '']),
+    ...ABOUT_FACTS.flatMap((f) => [`### ${f.q.en}`, '', f.a.en, '']),
     '## Services',
     '',
     ...SERVICES.map((s) => `- ${s.title.en}: ${s.text.en} (${s.items.en.join(', ')})`),
