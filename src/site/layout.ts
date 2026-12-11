@@ -217,7 +217,7 @@ function footer(lang: Lang): SafeHtml {
     </div>
     <div class="wordmark" aria-hidden="true"><p><span class="ln"><span>NDI BRAIN WEBJE</span></span></p></div>
     <div class="footer-bar">
-      <span class="lbl">© ${new Date().getFullYear()} NDI BRAIN WEBJE · GOD IS THE GREATEST DESIGNER.</span>
+      <span class="lbl">© ${new Date().getFullYear()} NDI BRAIN WEBJE · I BRAND. I DESIGN. I PRINT. · GOD IS THE GREATEST DESIGNER.</span>
       <a href="#top">${roll(ui.footer.top)} ↑</a>
     </div>
   </div>

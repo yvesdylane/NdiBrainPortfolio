@@ -11,9 +11,7 @@ const TEXT: Localized<{
   heading: string;
   intro: string;
   design: string;
-  photo: string;
   askDesign: string;
-  askPhoto: string;
   formLabel: string;
   form1: string;
   form2: string;
@@ -37,10 +35,8 @@ const TEXT: Localized<{
     description: 'Need a graphic designer in Yaoundé or anywhere in Cameroon? Logo and brand identity, flyers and posters, magazines, event branding, websites, print and event photography by Ndi Brain Webje.',
     heading: 'Work with me',
     intro: 'Every service starts with a conversation about your goals. Pick a service, then tell me about your project below — or write on WhatsApp.',
-    design: 'Graphic design',
-    photo: 'Photography',
-    askDesign: 'Ask about design work',
-    askPhoto: 'Ask about a shoot',
+    design: 'Services',
+    askDesign: 'Start an enquiry',
     formLabel: 'Project enquiry',
     form1: 'Tell me about',
     form2: 'your project',
@@ -70,10 +66,8 @@ const TEXT: Localized<{
     description: 'Besoin d’un graphiste à Yaoundé ou ailleurs au Cameroun ? Création de logo et identité visuelle, flyers et affiches, magazines, événements, sites web, impression et photographie par Ndi Brain Webje.',
     heading: 'Travaillons ensemble',
     intro: 'Chaque service commence par une conversation sur vos objectifs. Choisissez un service, puis parlez-moi de votre projet ci-dessous — ou écrivez sur WhatsApp.',
-    design: 'Design graphique',
-    photo: 'Photographie',
-    askDesign: 'Demander un design',
-    askPhoto: 'Demander une séance',
+    design: 'Services',
+    askDesign: 'Faire une demande',
     formLabel: 'Demande de projet',
     form1: 'Parlez-moi de',
     form2: 'votre projet',
@@ -121,8 +115,6 @@ export function renderHire(lang: Lang, state: FormState = {}): string {
   const T = TEXT[lang];
   const v = state.values ?? {};
   const err = state.errors ?? {};
-  const design = SERVICES.filter((s) => s.group === 'design');
-  const photo = SERVICES.filter((s) => s.group === 'photo');
   const hasErrors = Object.keys(err).length > 0;
 
   const field = (name: EnquiryField, control: SafeHtml, opts: { optional?: boolean; wide?: boolean } = {}) => {
@@ -163,19 +155,11 @@ export function renderHire(lang: Lang, state: FormState = {}): string {
   </div>
 </section>
 
-<section class="band-bg svc-sec" aria-labelledby="g-design">
+<section class="band-bg svc-sec" aria-labelledby="g-services">
   <div class="wide">
-    <h2 id="g-design" class="display-lg rv">${T.design}</h2>
-    ${cards(design, lang, 1)}
+    <h2 id="g-services" class="display-lg rv">${T.design}</h2>
+    ${cards(SERVICES, lang, 1)}
     <div class="rv svc-cta"><a class="btn p lg" href="#enquiry">${T.askDesign} ${icon.arrow()}</a></div>
-  </div>
-</section>
-
-<section class="band-bga svc-sec" aria-labelledby="g-photo">
-  <div class="wide">
-    <h2 id="g-photo" class="display-lg rv">${T.photo}</h2>
-    <div class="photo-svc">${cards(photo, lang, design.length + 1)}<img class="rv" src="/img/lens-01.jpg" alt="" loading="lazy"></div>
-    <div class="rv svc-cta"><a class="btn p lg" href="#enquiry">${T.askPhoto} ${icon.arrow()}</a></div>
   </div>
 </section>
 

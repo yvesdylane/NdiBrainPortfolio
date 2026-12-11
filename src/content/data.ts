@@ -396,46 +396,39 @@ export const EVENTS: PhotoEvent[] = [
 ];
 
 export interface Service {
-  group: 'design' | 'photo';
   title: Localized;
   text: Localized;
   items: Localized<string[]>;
 }
 
-const svc = (group: Service['group'], en: [string, string, string[]], fr: [string, string, string[]]): Service => ({
-  group,
+const svc = (en: [string, string, string[]], fr: [string, string, string[]]): Service => ({
   title: { en: en[0], fr: fr[0] },
   text: { en: en[1], fr: fr[1] },
   items: { en: en[2], fr: fr[2] },
 });
+
+/** The five service divisions (owner’s brief, Dec 2026). Only what can be delivered or coordinated today. */
 export const SERVICES: Service[] = [
-  svc('design',
-    ['Branding & Visual Identity', 'Identities that give businesses and institutions a clear, memorable face.', ['Logo design', 'Brand identity systems', 'Corporate identity', 'Brand guidelines', 'Rebranding', 'Brand applications']],
-    ['Identité de marque', 'Des identités qui donnent aux entreprises et institutions un visage clair et mémorable.', ['Création de logo', 'Systèmes d’identité', 'Identité d’entreprise', 'Chartes graphiques', 'Refonte de marque', 'Déclinaisons de marque']]),
-  svc('design',
-    ['Graphic & Commercial Design', 'Eye-catching commercial design that sells and communicates.', ['Flyers and posters', 'Advertising designs', 'Social media graphics', 'Promotional materials', 'Packaging design', 'Marketing collateral']],
-    ['Design graphique & commercial', 'Un design commercial accrocheur qui vend et communique.', ['Flyers et affiches', 'Créations publicitaires', 'Visuels réseaux sociaux', 'Supports promotionnels', 'Packaging', 'Supports marketing']]),
-  svc('design',
-    ['Institutional & Editorial Design', 'Structured, readable publications for institutions.', ['Magazines', 'Student handbooks', 'Annual reports', 'Brochures', 'Prospectuses', 'Institutional publications']],
-    ['Design institutionnel & éditorial', 'Des publications structurées et lisibles pour les institutions.', ['Magazines', 'Guides étudiants', 'Rapports annuels', 'Brochures', 'Prospectus', 'Publications institutionnelles']]),
-  svc('design',
-    ['Digital Marketing & Content', 'Content and campaigns designed to be seen and shared.', ['Social media campaigns', 'Digital ad creatives', 'Content design', 'Promotional campaigns', 'Video editing', 'Visual storytelling']],
-    ['Marketing digital & contenu', 'Des contenus et campagnes faits pour être vus et partagés.', ['Campagnes réseaux sociaux', 'Créations publicitaires digitales', 'Design de contenu', 'Campagnes promotionnelles', 'Montage vidéo', 'Narration visuelle']]),
-  svc('design',
-    ['Event Branding & Creative Direction', 'One consistent visual story across every event touchpoint.', ['Event identity', 'Conference branding', 'Event backdrops', 'Stage graphics', 'Banners and roll-ups', 'Event campaign materials']],
-    ['Identité d’événement & direction créative', 'Une histoire visuelle cohérente sur chaque support de l’événement.', ['Identité d’événement', 'Habillage de conférence', 'Backdrops', 'Habillage de scène', 'Bannières et roll-ups', 'Supports de campagne']]),
-  svc('design',
-    ['Web & Digital Experiences', 'Clean, usable interfaces and digital portfolios.', ['Website design', 'Landing pages', 'UI/UX design', 'Digital portfolios', 'Visual interface design']],
-    ['Web & expériences digitales', 'Des interfaces claires et utilisables, et des portfolios en ligne.', ['Design de sites web', 'Landing pages', 'Design UI/UX', 'Portfolios digitaux', 'Design d’interface']]),
-  svc('design',
-    ['Print & Production', 'Print-ready artwork and production coordination.', ['Print-ready artwork', 'Banners', 'Business stationery', 'T-shirts', 'Promotional materials', 'Large-format print coordination']],
-    ['Impression & production', 'Fichiers prêts à imprimer et suivi de production.', ['Fichiers prêts à imprimer', 'Bannières', 'Papeterie d’entreprise', 'T-shirts', 'Supports promotionnels', 'Impression grand format']]),
-  svc('design',
-    ['Creative Education & Mentorship', 'Practical teaching for emerging designers.', ['Graphic design training', 'Creative workshops', 'Design mentorship', 'AI-assisted creative workflows', 'Beginner design education']],
-    ['Formation & mentorat', 'Un enseignement pratique pour les designers émergents.', ['Formation en design graphique', 'Ateliers créatifs', 'Mentorat', 'Workflows créatifs avec l’IA', 'Initiation au design']]),
-  svc('photo',
-    ['Photography & Event Coverage', 'A growing part of my practice: documenting moments and stories.', ['Event photography', 'Creative photography', 'Visual storytelling', 'Event documentation']],
-    ['Photographie & couverture d’événements', 'Une part grandissante de ma pratique : documenter des moments et des histoires.', ['Photographie d’événements', 'Photographie créative', 'Narration visuelle', 'Documentation d’événements']]),
+  svc(
+    ['Branding & Visual Identity', 'Building distinctive identities that help businesses and institutions communicate who they are.', ['Logo design and brand identity', 'Corporate identity systems', 'Brand guidelines and applications', 'Rebranding and visual strategy']],
+    ['Identité de marque & visuelle', 'Des identités distinctives qui aident entreprises et institutions à dire qui elles sont.', ['Création de logo et identité de marque', 'Systèmes d’identité d’entreprise', 'Chartes graphiques et déclinaisons', 'Refonte de marque et stratégie visuelle']],
+  ),
+  svc(
+    ['Graphic & Editorial Design', 'Turning information and ideas into compelling visual communication.', ['Advertising and promotional design', 'Institutional publications', 'Magazines, brochures and handbooks', 'Social media campaigns', 'Marketing materials']],
+    ['Design graphique & éditorial', 'Transformer informations et idées en une communication visuelle forte.', ['Création publicitaire et promotionnelle', 'Publications institutionnelles', 'Magazines, brochures et guides', 'Campagnes réseaux sociaux', 'Supports marketing']],
+  ),
+  svc(
+    ['Digital & Creative Communication', 'Developing visual content and digital experiences for modern audiences.', ['Digital campaigns', 'Website and interface design', 'Content creation', 'Video editing', 'Visual storytelling']],
+    ['Communication digitale & créative', 'Des contenus visuels et des expériences digitales pour les publics d’aujourd’hui.', ['Campagnes digitales', 'Design de sites web et d’interfaces', 'Création de contenu', 'Montage vidéo', 'Narration visuelle']],
+  ),
+  svc(
+    ['Event Branding & Photography', 'Creating visual experiences and documenting important moments.', ['Event identities', 'Conference and festival branding', 'Event photography', 'Stage and venue graphics', 'Event promotional campaigns']],
+    ['Identité d’événement & photographie', 'Créer des expériences visuelles et documenter les moments importants.', ['Identités d’événements', 'Habillage de conférences et de festivals', 'Photographie d’événements', 'Habillage de scène et de lieu', 'Campagnes de promotion d’événements']],
+  ),
+  svc(
+    ['Print, Production & Creative Education', 'Taking creative ideas from digital design to physical production while helping emerging creatives develop their skills.', ['Print-ready artwork', 'Merchandise and promotional materials', 'Large-format printing coordination', 'Graphic design training', 'Creative workshops and mentorship']],
+    ['Impression, production & formation', 'Mener les idées du design numérique à la production physique, tout en aidant les créatifs émergents à progresser.', ['Fichiers prêts à imprimer', 'Objets et supports promotionnels', 'Coordination d’impression grand format', 'Formation en design graphique', 'Ateliers créatifs et mentorat']],
+  ),
 ];
 
 export interface Venture {

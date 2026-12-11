@@ -1,99 +1,112 @@
 import { PROJECTS, SERVICES, VENTURES } from '../content/data.js';
 import { html, raw } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
-import { image } from '../content/images.js';
-import { icon, media, picture, renderPage, sectionHeading } from '../site/layout.js';
+import { icon, media, renderPage, sectionHeading } from '../site/layout.js';
 
 const TEXT: Localized<{
   title: string;
   description: string;
   sr: string;
-  line1: string;
-  line2: string;
+  lines: [string, string, string];
+  descriptor: string;
   lead: string;
   see: string;
   touch: string;
   lensAlt: string;
   portraitAlt: string;
   marquee: string[];
-  portalsIndex: string;
-  portalsTitle: string;
-  work: { index: string; name: string; text: string };
-  photo: { index: string; name: string; text: string };
-  viewWork: string;
   selectedIndex: string;
   selectedTitle: string;
+  selectedText: string;
+  allWork: string;
+  servicesIndex: string;
+  servicesTitle: string;
+  servicesAll: string;
   aboutIndex: string;
   aboutStatement: string;
   aboutText: string;
   aboutMore: string;
+  clientsIndex: string;
+  clientsTitle: string;
   ecoIndex: string;
   ecoTitle: string;
-  servicesIndex: string;
-  servicesTitle: string;
-  servicesAll: string;
 }> = {
   en: {
-    title: 'Ndi Brain Webje — Graphic Designer & Photographer in Yaoundé, Cameroon',
-    description: 'Ndi Brain Webje (NDI BRIAN W.) is a graphic designer in Yaoundé, Cameroon: logo and brand identity, print, editorial and social media design, and event photography.',
-    sr: 'Ndi Brain Webje — graphic designer and photographer in Yaoundé, Cameroon',
-    line1: 'I brand. I design.',
-    line2: '& I print.',
-    lead: 'Brand visuals, institutional design, print and event photography by NDI BRAIN WEBJE (Ndi Brian W.).',
-    see: 'See the work',
-    touch: 'Get in touch',
+    title: 'Ndi Brain Webje | Graphic Designer & Visual Communicator',
+    description:
+      'Ndi Brain Webje is a Cameroonian graphic designer, visual communicator and creative entrepreneur specialising in branding, institutional design, editorial publications, digital campaigns and creative production.',
+    sr: 'Ndi Brain Webje — graphic designer, visual communicator and creative entrepreneur in Yaoundé, Cameroon',
+    lines: ['I build visual identities.', 'I create experiences.', 'I turn ideas into impact.'],
+    descriptor: 'Graphic Designer · Visual Communicator · Creative Entrepreneur',
+    lead: 'I am a Cameroonian creative professional working across branding, institutional communication, editorial design, digital campaigns, photography and print.',
+    see: 'Explore My Work',
+    touch: 'Let’s Collaborate',
     lensAlt: 'Ndi Brain Webje photographing an event',
     portraitAlt: 'Ndi Brain Webje, graphic designer in Yaoundé, Cameroon',
-    marquee: ['Graphic design', 'Branding', 'Print', 'Photography', 'Events', 'Editorial'],
-    portalsIndex: '01 — Work',
-    portalsTitle: 'Two ways I work',
-    work: { index: '01 — Work', name: 'Work', text: 'Projects for institutions, festivals and brands — and every design piece.' },
-    photo: { index: '02 — Photography', name: 'Photography', text: 'Events told through the lens, from the morning Mass to the evening Soirée.' },
-    viewWork: 'View the work',
-    selectedIndex: '02 — Selected',
+    marquee: ['Branding', 'Visual identity', 'Editorial design', 'Digital campaigns', 'Events', 'Print'],
+    selectedIndex: '01 — Selected work',
     selectedTitle: 'Selected work',
+    selectedText:
+      'From building distinctive brand identities to shaping institutional communication, producing creative campaigns and documenting meaningful moments, I bring ideas to life through design, visual storytelling and creative production.',
+    allWork: 'All work',
+    servicesIndex: '02 — Services',
+    servicesTitle: 'What I do',
+    servicesAll: 'Services and enquiries',
     aboutIndex: '03 — About',
     aboutStatement: 'Great design should communicate clearly, build identity, solve problems and create lasting value.',
     aboutText:
-      'I am Ndi Brain Webje, a Cameroonian graphic designer, visual communicator and creative entrepreneur. My journey began in 2019; today I lead design at The ICT University while studying Computer Graphics and Web Design.',
+      'I am Ndi Brain Webje, a Cameroonian graphic designer, visual communicator and creative entrepreneur. My journey began in 2019; today I serve as Lead Graphic Designer at The ICT University while pursuing further studies in Computer Graphics and Web Design.',
     aboutMore: 'More about me',
-    ecoIndex: '04 — Ecosystem',
+    clientsIndex: '04 — Experience',
+    clientsTitle: 'Organisations I have worked with',
+    ecoIndex: '05 — Ecosystem',
     ecoTitle: 'One vision',
-    servicesIndex: '05 — Services',
-    servicesTitle: 'What I do',
-    servicesAll: 'All services',
   },
   fr: {
-    title: 'Ndi Brain Webje — Graphiste & photographe à Yaoundé, Cameroun',
-    description: 'Ndi Brain Webje (NDI BRIAN W.), graphiste à Yaoundé, Cameroun : création de logo et identité visuelle, impression, design éditorial, réseaux sociaux et photographie d’événements.',
-    sr: 'Ndi Brain Webje — graphiste et photographe à Yaoundé, Cameroun',
-    line1: 'I brand. I design.',
-    line2: '& I print.',
-    lead: 'Identités visuelles, design institutionnel, impression et photographie d’événements par NDI BRAIN WEBJE (Ndi Brian W.).',
-    see: 'Voir le travail',
-    touch: 'Me contacter',
+    title: 'Ndi Brain Webje | Graphiste & communicant visuel',
+    description:
+      'Ndi Brain Webje est un graphiste, communicant visuel et entrepreneur créatif camerounais, spécialisé en identité de marque, design institutionnel, publications éditoriales, campagnes digitales et production créative.',
+    sr: 'Ndi Brain Webje — graphiste, communicant visuel et entrepreneur créatif à Yaoundé, Cameroun',
+    lines: ['Je bâtis des identités visuelles.', 'Je crée des expériences.', 'Je transforme les idées en impact.'],
+    descriptor: 'Graphiste · Communicant visuel · Entrepreneur créatif',
+    lead: 'Je suis un professionnel créatif camerounais : identité de marque, communication institutionnelle, design éditorial, campagnes digitales, photographie et impression.',
+    see: 'Découvrir mon travail',
+    touch: 'Collaborons',
     lensAlt: 'Ndi Brain Webje photographiant un événement',
     portraitAlt: 'Ndi Brain Webje, graphiste à Yaoundé, Cameroun',
-    marquee: ['Design graphique', 'Identité', 'Impression', 'Photographie', 'Événements', 'Éditorial'],
-    portalsIndex: '01 — Travaux',
-    portalsTitle: 'Deux façons de créer',
-    work: { index: '01 — Réalisations', name: 'Réalisations', text: 'Des projets pour institutions, festivals et marques — et chaque pièce de design.' },
-    photo: { index: '02 — Photographie', name: 'Photographie', text: 'Des événements racontés par l’objectif, de la messe du matin à la soirée.' },
-    viewWork: 'Voir le travail',
-    selectedIndex: '02 — Sélection',
-    selectedTitle: 'Sélection',
+    marquee: ['Identité de marque', 'Identité visuelle', 'Design éditorial', 'Campagnes digitales', 'Événements', 'Impression'],
+    selectedIndex: '01 — Sélection',
+    selectedTitle: 'Travaux choisis',
+    selectedText:
+      'De la création d’identités de marque distinctives à la communication institutionnelle, en passant par les campagnes créatives et les moments forts que je documente, je donne vie aux idées par le design, la narration visuelle et la production créative.',
+    allWork: 'Tous les travaux',
+    servicesIndex: '02 — Services',
+    servicesTitle: 'Ce que je fais',
+    servicesAll: 'Services et demandes',
     aboutIndex: '03 — À propos',
     aboutStatement: 'Un bon design doit communiquer clairement, bâtir une identité, résoudre des problèmes et créer une valeur durable.',
     aboutText:
-      'Je suis Ndi Brain Webje, graphiste, communicant visuel et entrepreneur créatif camerounais. Mon parcours a commencé en 2019 ; aujourd’hui je dirige le design à The ICT University tout en étudiant l’Infographie et le Web Design.',
+      'Je suis Ndi Brain Webje, graphiste, communicant visuel et entrepreneur créatif camerounais. Mon parcours a commencé en 2019 ; aujourd’hui je suis graphiste principal à The ICT University tout en poursuivant des études en infographie et design web.',
     aboutMore: 'En savoir plus',
-    ecoIndex: '04 — Écosystème',
+    clientsIndex: '04 — Expérience',
+    clientsTitle: 'Organisations avec qui j’ai travaillé',
+    ecoIndex: '05 — Écosystème',
     ecoTitle: 'Une vision',
-    servicesIndex: '05 — Services',
-    servicesTitle: 'Ce que je fais',
-    servicesAll: 'Tous les services',
   },
 };
+
+/** Organisations shown on the home page: only ones the site’s own work or experience substantiates. */
+const CLIENTS: { name: string; href?: string }[] = [
+  { name: 'The ICT University', href: '/work/the-ict-university' },
+  { name: 'CICFEST UK', href: '/work/cicfest-uk' },
+  { name: 'BOLD Impact', href: '/work/bold-impact' },
+  { name: 'CANMUA', href: '/work/canmua' },
+  { name: 'Intellibra Pink Gala', href: '/work/intellibra-pink-gala' },
+  { name: 'YAJE Academy', href: '/work/yaje-academy' },
+  { name: 'ICT4Africa', href: '/work/ict4africa' },
+  { name: 'Queen’s Beauty Studio', href: '/work/logo-projects' },
+  { name: 'HighUpWeb Company & Academy' },
+];
 
 /**
  * Hand-drawn doodles: each draws itself on load and breathes. `kind` adds a
@@ -150,12 +163,15 @@ export function renderHome(lang: Lang): string {
     <figure class="frame f5 frame-mark" style="animation-delay:1.5s"><img src="/img/mark-dark.png" alt=""></figure>
   </div>
   <div class="hero-text">
-    <h1 id="hero-title"><span class="sr-only">${T.sr}</span><span class="display-2xl" aria-hidden="true"><span class="ln"><span class="rise" style="animation-delay:.1s">${T.line1}</span></span><span class="ln"><span class="rise outline" style="animation-delay:.25s">${T.line2}</span></span></span></h1>
-    <p class="slogan in" style="animation-delay:.4s"><span class="hl">GOD IS THE GREATEST DESIGNER.</span></p>
-    <p class="lead in" style="animation-delay:.5s">${T.lead}</p>
-    <div class="btn-row center in" style="animation-delay:.65s">
-      <a class="btn p lg" href="#portals">${T.see} ${icon.arrow()}</a>
-      <a class="btn s lg" href="#contact">${T.touch}</a>
+    <h1 id="hero-title"><span class="sr-only">${T.sr}</span><span class="hero-h" aria-hidden="true">${T.lines.map(
+      (l, i) => html`<span class="ln"><span class="rise${i === 1 ? ' outline' : ''}" style="animation-delay:${(0.1 + i * 0.12).toFixed(2)}s">${l}</span></span>`,
+    )}</span></h1>
+    <p class="descriptor lbl in" style="animation-delay:.45s">${T.descriptor}</p>
+    <p class="slogan in" style="animation-delay:.5s"><span class="hl">GOD IS THE GREATEST DESIGNER.</span></p>
+    <p class="lead in" style="animation-delay:.58s">${T.lead}</p>
+    <div class="btn-row center in" style="animation-delay:.7s">
+      <a class="btn p lg" href="/work">${T.see} ${icon.arrow()}</a>
+      <a class="btn s lg" href="/work-with-me">${T.touch}</a>
     </div>
   </div>
 </section>
@@ -164,24 +180,11 @@ export function renderHome(lang: Lang): string {
     (w, i) => html`<span class="mq-item"><span class="${i % 3 === 2 ? 'accent' : 'outline'}">${w}</span>${icon.star}</span>`,
   )}</div></div>
 
-<section id="portals" class="band-bg sec" aria-labelledby="portals-title">
-  <div class="wide">
-    ${sectionHeading(T.portalsIndex, T.portalsTitle, undefined, 'portals-title')}
-    <div class="grid-2">
-      <a class="portal rv" href="/work">
-        ${picture(image('bold-impact/polo-red'), { sizes: '(max-width: 900px) 100vw, 50vw' })}<div class="shade"></div><span class="view" aria-hidden="true">VIEW</span>
-        <div class="portal-text"><p class="lbl">${T.work.index}</p><p class="portal-name">${T.work.name}</p><p>${T.work.text}</p><p class="lbl accent">${T.viewWork} ↗</p></div>
-      </a>
-      <a class="portal rv" href="/photography">
-        <img class="im" src="/img/lens-03.jpg" alt="" loading="lazy"><div class="shade"></div><span class="view" aria-hidden="true">VIEW</span>
-        <div class="portal-text"><p class="lbl">${T.photo.index}</p><p class="portal-name">${T.photo.name}</p><p>${T.photo.text}</p><p class="lbl accent">${T.viewWork} ↗</p></div>
-      </a>
-    </div>
-  </div>
-</section>
-
 <section class="band-bga sec" aria-labelledby="selected-title">
-  <div class="wide">${sectionHeading(T.selectedIndex, T.selectedTitle, undefined, 'selected-title')}</div>
+  <div class="wide">
+    ${sectionHeading(T.selectedIndex, T.selectedTitle, undefined, 'selected-title')}
+    <p class="lead rv section-lead">${T.selectedText}</p>
+  </div>
   <div class="strip" data-strip tabindex="0" aria-label="${T.selectedTitle}">
     <ul>
       ${strip.map(
@@ -194,9 +197,20 @@ export function renderHome(lang: Lang): string {
     </ul>
   </div>
   <div class="wide strip-meta"><span class="lbl" data-strip-count>01 / ${String(strip.length).padStart(2, '0')}</span><span class="progress"><span data-strip-bar></span></span></div>
+  <div class="wide rv" style="margin-top:32px"><a class="btn s md" href="/work">${T.allWork} ${icon.arrow(16)}</a></div>
 </section>
 
-<section class="band-bg sec" aria-labelledby="about-title">
+<section class="band-bg sec" aria-labelledby="svc-title">
+  <div class="wide">
+    ${sectionHeading(T.servicesIndex, T.servicesTitle, undefined, 'svc-title')}
+    <ol class="rows svc-rows">${SERVICES.map(
+      (s, i) => html`<li><a class="row rv" href="/work-with-me"><span class="lbl">${String(i + 1).padStart(2, '0')}</span><span class="svc-row-text"><span class="row-mid">${s.title[lang]}</span><span class="muted">${s.text[lang]}</span></span>${icon.arrow(22)}</a></li>`,
+    )}</ol>
+    <div class="rv" style="margin-top:40px"><a class="btn s md" href="/work-with-me">${T.servicesAll} ${icon.arrow(16)}</a></div>
+  </div>
+</section>
+
+<section class="band-bga sec" aria-labelledby="about-title">
   <div class="wide split-7-5">
     <div>
       <p class="lbl rv">${T.aboutIndex}</p>
@@ -211,6 +225,13 @@ export function renderHome(lang: Lang): string {
   </div>
 </section>
 
+<section class="band-bg sec" aria-labelledby="clients-title">
+  <div class="wide">
+    ${sectionHeading(T.clientsIndex, T.clientsTitle, undefined, 'clients-title')}
+    <ul class="clients">${CLIENTS.map((c) => html`<li class="rv">${c.href ? html`<a href="${c.href}">${c.name}</a>` : c.name}</li>`)}</ul>
+  </div>
+</section>
+
 <section class="band-bga sec" aria-labelledby="eco-title">
   <div class="wide">
     ${sectionHeading(T.ecoIndex, T.ecoTitle, undefined, 'eco-title')}
@@ -218,18 +239,8 @@ export function renderHome(lang: Lang): string {
       (v) => html`<li><a class="row rv" href="/ecosystem"><span class="row-big">${v.name}</span><span class="row-end"><span class="lbl">${v.status[lang]}</span>${icon.arrow(28)}</span></a></li>`,
     )}</ul>
   </div>
-</section>
-
-<section class="band-bg sec" aria-labelledby="svc-title">
-  <div class="wide">
-    ${sectionHeading(T.servicesIndex, T.servicesTitle, undefined, 'svc-title')}
-    <ul class="rows two-col">${SERVICES.map(
-      (s) => html`<li><a class="row rv" href="/work-with-me"><span class="row-mid">${s.title[lang]}</span>${icon.arrow(22)}</a></li>`,
-    )}</ul>
-    <div class="rv" style="margin-top:40px"><a class="btn s md" href="/work-with-me">${T.servicesAll} ${icon.arrow(16)}</a></div>
-  </div>
 </section>`;
 
-  return renderPage({ lang, title: T.title, description: T.description, active: 'home', body, contact: 'bga', path: '/', ogType: 'profile' });
+  return renderPage({ lang, title: T.title, description: T.description, active: 'home', body, contact: 'bg', path: '/', ogType: 'profile' });
 }
 

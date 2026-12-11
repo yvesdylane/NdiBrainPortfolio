@@ -18,14 +18,28 @@ describe('Home page (e2e)', () => {
     expect(res.headers['content-type']).toContain('text/html');
     expect(res.text).toContain('<html lang="en"');
     expect(res.text).toContain('GOD IS THE GREATEST DESIGNER.');
-    expect(res.text).toContain('Two ways I work');
+    expect(res.text).toContain('I build visual identities.');
+    expect(res.text).toContain('Graphic Designer · Visual Communicator · Creative Entrepreneur');
     expect(res.text).toContain('href="/work/the-ict-university"');
+    expect(res.text).toContain('I BRAND. I DESIGN. I PRINT.');
+    expect(res.text).not.toMatch(/&amp; I print/i);
+  });
+
+  it('follows the brief’s order: hero, selected work, five services, about, organisations, ecosystem, contact', async () => {
+    const res = await request(app.getHttpServer()).get('/?lang=en').expect(200);
+    const at = (s: string) => res.text.indexOf(s);
+    const order = ['id="hero-title"', 'id="selected-title"', 'id="svc-title"', 'id="about-title"', 'id="clients-title"', 'id="eco-title"', 'id="contact-title"'].map(at);
+    expect(order.every((x) => x > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(res.text.match(/class="row rv" href="\/work-with-me"/g)).toHaveLength(5);
+    expect(res.text).toContain('>Explore My Work');
+    expect(res.text).toContain('>Let’s Collaborate<');
   });
 
   it('follows the browser language', async () => {
     const res = await request(app.getHttpServer()).get('/').set('Accept-Language', 'fr-FR,fr;q=0.9').expect(200);
     expect(res.text).toContain('<html lang="fr"');
-    expect(res.text).toContain('Deux façons de créer');
+    expect(res.text).toContain('Je bâtis des identités visuelles.');
   });
 
   it('lets the language switch win over the browser', async () => {

@@ -56,9 +56,10 @@ describe('SEO (e2e)', () => {
 
   it('puts the name, the job and the place in the home page title and structured data', async () => {
     const en = (await request(app.getHttpServer()).get('/?lang=en')).text;
-    expect(en).toContain('<title>Ndi Brain Webje — Graphic Designer &amp; Photographer in Yaoundé, Cameroon</title>');
+    expect(en).toContain('<title>Ndi Brain Webje | Graphic Designer &amp; Visual Communicator</title>');
+    expect(en).toContain('content="Ndi Brain Webje is a Cameroonian graphic designer, visual communicator and creative entrepreneur');
     const fr = (await request(app.getHttpServer()).get('/?lang=fr')).text;
-    expect(fr).toContain('Graphiste &amp; photographe à Yaoundé, Cameroun');
+    expect(fr).toContain('<title>Ndi Brain Webje | Graphiste &amp; communicant visuel</title>');
     const person = ld(en)['@graph'].find((n) => n['@type'] === 'Person')!;
     expect(person.alternateName).toContain('NDI BRIAN W.');
     expect(person.address).toMatchObject({ addressLocality: 'Yaoundé', addressCountry: 'CM' });
