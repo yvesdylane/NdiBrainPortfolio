@@ -1,19 +1,23 @@
 import type { Localized } from '../site/i18n.js';
 
+import { image } from './images.js';
+import { WORK, workTitle, type ClientWork, type WorkLine } from './work.js';
+
 /**
- * The portfolio's content. To add work, add an entry here: pages, filters and
- * counts follow. `image` is a path under `public/` (e.g. '/img/work/poster.jpg');
- * until an image is supplied, `tone` paints a placeholder of the same shape.
+ * The portfolio's content. Work images live in src/content/work.ts (one line
+ * per image, grouped by client); projects below pick their cover from them and
+ * show the whole client's set as their gallery. `tone` paints a placeholder of
+ * the same shape where no image exists yet.
  */
 
 export type CategoryKey = 'brand' | 'edit' | 'event' | 'social' | 'print';
 
 export const CATEGORIES: { key: CategoryKey; label: Localized }[] = [
   { key: 'brand', label: { en: 'Branding', fr: 'Identité' } },
-  { key: 'edit', label: { en: 'Editorial', fr: 'Éditorial' } },
-  { key: 'event', label: { en: 'Events', fr: 'Événements' } },
   { key: 'social', label: { en: 'Social media', fr: 'Réseaux sociaux' } },
-  { key: 'print', label: { en: 'Print', fr: 'Impression' } },
+  { key: 'event', label: { en: 'Events', fr: 'Événements' } },
+  { key: 'print', label: { en: 'Print & merch', fr: 'Impression & objets' } },
+  { key: 'edit', label: { en: 'Editorial', fr: 'Éditorial' } },
 ];
 
 export interface Media {
@@ -25,11 +29,16 @@ export interface Media {
   /** A plain file under public/ (small site images). */
   image?: string;
   alt?: Localized;
+  /** Backing colour for a transparent logo. */
+  bg?: string;
+  /** CSS object-position when the image is cropped (e.g. '50% 20%'). */
+  focus?: string;
 }
 
 export interface Project {
   slug: string;
   title: string;
+  /** '' when the year is not known */
   year: string;
   disciplines: Localized;
   blurb: Localized;
@@ -40,13 +49,36 @@ export interface Project {
   overview: Localized;
   story: Localized;
   cover: Media;
-  gallery: Media[];
+  gallery: (Media & { title: Localized })[];
 }
 
-const tone = (i: number) => TONES[i % TONES.length];
 export const TONES = ['#C8A97A', '#8C7259', '#D9C6A5', '#6F6152', '#B58E5B', '#A39581', '#7C8A86', '#C48F6B', '#5E5A52', '#BFA27E', '#9C8466', '#D2B48C'];
-const placeholderGallery = (seed: number): Media[] =>
-  [1.33, 0.8, 1.5, 0.75, 1, 1.33].map((ratio, i) => ({ ratio, tone: tone(seed + i * 5) }));
+const tone = (i: number) => TONES[i % TONES.length];
+
+const clientOf = (client: string): ClientWork => {
+  const found = WORK.find((w) => w.client === client);
+  if (!found) throw new Error(`No work for client "${client}"`);
+  return found;
+};
+
+/** A managed image as Media, with its real proportions. */
+function workMedia(work: ClientWork, line: WorkLine, i: number): Media & { title: Localized } {
+  const img = image(`${work.client}/${line[0]}`);
+  const title = workTitle(line);
+  return { ratio: img.width / img.height, tone: tone(i), img: img.id, bg: work.backing?.[line[0]], title, alt: { en: `${work.name} — ${title.en}`, fr: `${work.name} — ${title.fr}` } };
+}
+
+const galleryOf = (client: string) => {
+  const work = clientOf(client);
+  return work.lines.map((line, i) => workMedia(work, line, i));
+};
+const coverOf = (client: string, slug: string, focus?: string): Media => {
+  const work = clientOf(client);
+  const line = work.lines.find((l) => l[0] === slug);
+  if (!line) throw new Error(`No image "${slug}" for "${client}"`);
+  return { ...workMedia(work, line, 0), ratio: 16 / 10, focus };
+};
+
 const STORY_TODO: Localized = {
   en: '[Add the story of this project: the challenge, the idea and the result, in a few sentences.]',
   fr: '[Ajoutez l’histoire du projet : le défi, l’idée et le résultat, en quelques phrases.]',
@@ -54,118 +86,166 @@ const STORY_TODO: Localized = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: 'cicfest-uk',
+    title: 'CICFEST UK',
+    year: '2026',
+    disciplines: { en: 'Event branding · Social media · Merch', fr: 'Identité d’événement · Réseaux sociaux · Objets' },
+    blurb: {
+      en: 'The full visual campaign of a Cameroonian cultural festival in Milton Keynes: stage, tickets, merch and a season of flyers.',
+      fr: 'Toute la campagne visuelle d’un festival culturel camerounais à Milton Keynes : scène, billets, objets et une saison de flyers.',
+    },
+    client: 'The Cameroonian Community UK',
+    role: { en: 'Branding and visual identity', fr: 'Identité de marque et visuelle' },
+    years: { en: '2026', fr: '2026' },
+    deliverables: {
+      en: ['Festival identity', 'Stage branding', 'Tickets', 'Caps and T-shirts', 'Roll-ups', 'Social media campaign'],
+      fr: ['Identité du festival', 'Habillage de scène', 'Billets', 'Casquettes et T-shirts', 'Roll-ups', 'Campagne réseaux sociaux'],
+    },
+    overview: {
+      en: 'The visual identity of the Cameroon International Cultural Festival UK (25 July 2026, Milton Keynes), carried from the stage and the tickets to caps, T-shirts and the countdown, line-up and live-session flyers.',
+      fr: 'L’identité visuelle du Cameroon International Cultural Festival UK (25 juillet 2026, Milton Keynes), déclinée de la scène et des billets jusqu’aux casquettes, T-shirts et aux flyers du compte à rebours, du line-up et des lives.',
+    },
+    story: STORY_TODO,
+    cover: coverOf('cicfest', 'stage-branding-3'),
+    gallery: galleryOf('cicfest'),
+  },
+  {
     slug: 'the-ict-university',
     title: 'The ICT University',
-    year: '2024 —',
-    disciplines: { en: 'Institutional · Editorial · Events', fr: 'Institutionnel · Éditorial · Événements' },
+    year: '2026',
+    disciplines: { en: 'Institutional · Campaigns · Events', fr: 'Institutionnel · Campagnes · Événements' },
     blurb: {
-      en: 'Institutional visual communication, publications, promotional campaigns and event branding.',
-      fr: 'Communication visuelle institutionnelle, publications, campagnes promotionnelles et identité d’événements.',
+      en: 'Admissions campaigns, events and campus life for a university in Yaoundé, as its lead graphic designer.',
+      fr: 'Campagnes d’admission, événements et vie de campus pour une université de Yaoundé, en tant que graphiste principal.',
     },
     client: 'The ICT University',
     role: { en: 'Graphic Designer / Lead Graphic Designer', fr: 'Graphiste / Graphiste principal' },
     years: { en: '2024 — Present', fr: '2024 — Aujourd’hui' },
     deliverables: {
-      en: ['Institutional branding', 'Student handbooks', 'Magazines', 'Promotional designs', 'Event visuals'],
-      fr: ['Identité institutionnelle', 'Guides étudiants', 'Magazines', 'Supports promotionnels', 'Visuels d’événements'],
+      en: ['Admissions campaigns', 'Event posters', 'Conference visuals', 'Vehicle livery', 'Roll-ups', 'Social media'],
+      fr: ['Campagnes d’admission', 'Affiches d’événements', 'Visuels de conférence', 'Habillage de véhicule', 'Roll-ups', 'Réseaux sociaux'],
     },
     overview: {
-      en: 'As lead graphic designer, I shape how the university presents itself: its institutional branding, student handbooks, magazines, promotional designs and event visuals.',
-      fr: 'En tant que graphiste principal, je façonne l’image de l’université : identité institutionnelle, guides étudiants, magazines, supports promotionnels et visuels d’événements.',
+      en: 'As lead graphic designer, I shape how the university presents itself: semester admissions, new degree announcements, the e-Agriculture conference, a hackathon, Miss & Mister ICT-U, student elections and the university coach.',
+      fr: 'En tant que graphiste principal, je façonne l’image de l’université : admissions de chaque semestre, annonces de nouveaux diplômes, conférence e-Agriculture, hackathon, Miss & Mister ICT-U, élections étudiantes et car de l’université.',
     },
     story: STORY_TODO,
-    cover: { ratio: 16 / 10, tone: '#8C7259' },
-    gallery: placeholderGallery(1),
+    cover: coverOf('ict-university', 'coach-bus-mockup', '50% 60%'),
+    gallery: galleryOf('ict-university'),
   },
   {
-    slug: 'cicfest-uk',
-    title: 'CICFEST UK',
-    year: '2023',
-    disciplines: { en: 'Branding · Events', fr: 'Identité · Événements' },
-    blurb: { en: 'Cultural festival branding and visual identity.', fr: 'Identité visuelle d’un festival culturel.' },
-    client: 'Cameroon International Cultural Festival UK',
-    role: { en: 'Branding and visual identity', fr: 'Identité de marque et visuelle' },
-    years: { en: '2023', fr: '2023' },
-    deliverables: { en: ['Festival identity', 'Event visuals', 'Social media'], fr: ['Identité du festival', 'Visuels d’événement', 'Réseaux sociaux'] },
+    slug: 'bold-impact',
+    title: 'BOLD Impact',
+    year: '',
+    disciplines: { en: 'Brand identity · Brand applications', fr: 'Identité de marque · Déclinaisons' },
+    blurb: {
+      en: 'A brand family — Group, Careers, Conversations, Impressions — and everything it is printed on.',
+      fr: 'Une famille de marques — Group, Careers, Conversations, Impressions — et tout ce sur quoi elle s’imprime.',
+    },
+    client: 'BOLD Impact',
+    role: { en: 'Brand designer', fr: 'Designer de marque' },
+    years: { en: '—', fr: '—' },
+    deliverables: {
+      en: ['Logo and brand family', 'Signage', 'Apparel', 'Mugs, pens and keychains', 'Flags and posters'],
+      fr: ['Logo et famille de marques', 'Signalétique', 'Textile', 'Mugs, stylos et porte-clés', 'Drapeaux et affiches'],
+    },
     overview: {
-      en: 'The visual identity of the Cameroon International Cultural Festival UK, carried across the festival’s print and digital communication.',
-      fr: 'L’identité visuelle du Festival culturel international du Cameroun au Royaume-Uni, déclinée sur ses supports imprimés et numériques.',
+      en: 'A target-mark identity for BOLD Impact and its sub-brands, then applied across signage, apparel, merchandise and outdoor posters.',
+      fr: 'Une identité autour d’une cible pour BOLD Impact et ses sous-marques, déclinée sur la signalétique, le textile, les objets et l’affichage.',
     },
     story: STORY_TODO,
-    cover: { ratio: 16 / 10, tone: '#C48F6B' },
-    gallery: placeholderGallery(3),
+    cover: coverOf('bold-impact', 'logo-on-the-builiding-mockup-1'),
+    gallery: galleryOf('bold-impact'),
   },
   {
-    slug: 'ict4africa',
-    title: 'ICT4Africa',
-    year: '2024',
-    disciplines: { en: 'Events · Digital campaigns', fr: 'Événements · Campagnes digitales' },
-    blurb: { en: 'Conference and technology event communication.', fr: 'Communication de conférences et d’événements technologiques.' },
-    client: 'ICT4Africa',
-    role: { en: 'Media, Communications and Public Relations committee', fr: 'Comité médias, communication et relations publiques' },
-    years: { en: '2024', fr: '2024' },
-    deliverables: { en: ['Conference visuals', 'Digital campaigns', 'Media'], fr: ['Visuels de conférence', 'Campagnes digitales', 'Médias'] },
+    slug: 'canmua',
+    title: 'CANMUA',
+    year: '2025 — 2026',
+    disciplines: { en: 'Event campaign · Social media', fr: 'Campagne d’événement · Réseaux sociaux' },
+    blurb: {
+      en: 'Cameroon’s Next Makeup Artist, season 2: jury, guests, team and finale, plus Queen’s Beauty masterclasses.',
+      fr: 'Cameroon’s Next Makeup Artist, saison 2 : jury, invités, équipe et finale, et les masterclasses Queen’s Beauty.',
+    },
+    client: 'CANMUA — Cameroon’s Next Makeup Artist',
+    role: { en: 'Visual designer', fr: 'Graphiste' },
+    years: { en: '2025 — 2026', fr: '2025 — 2026' },
+    deliverables: {
+      en: ['Competition campaign', 'Jury and guest flyers', 'Team flyers', 'Masterclass flyers', 'Price list'],
+      fr: ['Campagne du concours', 'Flyers jury et invités', 'Flyers de l’équipe', 'Flyers de masterclass', 'Liste de prix'],
+    },
     overview: {
-      en: 'Communication for a technology conference: visuals, campaigns and media as part of the communications committee.',
-      fr: 'La communication d’une conférence technologique : visuels, campagnes et médias au sein du comité de communication.',
+      en: 'The campaign for season 2 of Cameroon’s Next Makeup Artist (28–29 August 2025, Mboppi Hall), in English and French, and the training flyers and price list for Queen’s Beauty Studio.',
+      fr: 'La campagne de la saison 2 de Cameroon’s Next Makeup Artist (28–29 août 2025, Mboppi Hall), en anglais et en français, et les flyers de formation et la liste de prix de Queen’s Beauty Studio.',
     },
     story: STORY_TODO,
-    cover: { ratio: 16 / 10, tone: '#7C8A86' },
-    gallery: placeholderGallery(5),
+    cover: coverOf('canmua-project', 'canmua-2025-11', '50% 30%'),
+    gallery: galleryOf('canmua-project'),
+  },
+  {
+    slug: 'intellibra-pink-gala',
+    title: 'Intellibra Pink Gala',
+    year: '2025',
+    disciplines: { en: 'Event branding · Photography', fr: 'Identité d’événement · Photographie' },
+    blurb: {
+      en: 'A breast-cancer awareness gala in Yaoundé: the campaign, the venue dressing and the night itself.',
+      fr: 'Un gala de sensibilisation au cancer du sein à Yaoundé : la campagne, l’habillage du lieu et la soirée elle-même.',
+    },
+    client: 'Anora — Intellibra',
+    role: { en: 'Visual designer', fr: 'Graphiste' },
+    years: { en: '2025', fr: '2025' },
+    deliverables: {
+      en: ['Campaign flyers', 'Sponsor backdrop', 'Badges', 'Roll-ups', 'T-shirt', 'Event photos'],
+      fr: ['Flyers de campagne', 'Backdrop des partenaires', 'Badges', 'Roll-ups', 'T-shirt', 'Photos de l’événement'],
+    },
+    overview: {
+      en: 'Everything visual for the Intellibra Pink Gala (17 October 2025, Yaahot Hotel, Yaoundé): the teaser, venue and dress-code flyers, the 5 × 2 m backdrop, badges, roll-ups and T-shirt, and photos of the evening.',
+      fr: 'Tout le visuel de l’Intellibra Pink Gala (17 octobre 2025, Yaahot Hotel, Yaoundé) : teaser, flyers du lieu et du dress code, backdrop de 5 × 2 m, badges, roll-ups et T-shirt, et photos de la soirée.',
+    },
+    story: STORY_TODO,
+    cover: coverOf('pink-gala', 'dsc09373', '50% 40%'),
+    gallery: galleryOf('pink-gala'),
+  },
+  {
+    slug: 'logo-projects',
+    title: 'Logo projects',
+    year: '',
+    disciplines: { en: 'Logo design · Brand identity', fr: 'Création de logo · Identité' },
+    blurb: {
+      en: 'Logos for a church movement, a beauty studio, a dessert lounge, a digital agency and a worship community.',
+      fr: 'Des logos pour un mouvement d’église, un studio de beauté, un dessert lounge, une agence digitale et une communauté de louange.',
+    },
+    client: 'Various clients',
+    role: { en: 'Logo designer', fr: 'Créateur de logos' },
+    years: { en: '—', fr: '—' },
+    deliverables: {
+      en: ['Generation in Christ', 'Queen’s Beauty Studio', 'Lina’s Dessert Lounge', 'Sovate Digital', 'Worship Hub'],
+      fr: ['Generation in Christ', 'Queen’s Beauty Studio', 'Lina’s Dessert Lounge', 'Sovate Digital', 'Worship Hub'],
+    },
+    overview: {
+      en: 'A selection of logo work: marks built to stay clear and recognisable from a phone screen to a shop front.',
+      fr: 'Une sélection de logos : des signes pensés pour rester clairs et reconnaissables, de l’écran d’un téléphone à une devanture.',
+    },
+    story: STORY_TODO,
+    cover: coverOf('logo-projects', 'official-queen-s-logo-mock-2'),
+    gallery: galleryOf('logo-projects'),
   },
   {
     slug: 'yaje-academy',
     title: 'YAJE Academy',
-    year: '2023',
-    disciplines: { en: 'Digital campaigns · Social media', fr: 'Campagnes digitales · Réseaux sociaux' },
-    blurb: { en: 'Graphic Design Fellowship and creative education.', fr: 'Graphic Design Fellowship et formation créative.' },
+    year: '',
+    disciplines: { en: 'Creative education · Mentorship', fr: 'Formation créative · Mentorat' },
+    blurb: { en: 'The Graphic Design Fellowship I created to train and mentor emerging designers.', fr: 'La Graphic Design Fellowship que j’ai créée pour former et accompagner de jeunes designers.' },
     client: 'YAJE Academy',
     role: { en: 'Creator and lead, Graphic Design Fellowship', fr: 'Créateur et responsable, Graphic Design Fellowship' },
-    years: { en: '2023', fr: '2023' },
-    deliverables: { en: ['Fellowship campaign', 'Social media series', 'Training material'], fr: ['Campagne de la Fellowship', 'Série réseaux sociaux', 'Supports de formation'] },
+    years: { en: '—', fr: '—' },
+    deliverables: { en: ['Fellowship programme', 'Hands-on sessions', 'Mentorship', 'Certificates'], fr: ['Programme de la Fellowship', 'Ateliers pratiques', 'Mentorat', 'Certificats'] },
     overview: {
-      en: 'Campaigns and training for the Graphic Design Fellowship I created at YAJE Academy, to train and mentor emerging designers.',
-      fr: 'Campagnes et formation pour la Graphic Design Fellowship que j’ai créée à YAJE Academy, pour former et accompagner de jeunes designers.',
+      en: 'The Graphic Design Fellowship at YAJE Academy, with the Langmi Prosper Foundation: weeks of hands-on sessions on real campaign workflows, ending with certificates for the fellows.',
+      fr: 'La Graphic Design Fellowship de YAJE Academy, avec la Langmi Prosper Foundation : des semaines d’ateliers pratiques sur de vrais déroulés de campagne, conclues par la remise des certificats.',
     },
     story: STORY_TODO,
-    cover: { ratio: 16 / 10, tone: '#B58E5B' },
-    gallery: placeholderGallery(7),
-  },
-  {
-    slug: 'b-graphfix',
-    title: 'B GRAPHFIX',
-    year: '2022 —',
-    disciplines: { en: 'Branding · Commercial', fr: 'Identité · Commercial' },
-    blurb: { en: 'Branding, commercial design and creative projects.', fr: 'Identité de marque, design commercial et projets créatifs.' },
-    client: 'B GRAPHFIX',
-    role: { en: 'Founder and designer', fr: 'Fondateur et designer' },
-    years: { en: '2022 — Present', fr: '2022 — Aujourd’hui' },
-    deliverables: { en: ['Brand system', 'Stationery', 'Commercial design'], fr: ['Système de marque', 'Papeterie', 'Design commercial'] },
-    overview: {
-      en: 'My creative design identity: graphic design, branding, visual communication and commercial creative solutions.',
-      fr: 'Mon identité de design créatif : design graphique, identité de marque, communication visuelle et solutions créatives commerciales.',
-    },
-    story: STORY_TODO,
-    cover: { ratio: 16 / 10, tone: '#141414', image: '/img/graphfix-banner.jpg', alt: { en: 'B GRAPHFIX banner', fr: 'Bannière B GRAPHFIX' } },
-    gallery: placeholderGallery(9),
-  },
-  {
-    slug: 'other-creative-projects',
-    title: 'Other creative projects',
-    year: '2025',
-    disciplines: { en: 'Commercial · Social media', fr: 'Commercial · Réseaux sociaux' },
-    blurb: { en: 'Selected client and commercial work.', fr: 'Une sélection de travaux pour des clients.' },
-    client: 'Various clients',
-    role: { en: 'Graphic designer', fr: 'Graphiste' },
-    years: { en: '2019 — Present', fr: '2019 — Aujourd’hui' },
-    deliverables: { en: ['Flyers and posters', 'Social media', 'Print'], fr: ['Flyers et affiches', 'Réseaux sociaux', 'Impression'] },
-    overview: {
-      en: 'A selection of commercial work for businesses and individuals: flyers, posters, social media and print.',
-      fr: 'Une sélection de travaux commerciaux pour entreprises et particuliers : flyers, affiches, réseaux sociaux et impression.',
-    },
-    story: STORY_TODO,
-    cover: { ratio: 16 / 10, tone: '#A39581' },
-    gallery: placeholderGallery(11),
+    cover: coverOf('yaje-academy', 'yaje-1'),
+    gallery: galleryOf('yaje-academy'),
   },
 ];
 
@@ -177,23 +257,27 @@ export interface Piece extends Media {
   year: string;
 }
 
-const piece = (slug: string, en: string, fr: string, category: CategoryKey, client: string, year: string, ratio: number, i: number): Piece => ({
-  slug, title: { en, fr }, category, client, year, ratio, tone: tone(i * 7),
-});
-export const PIECES: Piece[] = [
-  piece('ict-student-handbook', 'The ICT University — Student Handbook', 'The ICT University — Guide étudiant', 'edit', 'The ICT University', '2024', 1.33, 0),
-  piece('cicfest-identity', 'CICFEST UK — Festival identity', 'CICFEST UK — Identité du festival', 'brand', 'CICFEST UK', '2023', 0.8, 1),
-  piece('ict4africa-backdrop', 'ICT4Africa — Conference backdrop', 'ICT4Africa — Backdrop de conférence', 'event', 'ICT4Africa', '2024', 1.6, 2),
-  piece('yaje-fellowship', 'YAJE Academy — Fellowship campaign', 'YAJE Academy — Campagne Fellowship', 'social', 'YAJE Academy', '2023', 0.8, 3),
-  piece('bgraphfix-brand', 'B GRAPHFIX — Brand system', 'B GRAPHFIX — Système de marque', 'brand', 'B GRAPHFIX', '2022', 1, 4),
-  piece('ict-magazine', 'The ICT University — Magazine', 'The ICT University — Magazine', 'edit', 'The ICT University', '2025', 0.75, 5),
-  piece('matriculation-stage', 'Matriculation — Stage graphics', 'Rentrée solennelle — Habillage de scène', 'event', 'YIBS & ISEST', '2025', 1.5, 6),
-  piece('highupweb-flyers', 'HighUpWeb — Promo flyers', 'HighUpWeb — Flyers promotionnels', 'print', 'HighUpWeb', '2022', 0.75, 7),
-  piece('yaje-social', 'YAJE — Social series', 'YAJE — Série réseaux sociaux', 'social', 'YAJE Academy', '2024', 1, 8),
-  piece('rollups-banners', 'Roll-ups and banners', 'Roll-ups et bannières', 'print', 'Various clients', '2024', 0.75, 9),
-  piece('ict-open-day', 'The ICT University — Open day', 'The ICT University — Journée portes ouvertes', 'event', 'The ICT University', '2025', 1.25, 10),
-  piece('bgraphfix-stationery', 'B GRAPHFIX — Stationery', 'B GRAPHFIX — Papeterie', 'print', 'B GRAPHFIX', '2023', 1.4, 11),
-];
+/**
+ * Every design piece (photos left out), interleaved across clients so the
+ * gallery opens on a mix rather than one client at a time.
+ */
+export const PIECES: Piece[] = (() => {
+  const perClient = WORK.map((work) =>
+    work.lines
+      .filter((line) => line[3] !== 'photo')
+      .map((line, i): Piece => ({
+        ...workMedia(work, line, i),
+        slug: `${work.client}-${line[0]}`,
+        title: { en: `${work.name} — ${line[1]}`, fr: `${work.name} — ${line[2]}` },
+        category: line[3] as CategoryKey,
+        client: work.name,
+        year: line[4] ?? work.year,
+      })),
+  );
+  const out: Piece[] = [];
+  for (let i = 0; out.length < perClient.flat().length; i++) for (const list of perClient) if (list[i]) out.push(list[i]);
+  return out;
+})();
 
 export interface PhotoEvent {
   slug: string;

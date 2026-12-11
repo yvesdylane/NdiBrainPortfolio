@@ -41,3 +41,9 @@ export function allImages(): ManagedImage[] {
 export const url = (img: ManagedImage, width: number, ext: 'avif' | 'webp') => `/img/work/${img.client}/${img.slug}-${width}.${ext}`;
 export const srcset = (img: ManagedImage, ext: 'avif' | 'webp') =>
   (ext === 'avif' ? img.widths : img.webp).map((w) => `${url(img, w, ext)} ${w}w`).join(', ');
+
+/** Image for link previews and structured data: the largest WebP (up to 1280 px). */
+export const shareImage = (id: string) => {
+  const img = image(id);
+  return url(img, img.webp[img.webp.length - 1], 'webp');
+};

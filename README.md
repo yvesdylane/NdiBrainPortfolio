@@ -40,7 +40,8 @@ Original images are far too heavy for the web (and the repo is public), so they 
 
 1. Put each client's images in `originals/<Client name>/` (sub-folders are fine). `originals/` is git-ignored.
 2. Run `npm run images`. Each image becomes AVIF at 640 / 1280 / 2048 px plus WebP at 640 / 1280 in `public/img/work/<client>/`, with a tiny blurred preview, all listed in `src/content/images.generated.ts`. Only new or changed originals are processed (`-- --force` rebuilds all).
-3. Refer to an image in `src/content/data.ts` by its id, `<client>/<file-name-slug>` (e.g. `cicfest/vip-table-1`), through `img:`.
+3. Add one line per image to `src/content/work.ts` under its client: `[file-name-slug, English title, French title, category, year?]`. The image then appears in that client's project gallery and, unless its category is `photo`, in "Every piece" on /work. A test fails if an optimised image is missing from that list or a line names an image that doesn't exist.
+4. A new client also needs a project in `src/content/data.ts` (`coverOf(...)` and `galleryOf(...)`).
 
 Pages then serve the right size for each screen (`<picture>`, `srcset`), show the blurred preview instantly, reserve the space so nothing jumps, and load the 2048 px version only in the full-screen viewer.
 

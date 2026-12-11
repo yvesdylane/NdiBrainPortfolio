@@ -24,6 +24,20 @@ describe('Project page (e2e)', () => {
     expect(res.text.match(/\sdata-lb\s/g)).toHaveLength(p.gallery.length);
   });
 
+  it('shows the real cover, gallery and large versions in the viewer', async () => {
+    const p = PROJECTS.find((x) => x.slug === 'cicfest-uk')!;
+    const res = await request(app.getHttpServer()).get('/work/cicfest-uk').expect(200);
+    expect(res.text).toContain('srcset="/img/work/cicfest/stage-branding-3-640.avif 640w');
+    expect(res.text).toContain('fetchpriority="high"');
+    expect(res.text.match(/\sdata-avif="/g)).toHaveLength(p.gallery.length);
+    expect(res.text).toContain('data-title="CICFEST UK — Festival stage branding"');
+    expect(res.text).toContain('og:image" content="https://ndibrainwebje.com/img/work/cicfest/stage-branding-3-1280.webp"');
+  });
+
+  it.each(['ict4africa', 'b-graphfix', 'other-creative-projects'])('no longer lists %s as a project', async (slug) => {
+    await request(app.getHttpServer()).get(`/work/${slug}`).expect(404);
+  });
+
   it('is translated', async () => {
     const res = await request(app.getHttpServer()).get(`/work/${PROJECTS[0].slug}`).set('Cookie', 'lang=fr').expect(200);
     expect(res.text).toContain('Ce que j’ai réalisé');

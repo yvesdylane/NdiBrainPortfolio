@@ -1,7 +1,8 @@
 import { PROJECTS, SERVICES, VENTURES } from '../content/data.js';
 import { html, raw } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
-import { icon, media, renderPage, sectionHeading } from '../site/layout.js';
+import { image } from '../content/images.js';
+import { icon, media, picture, renderPage, sectionHeading } from '../site/layout.js';
 
 const TEXT: Localized<{
   title: string;
@@ -129,23 +130,24 @@ const DOODLES = raw(
   ].join(''),
 );
 
-function frame(cls: string, src: string, alt: string, delay: number) {
-  return html`<figure class="frame ${cls}" style="animation-delay:${delay}s"><img src="${src}" alt="${alt}" loading="eager"></figure>`;
+/** A hero polaroid showing a piece of real work (small, loaded at once). */
+function frame(cls: string, id: string, delay: number) {
+  return html`<figure class="frame ${cls}" style="animation-delay:${delay}s">${picture(image(id), { sizes: '220px', eager: true })}</figure>`;
 }
 
 export function renderHome(lang: Lang): string {
   const T = TEXT[lang];
   const marquee = [...T.marquee, ...T.marquee];
-  const strip = PROJECTS.map((p, i) => ({ p, w: [270, 480, 300, 420, 270, 360][i % 6] }));
+  const strip = PROJECTS.map((p, i) => ({ p, w: [270, 480, 300, 420, 270, 360, 420][i % 7] }));
 
   const body = html`
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-art" aria-hidden="true" data-field>
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${DOODLES}</svg>
-    ${frame('f1', '/img/lens-07.jpg', '', 1.1)}
-    ${frame('f2', '/img/lens-01.jpg', '', 1.2)}
-    ${frame('f3', '/img/graphfix-banner.jpg', '', 1.3)}
-    ${frame('f4', '/img/lens-04.jpg', '', 1.4)}
+    ${frame('f1', 'cicfest/cicfest-get-ready-flyer-1', 1.1)}
+    ${frame('f2', 'pink-gala/dsc08585', 1.2)}
+    ${frame('f3', 'bold-impact/logo-on-the-builiding-mockup-1', 1.3)}
+    ${frame('f4', 'ict-university/new-fall-flyer-2026-1', 1.4)}
     <figure class="frame f5 frame-mark" style="animation-delay:1.5s"><img src="/img/mark-dark.png" alt=""></figure>
   </div>
   <div class="hero-text">
@@ -168,7 +170,7 @@ export function renderHome(lang: Lang): string {
     ${sectionHeading(T.portalsIndex, T.portalsTitle, undefined, 'portals-title')}
     <div class="grid-2">
       <a class="portal rv" href="/work">
-        <div class="im" style="background:#8C7259"></div><div class="shade"></div><span class="view" aria-hidden="true">VIEW</span>
+        ${picture(image('bold-impact/polo-red'), { sizes: '(max-width: 900px) 100vw, 50vw' })}<div class="shade"></div><span class="view" aria-hidden="true">VIEW</span>
         <div class="portal-text"><p class="lbl">${T.work.index}</p><p class="portal-name">${T.work.name}</p><p>${T.work.text}</p><p class="lbl accent">${T.viewWork} ↗</p></div>
       </a>
       <a class="portal rv" href="/photography">
@@ -185,8 +187,8 @@ export function renderHome(lang: Lang): string {
     <ul>
       ${strip.map(
         ({ p, w }) => html`<li style="width:${w}px"><a class="tile" href="/work/${p.slug}">
-          ${media(p.cover, lang)}<div class="shade"></div>
-          <span class="lbl tile-year">${p.year}</span>
+          ${media(p.cover, lang, '', { sizes: '480px' })}<div class="shade"></div>
+          ${p.year ? html`<span class="lbl tile-year">${p.year}</span>` : ''}
           <div class="tile-cap"><p class="tile-title">${p.title}</p><p class="lbl">${p.disciplines[lang]}</p></div>
         </a></li>`,
       )}

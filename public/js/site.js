@@ -137,7 +137,9 @@
         big.width = Number(el.getAttribute('data-w')) || 0;
         big.height = Number(el.getAttribute('data-h')) || 0;
         var preview = el.getAttribute('data-preview');
+        var backing = el.getAttribute('data-bg');
         if (preview) big.style.background = 'url(' + preview + ') center/cover no-repeat';
+        else if (backing) { big.style.background = backing; big.style.padding = '6%'; }
         node.appendChild(source);
         node.appendChild(big);
       } else if (src) {

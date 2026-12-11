@@ -2,7 +2,8 @@ import { PROJECTS } from '../content/data.js';
 import { UI } from '../content/ui.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
-import { icon, lightbox, media, renderPage } from '../site/layout.js';
+import { icon, lightbox, media, mediaViewer, renderPage } from '../site/layout.js';
+import { shareImage } from '../content/images.js';
 import { breadcrumbs, creativeWork } from '../site/seo.js';
 
 const TEXT: Localized<{
@@ -60,9 +61,9 @@ export function renderProject(lang: Lang, slug: string): string | undefined {
 
   const body = html`
 <section class="cover" aria-labelledby="project-title">
-  ${media(p.cover, lang)}<div class="shade cover-shade"></div>
+  ${media(p.cover, lang, '', { eager: true, sizes: '100vw' })}<div class="shade cover-shade"></div>
   <nav class="lbl crumb" aria-label="Breadcrumb"><a href="/work">${T.crumb}</a> / <span aria-current="page">${p.title}</span></nav>
-  <span class="lbl cover-year">${p.year}</span>
+  ${p.year ? html`<span class="lbl cover-year">${p.year}</span>` : ''}
   <h1 id="project-title" class="cover-title"><span class="ln"><span class="rise">${p.title}</span></span></h1>
 </section>
 
@@ -79,7 +80,10 @@ export function renderProject(lang: Lang, slug: string): string | undefined {
       <p class="lead story in">${p.story[lang]}</p>
       <h2 class="lbl gallery-label">${T.gallery}</h2>
       <ul class="masonry two">${p.gallery.map(
-        (m, i) => html`<li><button type="button" class="tile rv" style="aspect-ratio:${m.ratio}" data-lb data-title="${p.title} — ${T.image} ${i + 1}" data-tone="${m.tone}" data-src="${m.image ?? ''}" aria-label="${p.title} — ${T.image} ${i + 1}">${media(m, lang)}</button></li>`,
+        (m, i) => {
+          const name = m.title ? `${p.title} — ${m.title[lang]}` : `${p.title} — ${T.image} ${i + 1}`;
+          return html`<li><button type="button" class="tile rv" style="aspect-ratio:${m.ratio}" data-lb data-title="${name}" ${mediaViewer(m)} aria-label="${name}">${media(m, lang, '', { sizes: '(max-width: 560px) 100vw, 33vw' })}</button></li>`;
+        },
       )}</ul>
     </div>
   </div>
@@ -89,8 +93,8 @@ export function renderProject(lang: Lang, slug: string): string | undefined {
   <div class="wide">
     <div class="next-head"><h2 id="next-title" class="lbl">${T.next}</h2><a href="/work">${T.all} →</a></div>
     <a class="tile next-tile" href="/work/${next.slug}">
-      ${media(next.cover, lang)}<div class="shade"></div>
-      <span class="lbl tile-year">${next.year}</span>
+      ${media(next.cover, lang, '', { sizes: '100vw' })}<div class="shade"></div>
+      ${next.year ? html`<span class="lbl tile-year">${next.year}</span>` : ''}
       <p class="next-name">${next.title}</p>
       <div class="det" aria-hidden="true"><p class="lbl">${next.disciplines[lang]}</p><p class="lbl accent">${ui.next} ↗</p></div>
     </a>
@@ -98,13 +102,14 @@ export function renderProject(lang: Lang, slug: string): string | undefined {
 </section>
 ${lightbox(lang, false)}`;
 
+  const share = p.cover.img ? shareImage(p.cover.img) : p.cover.image;
   const title = lang === 'fr' ? `${p.title} — Design graphique par Ndi Brain Webje, Yaoundé` : `${p.title} — Graphic Design by Ndi Brain Webje, Yaoundé`;
   const description = `${p.overview[lang]} ${lang === 'fr' ? 'Graphiste à Yaoundé, Cameroun.' : 'Graphic designer in Yaoundé, Cameroon.'}`;
   return renderPage({
     lang, title, description, active: 'work', body, contact: 'bga', path: `/work/${p.slug}`, ogType: 'article',
-    image: p.cover.image,
+    image: share,
     schema: [
-      creativeWork(lang, { type: 'CreativeWork', name: p.title, description: p.overview[lang], path: `/work/${p.slug}`, image: p.cover.image, keywords: [...p.deliverables[lang], lang === 'fr' ? 'design graphique' : 'graphic design', 'Yaoundé', lang === 'fr' ? 'Cameroun' : 'Cameroon'] }),
+      creativeWork(lang, { type: 'CreativeWork', name: p.title, description: p.overview[lang], path: `/work/${p.slug}`, image: share, keywords: [...p.deliverables[lang], lang === 'fr' ? 'design graphique' : 'graphic design', 'Yaoundé', lang === 'fr' ? 'Cameroun' : 'Cameroon'] }),
       breadcrumbs(lang, [{ name: lang === 'fr' ? 'Accueil' : 'Home', path: '/' }, { name: T.crumb, path: '/work' }, { name: p.title, path: `/work/${p.slug}` }]),
     ],
   });

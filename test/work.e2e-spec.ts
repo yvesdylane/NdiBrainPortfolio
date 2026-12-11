@@ -28,6 +28,16 @@ describe('Work page (e2e)', () => {
     expect(res.text).toContain('data-facts="[[&quot;Client&quot;');
   });
 
+  it('shows real artwork, uncovered, lazily loaded', async () => {
+    const res = await request(app.getHttpServer()).get('/work').expect(200);
+    expect(res.text.match(/class="tile piece has-img"/g)).toHaveLength(PIECES.length);
+    expect(res.text).toContain('/img/work/bold-impact/the-bold-agenda-640.avif 640w');
+    expect(res.text).not.toContain('ICT4Africa');
+    // Transparent logos get a backing in the grid and in the viewer.
+    expect(res.text).toMatch(/class="im fit"[^>]*style="background:#F4F2EE"/);
+    expect(res.text).toContain('data-bg="#141414"');
+  });
+
   it('filters by category without JavaScript', async () => {
     const res = await request(app.getHttpServer()).get('/work?category=print').expect(200);
     const printed = PIECES.filter((p) => p.category === 'print').length;

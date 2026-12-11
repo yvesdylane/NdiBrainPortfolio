@@ -59,6 +59,10 @@ export interface PictureOptions {
   eager?: boolean;
   alt?: string;
   className?: string;
+  /** Backing colour behind a transparent logo (shown whole, not cropped). */
+  bg?: string;
+  /** object-position for a cropped image, e.g. '50% 30%'. */
+  focus?: string;
 }
 
 /**
@@ -69,18 +73,28 @@ export interface PictureOptions {
 export function picture(img: ManagedImage, o: PictureOptions = {}): SafeHtml {
   const sizes = o.sizes ?? '100vw';
   const fallback = img.webp[img.webp.length - 1];
-  const bg = img.alpha ? '' : `background:url(${img.preview}) center/cover no-repeat`;
-  return html`<picture><source type="image/avif" srcset="${srcset(img, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(img, 'webp')}" sizes="${sizes}"><img class="im ${o.className ?? ''}" src="${url(img, fallback, 'webp')}" width="${img.width}" height="${img.height}" alt="${o.alt ?? ''}" ${o.eager ? raw('loading="eager" fetchpriority="high"') : raw('loading="lazy"')} decoding="async" style="${bg}"></picture>`;
+  const styles = [
+    img.alpha ? `background:${o.bg ?? '#F4F2EE'}` : `background:url(${img.preview}) center/cover no-repeat`,
+    o.focus ? `object-position:${o.focus}` : '',
+  ].filter(Boolean).join(';');
+  const cls = [o.className ?? '', img.alpha ? 'fit' : ''].filter(Boolean).join(' ');
+  return html`<picture><source type="image/avif" srcset="${srcset(img, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(img, 'webp')}" sizes="${sizes}"><img class="im ${cls}" src="${url(img, fallback, 'webp')}" width="${img.width}" height="${img.height}" alt="${o.alt ?? ''}" ${o.eager ? raw('loading="eager" fetchpriority="high"') : raw('loading="lazy"')} decoding="async" style="${styles}"></picture>`;
 }
 
 /** data-* attributes that let the full-screen viewer load the large version. */
-export function viewerData(img: ManagedImage): SafeHtml {
-  return html`data-avif="${srcset(img, 'avif')}" data-src="${url(img, img.webp[img.webp.length - 1], 'webp')}" data-w="${img.width}" data-h="${img.height}" data-preview="${img.alpha ? '' : img.preview}"`;
+export function viewerData(img: ManagedImage, bg?: string): SafeHtml {
+  return html`data-avif="${srcset(img, 'avif')}" data-src="${url(img, img.webp[img.webp.length - 1], 'webp')}" data-w="${img.width}" data-h="${img.height}" data-preview="${img.alpha ? '' : img.preview}" data-bg="${img.alpha ? (bg ?? '#F4F2EE') : ''}"`;
+}
+
+/** Viewer attributes for any Media: the large managed image, a plain file, or the placeholder tone. */
+export function mediaViewer(m: Media): SafeHtml {
+  if (m.img) return viewerData(image(m.img), m.bg);
+  return html`data-tone="${m.tone}" data-src="${m.image ?? ''}"`;
 }
 
 /** An image: a managed work image, a plain file, or a placeholder of the same shape and tone. */
 export function media(m: Media, lang: Lang, extraClass = '', o: PictureOptions = {}): SafeHtml {
-  if (m.img) return picture(image(m.img), { ...o, alt: o.alt ?? (m.alt ? m.alt[lang] : ''), className: extraClass });
+  if (m.img) return picture(image(m.img), { bg: m.bg, focus: m.focus, ...o, alt: o.alt ?? (m.alt ? m.alt[lang] : ''), className: extraClass });
   if (m.image) {
     return html`<img class="im ${extraClass}" src="${m.image}" alt="${m.alt ? m.alt[lang] : ''}" loading="lazy">`;
   }

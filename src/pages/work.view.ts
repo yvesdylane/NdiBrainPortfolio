@@ -2,7 +2,7 @@ import { CATEGORIES, PIECES, PROJECTS, type CategoryKey } from '../content/data.
 import { UI } from '../content/ui.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
-import { lightbox, media, renderPage } from '../site/layout.js';
+import { lightbox, media, mediaViewer, renderPage } from '../site/layout.js';
 import { pageUrl } from '../site/seo.js';
 
 const TEXT: Localized<{
@@ -23,7 +23,7 @@ const TEXT: Localized<{
 }> = {
   en: {
     title: 'Graphic Design Portfolio — Branding, Print & Editorial | Ndi Brain Webje',
-    description: 'Graphic design portfolio of Ndi Brain Webje, Yaoundé, Cameroon: brand identities, posters and flyers, magazines, event visuals and social media design for The ICT University, CICFEST UK, ICT4Africa and more.',
+    description: 'Graphic design portfolio of Ndi Brain Webje, Yaoundé, Cameroon: brand identities, posters and flyers, event visuals, merch and social media design for CICFEST UK, The ICT University, BOLD Impact, CANMUA, Intellibra Pink Gala and more.',
     heading: 'Work',
     intro: 'Projects for institutions, festivals, academies and businesses — then every single piece, filterable, one click from full screen.',
     projectsIndex: '01 — Projects',
@@ -39,7 +39,7 @@ const TEXT: Localized<{
   },
   fr: {
     title: 'Portfolio design graphique — identité, impression | Ndi Brain Webje',
-    description: 'Portfolio de Ndi Brain Webje, graphiste à Yaoundé, Cameroun : identités visuelles, affiches et flyers, magazines, visuels d’événements et réseaux sociaux pour The ICT University, CICFEST UK, ICT4Africa et d’autres.',
+    description: 'Portfolio de Ndi Brain Webje, graphiste à Yaoundé, Cameroun : identités visuelles, affiches et flyers, visuels d’événements, objets et réseaux sociaux pour CICFEST UK, The ICT University, BOLD Impact, CANMUA, Intellibra Pink Gala et d’autres.',
     heading: 'Réalisations',
     intro: 'Des projets pour institutions, festivals, académies et entreprises — puis chaque pièce, filtrable, en plein écran d’un clic.',
     projectsIndex: '01 — Projets',
@@ -85,8 +85,8 @@ export function renderWork(lang: Lang, category?: string): string {
     <ul class="grid-2 project-cards">${PROJECTS.map(
       (p) => html`<li class="rv">
         <a class="tile project-card" href="/work/${p.slug}" aria-label="${p.title} — ${p.disciplines[lang]}">
-          ${media(p.cover, lang)}<div class="shade"></div>
-          <span class="lbl tile-year">${p.year}</span>
+          ${media(p.cover, lang, '', { sizes: '(max-width: 900px) 100vw, 50vw' })}<div class="shade"></div>
+          ${p.year ? html`<span class="lbl tile-year">${p.year}</span>` : ''}
           <p class="card-name">${p.title}</p>
           <div class="det" aria-hidden="true"><p class="det-text">${p.blurb[lang]}</p><p class="lbl accent">${T.open} ↗</p></div>
         </a>
@@ -107,14 +107,14 @@ export function renderWork(lang: Lang, category?: string): string {
       const cat = label(p.category);
       const hidden = active !== 'all' && p.category !== active;
       return html`<li data-cat="${p.category}" ${hidden ? html`hidden` : ''}>
-        <button type="button" class="tile piece" style="aspect-ratio:${p.ratio}" data-lb
-          data-slug="${p.slug}" data-title="${p.title[lang]}" data-cat-label="${cat}" data-tone="${p.tone}" data-src="${p.image ?? ''}"
+        <button type="button" class="tile piece${p.img ? ' has-img' : ''}" style="aspect-ratio:${p.ratio}" data-lb
+          data-slug="${p.slug}" data-title="${p.title[lang]}" data-cat-label="${cat}" ${mediaViewer(p)}
           data-facts="${JSON.stringify([[T.facts[0], p.client], [T.facts[1], cat], [T.facts[2], T.role], [T.facts[3], p.year]])}"
-          aria-label="${p.title[lang]}, ${cat}, ${p.year}">
-          ${media(p, lang)}<div class="shade"></div>
-          <span class="lbl tile-year">${p.year}</span>
+          aria-label="${[p.title[lang], cat, p.year].filter(Boolean).join(', ')}">
+          ${media(p, lang, '', { sizes: '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw' })}<div class="shade"></div>
+          ${p.year ? html`<span class="lbl tile-year">${p.year}</span>` : ''}
           <div class="tile-cap"><p class="piece-title">${p.title[lang]}</p><p class="lbl">${cat}</p></div>
-          <div class="det" aria-hidden="true"><p class="piece-title">${p.title[lang]}</p><p class="lbl">${cat} · ${p.client}</p><p class="lbl accent">${ui.view} ↗</p></div>
+          <div class="det" aria-hidden="true"><p class="piece-title">${p.title[lang]}</p><p class="lbl">${cat} · ${p.client}${p.year ? ` · ${p.year}` : ''}</p><p class="lbl accent">${ui.view} ↗</p></div>
         </button>
       </li>`;
     })}</ul>
