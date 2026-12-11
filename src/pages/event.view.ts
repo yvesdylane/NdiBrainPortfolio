@@ -85,7 +85,7 @@ export function renderEvent(lang: Lang, slug: string, moment?: string): string |
   <div class="wide split-4-8">
     <aside class="sidebar" aria-label="${T.aside}">
       <p class="lbl">${T.details}</p>
-      <dl class="facts">${facts.map(([k, v]) => html`<div><dt class="lbl">${k}</dt><dd>${v}</dd></div>`)}</dl>
+      <dl class="facts">${facts.filter(([, v]) => v).map(([k, v]) => html`<div><dt class="lbl">${k}</dt><dd>${v}</dd></div>`)}</dl>
       <div class="sidebar-group"><p class="lbl">${T.covered}</p><ul class="tags">${e.moments.map((m) => html`<li class="tag">${m.label[lang]}</li>`)}</ul></div>
       ${albumButton}
     </aside>

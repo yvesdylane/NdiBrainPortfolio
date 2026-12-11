@@ -91,7 +91,7 @@ export function renderEcosystem(lang: Lang): string {
 <section class="band-bg ventures-sec">
   <div class="wide ventures">
     ${panel(0, 'dark', html`<div class="venture-media"><img src="/img/graphfix-banner.jpg" alt="${T.bannerAlt}" loading="lazy"></div>`)}
-    ${panel(1, 'plain', html`<div class="venture-media plain-media" aria-hidden="true"><span>YAJE</span></div>`)}
+    ${panel(1, 'plain', html`<div class="venture-media plain-media" aria-hidden="true" data-mark="YAJE"></div>`)}
     ${panel(2, 'yellow', html`<div class="venture-media fellow"><p class="lbl">★ ${T.fellowship}</p><p>${T.fellowshipText}</p></div>`)}
     <article class="venture future rv" aria-labelledby="v3">
       <p class="lbl">${n(3)} — ${future.status[lang]}</p>

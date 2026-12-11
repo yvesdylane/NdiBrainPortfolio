@@ -341,6 +341,7 @@ export interface PhotoEvent {
   title: Localized;
   year: string;
   place: string;
+  /** '' while not confirmed: the date row is then hidden. */
   date: Localized;
   role: Localized;
   moments: { key: string; label: Localized }[];
@@ -358,7 +359,7 @@ export const EVENTS: PhotoEvent[] = [
     title: { en: 'YIBS & ISEST Matriculation', fr: 'Rentrée solennelle YIBS & ISEST' },
     year: '2025',
     place: 'Yaoundé',
-    date: { en: '[Add the date]', fr: '[Ajouter la date]' },
+    date: { en: '', fr: '' }, // not confirmed yet: the row is hidden until it is
     role: { en: 'Photography team', fr: 'Équipe photo' },
     moments: [
       { key: 'mass', label: { en: 'Morning Mass', fr: 'Messe du matin' } },

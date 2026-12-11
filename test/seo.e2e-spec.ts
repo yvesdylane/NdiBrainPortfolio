@@ -180,6 +180,16 @@ describe('SEO (e2e)', () => {
     expect(llms.text).toContain('- Email: ndibrain22@gmail.com');
   });
 
+  it('never publishes placeholder text, on any page, in either language', async () => {
+    for (const path of PAGES) {
+      for (const lang of ['en', 'fr']) {
+        const res = await request(app.getHttpServer()).get(`${path}?lang=${lang}`).expect(200);
+        expect(res.text, `${path} ${lang}`).not.toMatch(/\[(Add|Ajout)/);
+        expect(res.text, `${path} ${lang}`).not.toMatch(/&amp; I print/i);
+      }
+    }
+  });
+
   it('serves the share image', async () => {
     await request(app.getHttpServer()).get('/img/og.jpg').expect(200).expect('Content-Type', /jpeg/);
   });

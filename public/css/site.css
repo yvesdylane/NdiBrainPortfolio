@@ -404,7 +404,7 @@ a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.25em)
 .venture.dark { background: #111; color: #F5F5F7; }
 .venture.dark .lbl, .venture.dark .venture-body { color: #A1A1A6; }
 .plain-media { background: var(--sfr); display: grid; place-items: center; }
-.plain-media span { font: 400 120px/1 var(--display); color: var(--bd); }
+.plain-media::before { content: attr(data-mark); font: 400 120px/1 var(--display); color: var(--bd); }
 .venture.yellow { background: var(--p); color: #111; }
 .venture.yellow .lbl { color: #3A3200; }
 .venture.yellow .venture-body { color: #111; }
