@@ -6,6 +6,8 @@ import { NotFoundFilter } from './pages/not-found.filter.js';
 export function configureApp(app: NestExpressApplication): NestExpressApplication {
   app.useStaticAssets(join(process.cwd(), 'public'), { maxAge: '7d', index: false });
   app.disable('x-powered-by');
+  // In production the app sits behind Caddy on the same machine.
+  app.set('trust proxy', 'loopback');
   app.useGlobalFilters(new NotFoundFilter());
   return app;
 }

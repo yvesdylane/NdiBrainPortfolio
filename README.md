@@ -45,6 +45,24 @@ Original images are far too heavy for the web (and the repo is public), so they 
 
 Pages then serve the right size for each screen (`<picture>`, `srcset`), show the blurred preview instantly, reserve the space so nothing jumps, and load the 2048 px version only in the full-screen viewer.
 
+## Deploying
+
+The site runs on our Ubuntu server behind [Caddy](https://caddyserver.com) (automatic HTTPS); the domain ndibrainwebje.com is registered on Vercel and only points to the server.
+
+**First time**, on the server, in the cloned repo:
+
+```bash
+sudo bash deploy/setup.sh            # ndibrainwebje.com by default
+```
+
+It installs Node 22 and Caddy if needed, builds the site, runs it as the `ndibrain` systemd service on 127.0.0.1:3000 (settings in `/etc/ndibrain.env`), serves `ndibrainwebje.com` through Caddy with `www.` redirecting to it, and opens ports 80 and 443. Then:
+
+1. In Vercel → Domains → ndibrainwebje.com → DNS records, add `A @ <server IP>` and `A www <server IP>` (remove any other A/ALIAS/CNAME records for `@` and `www`).
+2. On Oracle Cloud, allow TCP 80 and 443 from `0.0.0.0/0` in the subnet's Security List.
+3. Once DNS points to the server, Caddy obtains the certificate by itself (`journalctl -u caddy -f`).
+
+**Each update**: push to GitHub, then on the server `bash deploy/update.sh` (pull, build, restart). Logs: `journalctl -u ndibrain -f`.
+
 ## How it works
 
 - **Language**: the EN/FR switch stores a `lang` cookie; without it, the browser's `Accept-Language` decides (`src/site/i18n.ts`).

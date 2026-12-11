@@ -8,6 +8,9 @@ async function bootstrap() {
     instrument: ObserveInstrument,
   });
   configureApp(app);
-  await app.listen(process.env.PORT ?? 3000);
+  const port = process.env.PORT ?? 3000;
+  // HOST=127.0.0.1 in production keeps the app reachable only through the proxy.
+  if (process.env.HOST) await app.listen(port, process.env.HOST);
+  else await app.listen(port);
 }
 await bootstrap();
