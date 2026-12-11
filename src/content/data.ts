@@ -1,7 +1,7 @@
 import type { Localized } from '../site/i18n.js';
 
 import { image } from './images.js';
-import { WORK, workTitle, type ClientWork, type WorkLine } from './work.js';
+import { credit, WORK, workTitle, type ClientWork, type WorkLine } from './work.js';
 
 /**
  * The portfolio's content. Work images live in src/content/work.ts (one line
@@ -65,7 +65,7 @@ const clientOf = (client: string): ClientWork => {
 function workMedia(work: ClientWork, line: WorkLine, i: number): Media & { title: Localized } {
   const img = image(`${work.client}/${line[0]}`);
   const title = workTitle(line);
-  return { ratio: img.width / img.height, tone: tone(i), img: img.id, bg: work.backing?.[line[0]], title, alt: { en: `${work.name} — ${title.en}`, fr: `${work.name} — ${title.fr}` } };
+  return { ratio: img.width / img.height, tone: tone(i), img: img.id, bg: work.backing?.[line[0]], title, alt: credit(work, line) };
 }
 
 const galleryOf = (client: string) => {
@@ -285,7 +285,7 @@ export const PROJECTS: Project[] = [
       fr: 'Mon identité de design créatif : design graphique, identité de marque, communication visuelle et solutions créatives commerciales.',
     },
     story: STORY_TODO,
-    cover: { ratio: 16 / 10, tone: '#141414', image: '/img/graphfix-banner.jpg', alt: { en: 'B GRAPHFIX banner', fr: 'Bannière B GRAPHFIX' } },
+    cover: { ratio: 16 / 10, tone: '#141414', image: '/img/graphfix-banner.jpg', alt: { en: 'B GRAPHFIX, the design brand of Ndi Brain Webje', fr: 'B GRAPHFIX, la marque de design de Ndi Brain Webje' } },
     gallery: placeholderGallery(9),
   },
   {

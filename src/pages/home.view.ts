@@ -143,10 +143,10 @@ export function renderHome(lang: Lang): string {
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-art" aria-hidden="true" data-field>
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${DOODLES}</svg>
-    ${frame('f1', '/img/lens-07.jpg', '', 1.1)}
-    ${frame('f2', '/img/lens-01.jpg', '', 1.2)}
-    ${frame('f3', '/img/graphfix-banner.jpg', '', 1.3)}
-    ${frame('f4', '/img/lens-04.jpg', '', 1.4)}
+    ${frame('f1', '/img/lens-07.jpg', T.lensAlt, 1.1)}
+    ${frame('f2', '/img/lens-01.jpg', T.lensAlt, 1.2)}
+    ${frame('f3', '/img/graphfix-banner.jpg', lang === 'fr' ? 'B GRAPHFIX, la marque de design de Ndi Brain Webje' : 'B GRAPHFIX, the design brand of Ndi Brain Webje', 1.3)}
+    ${frame('f4', '/img/lens-04.jpg', T.lensAlt, 1.4)}
     <figure class="frame f5 frame-mark" style="animation-delay:1.5s"><img src="/img/mark-dark.png" alt=""></figure>
   </div>
   <div class="hero-text">

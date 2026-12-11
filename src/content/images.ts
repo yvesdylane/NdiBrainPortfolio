@@ -47,3 +47,10 @@ export const shareImage = (id: string) => {
   const img = image(id);
   return url(img, img.webp[img.webp.length - 1], 'webp');
 };
+
+/** The largest WebP of an image with its size, for structured data and the image sitemap. */
+export function webImage(id: string): { path: string; width: number; height: number } {
+  const img = image(id);
+  const width = img.webp[img.webp.length - 1];
+  return { path: url(img, width, 'webp'), width, height: Math.round((width * img.height) / img.width) };
+}

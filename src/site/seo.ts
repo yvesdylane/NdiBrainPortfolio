@@ -1,4 +1,4 @@
-import { SERVICES } from '../content/data.js';
+import { PROJECTS, SERVICES } from '../content/data.js';
 import { CONTACT } from '../content/ui.js';
 import { LANGS, type Lang } from './i18n.js';
 
@@ -62,6 +62,8 @@ export function baseGraph(lang: Lang): object[] {
       worksFor: { '@type': 'CollegeOrUniversity', name: 'The ICT University' },
       knowsAbout: SKILLS[lang],
       knowsLanguage: ['en', 'fr'],
+      mainEntityOfPage: pageUrl('/about', lang),
+      workExample: PROJECTS.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: pageUrl(`/work/${p.slug}`, lang) })),
       ...(sameAs().length ? { sameAs: sameAs() } : {}),
     },
     {
@@ -104,8 +106,34 @@ export function breadcrumbs(lang: Lang, items: { name: string; path: string }[])
   };
 }
 
+/** An image he made, with the credit Google Images and AI answers show. */
+export interface CreditedImage {
+  /** Path under the site (e.g. /img/work/cicfest/stage-branding-3-1280.webp) */
+  path: string;
+  width: number;
+  height: number;
+  caption: string;
+}
+
+export function imageObject(img: CreditedImage): object {
+  return {
+    '@type': 'ImageObject',
+    contentUrl: siteUrl() + img.path,
+    width: img.width,
+    height: img.height,
+    caption: img.caption,
+    name: img.caption,
+    creator: { '@id': PERSON_ID() },
+    creditText: 'Ndi Brain Webje',
+    copyrightNotice: '© Ndi Brain Webje',
+  };
+}
+
 /** A creative work (a project or an event's photos) made by him. */
-export function creativeWork(lang: Lang, o: { type: string; name: string; description: string; path: string; image?: string; keywords?: string[] }): object {
+export function creativeWork(
+  lang: Lang,
+  o: { type: string; name: string; description: string; path: string; image?: string; keywords?: string[]; client?: string; images?: CreditedImage[] },
+): object {
   return {
     '@type': o.type,
     name: o.name,
@@ -116,6 +144,8 @@ export function creativeWork(lang: Lang, o: { type: string; name: string; descri
     image: siteUrl() + (o.image ?? SHARE_IMAGE.path),
     locationCreated: { '@type': 'Place', name: 'Yaoundé, Cameroon', address: ADDRESS },
     ...(o.keywords ? { keywords: o.keywords.join(', ') } : {}),
+    ...(o.client ? { sourceOrganization: { '@type': 'Organization', name: o.client } } : {}),
+    ...(o.images?.length ? { associatedMedia: o.images.map(imageObject) } : {}),
   };
 }
 

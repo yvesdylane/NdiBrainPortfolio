@@ -60,6 +60,8 @@ It runs the site as the `ndibrain` systemd service on 127.0.0.1:3100 (settings i
 1. In Vercel → Domains → ndibrainwebje.com → DNS Records, add `A @ <server IP>` and `A www <server IP>` (remove any other A/ALIAS/CNAME records for `@` and `www`).
 2. Once they resolve, run `sudo bash deploy/setup.sh` again: it gets the HTTPS certificate with certbot (`--nginx`, only for this site).
 
+**Search and AI assistants**: every work image credits him ("Design by Ndi Brain Webje for …", "Photo by Ndi Brain Webje at …") in its alt text and in the page's structured data; the sitemap lists every image under its page; `/llms.txt` sums up who he is, his work and how to reach him for AI assistants; the About page answers the key questions about him (`src/content/facts.ts`).
+
 **Each update**: push to GitHub, then on the server `bash deploy/update.sh` (pull, build, restart). Logs: `journalctl -u ndibrain -f`.
 
 ## How it works

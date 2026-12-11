@@ -21,6 +21,11 @@ export interface ClientWork {
   lines: WorkLine[];
   /** Light or dark backing for transparent logos, by slug. */
   backing?: Record<string, string>;
+  /**
+   * How this client's photos are credited: `by` when he took them ("Photo by
+   * Ndi Brain Webje at …"), `of` when they show his work or programme.
+   */
+  photos?: { by?: Localized; of?: Localized };
 }
 
 export const WORK: ClientWork[] = [
@@ -156,6 +161,7 @@ export const WORK: ClientWork[] = [
     client: 'pink-gala',
     name: 'Intellibra Pink Gala',
     year: '2025',
+    photos: { by: { en: 'the Intellibra Pink Gala 2025, Yaoundé', fr: 'l’Intellibra Pink Gala 2025, Yaoundé' } },
     lines: [
       ['dsc09373', 'The Pink Gala team', 'L’équipe du Pink Gala', 'photo'],
       ['pink-gala-2025-5', 'Coming soon', 'Bientôt', 'social'],
@@ -208,6 +214,7 @@ export const WORK: ClientWork[] = [
     client: 'yaje-academy',
     name: 'YAJE Academy',
     year: '',
+    photos: { of: { en: 'the YAJE Academy Graphic Design Fellowship, led by Ndi Brain Webje', fr: 'la Graphic Design Fellowship de YAJE Academy, dirigée par Ndi Brain Webje' } },
     lines: [
       ['yaje-1', 'Fellowship class', 'La promotion de la Fellowship', 'photo'],
       ['yaje-7', 'Campaign workflow session', 'Séance sur le déroulé d’une campagne', 'photo'],
@@ -220,3 +227,23 @@ export const WORK: ClientWork[] = [
 ];
 
 export const workTitle = (line: WorkLine): Localized => ({ en: line[1], fr: line[2] });
+
+/** The person every image is credited to. */
+export const AUTHOR = 'Ndi Brain Webje';
+
+/**
+ * A caption that credits him, used as alt text and in structured data:
+ * "Design by Ndi Brain Webje for CICFEST UK (2026): Festival stage branding",
+ * "Photo by Ndi Brain Webje at the Intellibra Pink Gala 2025, Yaoundé: Speech".
+ */
+export function credit(work: ClientWork, line: WorkLine): Localized {
+  const t = workTitle(line);
+  const year = line[4] ?? work.year;
+  const y = year ? ` (${year})` : '';
+  if (line[3] === 'photo') {
+    if (work.photos?.by) return { en: `Photo by ${AUTHOR} at ${work.photos.by.en}: ${t.en}`, fr: `Photo de ${AUTHOR} à ${work.photos.by.fr} : ${t.fr}` };
+    const of = work.photos?.of ?? { en: work.name, fr: work.name };
+    return { en: `${of.en.charAt(0).toUpperCase()}${of.en.slice(1)}: ${t.en}`, fr: `${of.fr.charAt(0).toUpperCase()}${of.fr.slice(1)} : ${t.fr}` };
+  }
+  return { en: `Design by ${AUTHOR} for ${work.name}${y}: ${t.en}`, fr: `Design de ${AUTHOR} pour ${work.name}${y} : ${t.fr}` };
+}

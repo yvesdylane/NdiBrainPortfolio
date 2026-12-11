@@ -1,11 +1,12 @@
 import { EXPERIENCE } from '../content/data.js';
+import { QUICK_FACTS } from '../content/facts.js';
 import { CONTACT } from '../content/ui.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
 import { icon, renderPage, sectionHeading } from '../site/layout.js';
 import { pageUrl, siteUrl } from '../site/seo.js';
 
-const TEXT: Localized<{
+export const ABOUT_TEXT: Localized<{
   title: string;
   description: string;
   label: string;
@@ -21,6 +22,8 @@ const TEXT: Localized<{
   cv: string;
   expIndex: string;
   expTitle: string;
+  qaIndex: string;
+  qaTitle: string;
 }> = {
   en: {
     title: 'About Ndi Brain Webje (NDI BRIAN W.) — Graphic Designer in Yaoundé, Cameroon',
@@ -48,6 +51,8 @@ const TEXT: Localized<{
     cv: 'Download my CV',
     expIndex: '01 — Experience',
     expTitle: 'Where the work happened',
+    qaIndex: '02 — In short',
+    qaTitle: 'Quick answers',
   },
   fr: {
     title: 'À propos de Ndi Brain Webje (NDI BRIAN W.) — Graphiste à Yaoundé, Cameroun',
@@ -75,11 +80,13 @@ const TEXT: Localized<{
     cv: 'Télécharger mon CV',
     expIndex: '01 — Expérience',
     expTitle: 'Là où tout s’est fait',
+    qaIndex: '02 — En bref',
+    qaTitle: 'Réponses rapides',
   },
 };
 
 export function renderAbout(lang: Lang): string {
-  const T = TEXT[lang];
+  const T = ABOUT_TEXT[lang];
   const body = html`
 <section class="page-head about-head">
   <div class="wide split-7-5 align-end">
@@ -124,10 +131,25 @@ export function renderAbout(lang: Lang): string {
       )}
     </ol>
   </div>
+</section>
+
+<section class="band-bg sec" aria-labelledby="qa-title">
+  <div class="narrow">
+    ${sectionHeading(T.qaIndex, T.qaTitle, undefined, 'qa-title')}
+    <dl class="qa">${QUICK_FACTS.map((f) => html`<div class="rv"><dt>${f.q[lang]}</dt><dd>${f.a[lang]}</dd></div>`)}</dl>
+  </div>
 </section>`;
 
   return renderPage({
     lang, title: T.title, description: T.description, active: 'about', body, contact: 'bg', path: '/about', ogType: 'profile',
-    schema: [{ '@type': 'ProfilePage', name: T.title, url: pageUrl('/about', lang), inLanguage: lang, mainEntity: { '@id': `${siteUrl()}/#person` } }],
+    schema: [
+      { '@type': 'ProfilePage', name: T.title, url: pageUrl('/about', lang), inLanguage: lang, mainEntity: { '@id': `${siteUrl()}/#person` } },
+      {
+        '@type': 'FAQPage',
+        url: pageUrl('/about', lang),
+        inLanguage: lang,
+        mainEntity: QUICK_FACTS.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })),
+      },
+    ],
   });
 }

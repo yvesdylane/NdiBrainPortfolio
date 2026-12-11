@@ -3,7 +3,7 @@ import { UI } from '../content/ui.js';
 import { html } from '../site/html.js';
 import type { Lang, Localized } from '../site/i18n.js';
 import { icon, lightbox, media, mediaViewer, renderPage } from '../site/layout.js';
-import { shareImage } from '../content/images.js';
+import { shareImage, webImage } from '../content/images.js';
 import { breadcrumbs, creativeWork } from '../site/seo.js';
 
 const TEXT: Localized<{
@@ -109,7 +109,9 @@ ${lightbox(lang, false)}`;
     lang, title, description, active: 'work', body, contact: 'bga', path: `/work/${p.slug}`, ogType: 'article',
     image: share,
     schema: [
-      creativeWork(lang, { type: 'CreativeWork', name: p.title, description: p.overview[lang], path: `/work/${p.slug}`, image: share, keywords: [...p.deliverables[lang], lang === 'fr' ? 'design graphique' : 'graphic design', 'Yaoundé', lang === 'fr' ? 'Cameroun' : 'Cameroon'] }),
+      creativeWork(lang, { type: 'CreativeWork', name: p.title, description: p.overview[lang], path: `/work/${p.slug}`, image: share, client: p.client,
+        images: p.gallery.filter((m) => m.img).map((m) => ({ ...webImage(m.img!), caption: m.alt?.[lang] ?? p.title })),
+        keywords: [...p.deliverables[lang], lang === 'fr' ? 'design graphique' : 'graphic design', 'Yaoundé', lang === 'fr' ? 'Cameroun' : 'Cameroon'] }),
       breadcrumbs(lang, [{ name: lang === 'fr' ? 'Accueil' : 'Home', path: '/' }, { name: T.crumb, path: '/work' }, { name: p.title, path: `/work/${p.slug}` }]),
     ],
   });

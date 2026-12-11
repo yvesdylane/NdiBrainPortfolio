@@ -100,6 +100,61 @@ describe('SEO (e2e)', () => {
     expect(res.text).toContain('hreflang="x-default"');
   });
 
+  it('credits him on every work image, in both languages', async () => {
+    const en = await request(app.getHttpServer()).get('/work/cicfest-uk?lang=en').expect(200);
+    expect(en.text).toContain('alt="Design by Ndi Brain Webje for CICFEST UK (2026): Festival stage branding"');
+    const fr = await request(app.getHttpServer()).get('/work/cicfest-uk?lang=fr').expect(200);
+    expect(fr.text).toContain('alt="Design de Ndi Brain Webje pour CICFEST UK (2026) : Habillage de la scène du festival"');
+    const gala = await request(app.getHttpServer()).get('/work/intellibra-pink-gala?lang=en').expect(200);
+    expect(gala.text).toContain('alt="Photo by Ndi Brain Webje at the Intellibra Pink Gala 2025, Yaoundé: Speech"');
+    const work = await request(app.getHttpServer()).get('/work?lang=en').expect(200);
+    const alts = [...work.text.matchAll(/<img class="im[^"]*" [^>]*alt="([^"]*)"/g)].map((m) => m[1]);
+    expect(alts.length).toBeGreaterThan(100);
+    expect(alts.every((a) => a.includes('Ndi Brain Webje'))).toBe(true);
+  });
+
+  it('describes each project image as his, with credit and copyright', async () => {
+    const res = await request(app.getHttpServer()).get('/work/bold-impact?lang=en').expect(200);
+    const work = ld(res.text)['@graph'].find((n) => n['@type'] === 'CreativeWork') as { associatedMedia: Record<string, unknown>[]; sourceOrganization: { name: string } };
+    const p = PROJECTS.find((x) => x.slug === 'bold-impact')!;
+    expect(work.associatedMedia).toHaveLength(p.gallery.length);
+    expect(work.associatedMedia[0]).toMatchObject({
+      '@type': 'ImageObject',
+      contentUrl: `${SITE}/img/work/bold-impact/logo-on-the-builiding-mockup-1-1280.webp`,
+      creditText: 'Ndi Brain Webje',
+      copyrightNotice: '© Ndi Brain Webje',
+      creator: { '@id': `${SITE}/#person` },
+    });
+    expect(work.sourceOrganization.name).toBe('BOLD Impact');
+  });
+
+  it('answers the key questions about him on the About page, as FAQ data too', async () => {
+    const res = await request(app.getHttpServer()).get('/about?lang=en').expect(200);
+    expect(res.text).toContain('<dt>Who is Ndi Brain Webje?</dt>');
+    const faq = ld(res.text)['@graph'].find((n) => n['@type'] === 'FAQPage') as { mainEntity: { name: string }[] };
+    expect(faq.mainEntity.map((q) => q.name)).toContain('Who is Ndi Brain Webje?');
+  });
+
+  it('lists every work image under its page in the sitemap', async () => {
+    const res = await request(app.getHttpServer()).get('/sitemap.xml').expect(200);
+    expect(res.text).toContain('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"');
+    expect(res.text).toContain(`<image:loc>${SITE}/img/work/cicfest/stage-branding-3-1280.webp</image:loc>`);
+    const images = new Set([...res.text.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]));
+    const gallery = new Set(PROJECTS.flatMap((p) => p.gallery.filter((m) => m.img).map((m) => m.img)));
+    expect([...images].filter((u) => u.includes('/img/work/')).length).toBe(gallery.size);
+  });
+
+  it('serves llms.txt for AI assistants and welcomes their crawlers', async () => {
+    const llms = await request(app.getHttpServer()).get('/llms.txt').expect(200);
+    expect(llms.headers['content-type']).toContain('text/plain');
+    expect(llms.text.startsWith('# Ndi Brain Webje (NDI BRIAN W.)')).toBe(true);
+    expect(llms.text).toContain('Yaoundé, Cameroon');
+    expect(llms.text).toContain(`[CICFEST UK](${SITE}/work/cicfest-uk)`);
+    expect(llms.text).toContain('### Who is Ndi Brain Webje?');
+    const robots = await request(app.getHttpServer()).get('/robots.txt').expect(200);
+    for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) expect(robots.text).toContain(`User-agent: ${bot}\nAllow: /`);
+  });
+
   it('serves the share image', async () => {
     await request(app.getHttpServer()).get('/img/og.jpg').expect(200).expect('Content-Type', /jpeg/);
   });
