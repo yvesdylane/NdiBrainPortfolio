@@ -114,7 +114,7 @@ export function renderWork(lang: Lang, category?: string): string {
           data-slug="${p.slug}" data-title="${p.title[lang]}" data-cat-label="${cat}" ${mediaViewer(p)}
           data-facts="${JSON.stringify([[T.facts[0], p.client], [T.facts[1], cat], [T.facts[2], T.role], [T.facts[3], p.year]])}"
           aria-label="${[p.title[lang], cat, p.year].filter(Boolean).join(', ')}">
-          ${media(p, lang, '', { sizes: '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw' })}<div class="shade"></div>
+          ${media(p, lang, '', { sizes: '(max-width: 900px) 50vw, 25vw' })}<div class="shade"></div>
           ${p.year ? html`<span class="lbl tile-year">${p.year}</span>` : ''}
           <div class="tile-cap"><p class="piece-title">${p.title[lang]}</p><p class="lbl">${cat}</p></div>
           <div class="det" aria-hidden="true"><p class="piece-title">${p.title[lang]}</p><p class="lbl">${cat} · ${p.client}${p.year ? ` · ${p.year}` : ''}</p><p class="lbl accent">${ui.view} ↗</p></div>

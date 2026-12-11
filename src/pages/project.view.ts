@@ -82,7 +82,7 @@ export function renderProject(lang: Lang, slug: string): string | undefined {
       <ul class="masonry two">${p.gallery.map(
         (m, i) => {
           const name = m.title ? `${p.title} — ${m.title[lang]}` : `${p.title} — ${T.image} ${i + 1}`;
-          return html`<li><button type="button" class="tile rv" style="aspect-ratio:${m.ratio}" data-lb data-title="${name}" ${mediaViewer(m)} aria-label="${name}">${media(m, lang, '', { sizes: '(max-width: 560px) 100vw, 33vw' })}</button></li>`;
+          return html`<li><button type="button" class="tile rv" style="aspect-ratio:${m.ratio}" data-lb data-title="${name}" ${mediaViewer(m)} aria-label="${name}">${media(m, lang, '', { sizes: '(max-width: 900px) 50vw, 33vw' })}</button></li>`;
         },
       )}</ul>
     </div>
