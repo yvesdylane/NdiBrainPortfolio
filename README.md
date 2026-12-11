@@ -47,19 +47,18 @@ Pages then serve the right size for each screen (`<picture>`, `srcset`), show th
 
 ## Deploying
 
-The site runs on our Ubuntu server behind [Caddy](https://caddyserver.com) (automatic HTTPS); the domain ndibrainwebje.com is registered on Vercel and only points to the server.
+The site runs on our Ubuntu server, which also hosts two Python apps behind nginx. The portfolio is a third nginx site; the domain ndibrainwebje.com is registered on Vercel and only points to the server.
 
-**First time**, on the server, in the cloned repo:
+On the server, in the cloned repo:
 
 ```bash
-sudo bash deploy/setup.sh            # ndibrainwebje.com by default
+sudo bash deploy/setup.sh
 ```
 
-It installs Node 22 and Caddy if needed, builds the site, runs it as the `ndibrain` systemd service on 127.0.0.1:3000 (settings in `/etc/ndibrain.env`), serves `ndibrainwebje.com` through Caddy with `www.` redirecting to it, and opens ports 80 and 443. Then:
+It runs the site as the `ndibrain` systemd service on 127.0.0.1:3100 (settings in `/etc/ndibrain.env`), installs Node 22 only if missing or older, and adds one nginx site, `/etc/nginx/sites-available/ndibrainwebje` (`www.` redirects to the bare domain). It never edits the other nginx sites, stops if the port or the domain is already taken, and tests the nginx config before reloading (removing its own file again if the test fails).
 
-1. In Vercel → Domains → ndibrainwebje.com → DNS records, add `A @ <server IP>` and `A www <server IP>` (remove any other A/ALIAS/CNAME records for `@` and `www`).
-2. On Oracle Cloud, allow TCP 80 and 443 from `0.0.0.0/0` in the subnet's Security List.
-3. Once DNS points to the server, Caddy obtains the certificate by itself (`journalctl -u caddy -f`).
+1. In Vercel → Domains → ndibrainwebje.com → DNS Records, add `A @ <server IP>` and `A www <server IP>` (remove any other A/ALIAS/CNAME records for `@` and `www`).
+2. Once they resolve, run `sudo bash deploy/setup.sh` again: it gets the HTTPS certificate with certbot (`--nginx`, only for this site).
 
 **Each update**: push to GitHub, then on the server `bash deploy/update.sh` (pull, build, restart). Logs: `journalctl -u ndibrain -f`.
 
