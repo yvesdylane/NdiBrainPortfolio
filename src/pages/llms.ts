@@ -12,7 +12,7 @@ export function renderLlmsTxt(): string {
   const A = ABOUT_TEXT.en;
   const url = (path: string) => pageUrl(path);
   const contact = [
-    ['Email', CONTACT.email],
+    ['Email', CONTACT.email.replace(/^mailto:/, '')],
     ['WhatsApp', CONTACT.whatsapp],
     ['Instagram', CONTACT.instagram],
     ['Facebook', CONTACT.facebook],

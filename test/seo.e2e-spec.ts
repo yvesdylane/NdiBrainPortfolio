@@ -161,11 +161,14 @@ describe('SEO (e2e)', () => {
       expect(res.text).toContain(`href="${href}" target="_blank" rel="noopener me"`);
     }
     expect(res.text).not.toContain('href="#"');
+    expect(res.text).toContain('href="mailto:ndibrain22@gmail.com"');
     const person = ld(res.text)['@graph'].find((n) => n['@type'] === 'Person') as { sameAs: string[]; alternateName: string[] };
     expect(person.sameAs).toEqual(expect.arrayContaining(['https://www.linkedin.com/in/ndi-brain-w-1289a9268/', 'https://www.tiktok.com/@b.graphfix']));
     expect(person.alternateName).toContain('B GraphFix');
+    expect((person as unknown as { email: string }).email).toBe('ndibrain22@gmail.com');
     const llms = await request(app.getHttpServer()).get('/llms.txt').expect(200);
     expect(llms.text).toContain('- LinkedIn: https://www.linkedin.com/in/ndi-brain-w-1289a9268/');
+    expect(llms.text).toContain('- Email: ndibrain22@gmail.com');
   });
 
   it('serves the share image', async () => {

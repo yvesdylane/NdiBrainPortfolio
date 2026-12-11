@@ -80,7 +80,7 @@ export const UI: Localized<UiStrings> = {
  */
 export const CONTACT = {
   whatsapp: 'https://wa.me/qr/FR5PYRUVNCESD1',
-  email: '', // e.g. 'mailto:hello@ndibrainwebje.com'
+  email: 'mailto:ndibrain22@gmail.com',
   instagram: 'https://www.instagram.com/b_graphfix_concepts/',
   facebook: 'https://www.facebook.com/ndi.brain.1/',
   linkedin: 'https://www.linkedin.com/in/ndi-brain-w-1289a9268/',

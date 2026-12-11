@@ -67,6 +67,7 @@ export function baseGraph(lang: Lang): object[] {
       memberOf: { '@type': 'Organization', name: 'ICT4Africa', url: 'https://ictforafrica.org/' },
       knowsAbout: SKILLS[lang],
       knowsLanguage: ['en', 'fr'],
+      ...(CONTACT.email ? { email: CONTACT.email.replace(/^mailto:/, '') } : {}),
       mainEntityOfPage: pageUrl('/about', lang),
       workExample: PROJECTS.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: pageUrl(`/work/${p.slug}`, lang) })),
       ...(sameAs().length ? { sameAs: sameAs() } : {}),
